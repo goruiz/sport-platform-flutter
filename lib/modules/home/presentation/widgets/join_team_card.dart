@@ -30,11 +30,12 @@ class JoinTeamCard extends StatelessWidget {
                   color: context.palette.action.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.groups_outlined, color: context.palette.actionInk, size: 26),
+                child: Icon(Icons.groups_outlined, color: context.palette.onHero, size: 26),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
-                child: Text(LocaleKeys.mobile_teams_empty_title.tr(), style: AppTextStyles.sectionTitle),
+                // La tarjeta sube sobre la cabecera verde (HeroOverlap): el título cae sobre ese verde y se lee en blanco suave.
+                child: Text(LocaleKeys.mobile_teams_empty_title.tr(), style: AppTextStyles.sectionTitle.copyWith(color: context.palette.onHero)),
               ),
             ],
           ),
