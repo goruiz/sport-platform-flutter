@@ -24,4 +24,9 @@ class ThemePreferenceNotifier extends ChangeNotifier {
     notifyListeners();
     await ThemePreferenceStorage.save(preference);
   }
+
+  /// Pasa al aspecto contrario al que se está viendo [shown]. Se parte de lo que se ve y no de la preferencia, porque con
+  /// «Automático» la preferencia no dice si ahora es claro u oscuro; el botón rápido deja de seguir al sistema y fija el
+  /// aspecto elegido.
+  Future<void> toggleFrom(Brightness shown) => select(shown == Brightness.dark ? ThemePreference.light : ThemePreference.dark);
 }

@@ -8,6 +8,7 @@ import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/modules/home/presentation/widgets/notification_bell.dart';
 import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
 import 'package:sport_platform/shared/widgets/brand_header.dart';
+import 'package:sport_platform/shared/widgets/theme_toggle_button.dart';
 
 /// La cabecera verde del Inicio: con varios equipos, de cuál es lo que se ve (y cómo cambiarlo); la campana de invitaciones
 /// y el saludo con el nombre de la persona.
@@ -49,6 +50,8 @@ class HomeHeader extends StatelessWidget {
           const Row(
             children: [
               Expanded(child: ActiveTeamPill(onHero: true)),
+              ThemeToggleButton(),
+              SizedBox(width: AppSpacing.sm),
               NotificationBell(),
             ],
           ),

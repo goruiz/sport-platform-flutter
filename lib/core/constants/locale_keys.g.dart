@@ -78,6 +78,8 @@ abstract class  LocaleKeys {
   static const home_greeting_afternoon = 'home.greeting_afternoon';
   static const home_greeting_evening = 'home.greeting_evening';
   static const home_guest_name = 'home.guest_name';
+  static const home_switch_to_dark_theme = 'home.switch_to_dark_theme';
+  static const home_switch_to_light_theme = 'home.switch_to_light_theme';
   static const home_section_quick_actions = 'home.section_quick_actions';
   static const home_action_create_team = 'home.action_create_team';
   static const home_action_create_tournament = 'home.action_create_tournament';

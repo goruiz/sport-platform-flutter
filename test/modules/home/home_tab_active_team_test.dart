@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
 import 'package:sport_platform/core/services/session_service.dart';
+import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
 import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
 import 'package:sport_platform/modules/teams/data/datasource/teams_service.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
@@ -152,6 +153,7 @@ Future<void> _openHome(WidgetTester tester, {Map<String, List<EventModel>>? even
   getIt.registerSingleton<StandingsService>(_FakeStandingsService());
   getIt.registerSingleton<PlayersService>(_FakePlayersService());
   getIt.registerSingleton<ActiveTeamNotifier>(ActiveTeamNotifier());
+  getIt.registerSingleton<ThemePreferenceNotifier>(ThemePreferenceNotifier());
   getIt.registerSingleton<EmailVerificationNotifier>(EmailVerificationNotifier(AccountService()));
   getIt.registerSingleton<InvitationsNotifier>(
     InvitationsNotifier(TeamInvitationsService(), SessionService(resetSessionScopedState: () {})),

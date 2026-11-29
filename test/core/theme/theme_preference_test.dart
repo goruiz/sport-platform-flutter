@@ -62,6 +62,19 @@ void main() {
       expect(await ThemePreferenceStorage.load(), ThemePreference.light);
     });
 
+    test('el botón rápido pasa de claro a oscuro y de oscuro a claro, aunque la preferencia siga al sistema', () async {
+      final notifier = ThemePreferenceNotifier();
+      expect(notifier.preference, ThemePreference.system);
+
+      await notifier.toggleFrom(Brightness.light);
+      expect(notifier.preference, ThemePreference.dark);
+      expect(await ThemePreferenceStorage.load(), ThemePreference.dark);
+
+      await notifier.toggleFrom(Brightness.dark);
+      expect(notifier.preference, ThemePreference.light);
+      expect(await ThemePreferenceStorage.load(), ThemePreference.light);
+    });
+
     test('volver a elegir el mismo aspecto no avisa de nada', () async {
       final notifier = ThemePreferenceNotifier();
       var notifications = 0;

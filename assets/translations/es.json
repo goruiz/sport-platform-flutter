@@ -79,6 +79,8 @@
     "greeting_afternoon": "Buenas tardes,",
     "greeting_evening": "Buenas noches,",
     "guest_name": "Campeón",
+    "switch_to_dark_theme": "Cambiar a modo oscuro",
+    "switch_to_light_theme": "Cambiar a modo claro",
     "section_quick_actions": "Explorar",
     "action_create_team": "Crear equipo",
     "action_create_tournament": "Crear torneo",
