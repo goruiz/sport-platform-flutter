@@ -14,8 +14,8 @@ import 'package:sport_platform/core/routes/app_navigator.dart';
 import 'package:sport_platform/core/services/auth_storage.dart';
 import 'package:sport_platform/core/services/locale_storage.dart';
 import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_theme.dart';
+import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
 import 'package:sport_platform/modules/auth/presentation/pages/login_page.dart';
 import 'package:sport_platform/modules/auth/presentation/pages/password_recovery_page.dart';
 import 'package:sport_platform/modules/home/presentation/pages/home_page.dart';
@@ -32,6 +32,8 @@ void main() async {
   setupServiceLocator();
   registerModules();
   final startLocale = await LocaleStorage.load();
+  // Se lee antes del primer cuadro para que la app no abra en un aspecto y salte a otro.
+  await getIt<ThemePreferenceNotifier>().load();
   EasyLocalization.logger.enableBuildModes = [];
   runApp(
     EasyLocalization(
@@ -50,16 +52,22 @@ class SportsPlatform extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      navigatorKey: AppNavigator.key,
-      theme: AppTheme.sportsPlatform,
-      title: AppConstants.appName.value,
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      builder: (context, child) => AppViewport(child: child ?? const SizedBox.shrink()),
-      home: const _AppRouter(),
+    final themePreference = getIt<ThemePreferenceNotifier>();
+    return ListenableBuilder(
+      listenable: themePreference,
+      builder: (context, _) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        navigatorKey: AppNavigator.key,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: themePreference.themeMode,
+        title: AppConstants.appName.value,
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+        builder: (context, child) => AppViewport(child: child ?? const SizedBox.shrink()),
+        home: const _AppRouter(),
+      ),
     );
   }
 }
@@ -244,12 +252,7 @@ class _AppRouterState extends State<_AppRouter> {
       future: _initSession(),
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Scaffold(
-            backgroundColor: AppColors.backgroundEnd,
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
+          return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
         return snapshot.data == true ? const HomePage() : const LoginPage();
       },

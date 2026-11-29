@@ -75,7 +75,7 @@ Future<void> _settleAfterReload(WidgetTester tester) async {
 }
 
 Future<void> _tapLeaveButton(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(OutlinedButton, 'Abandonar equipo'));
+  await tester.tap(find.widgetWithText(TextButton, 'Abandonar equipo'));
   await tester.pumpAndSettle();
 }
 
@@ -88,7 +88,7 @@ void main() {
     await _openTeamsPage(tester, _FakePlayersService());
 
     expect(find.text('Los Tigres'), findsWidgets);
-    expect(find.widgetWithText(OutlinedButton, 'Abandonar equipo'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsOneWidget);
   });
 
   testWidgets('pide confirmación con el nombre del equipo y, si cancela, no lo abandona', (tester) async {
@@ -104,7 +104,7 @@ void main() {
 
     expect(players.leftPlayerIds, isEmpty);
     expect(find.text('¿Abandonar Los Tigres?'), findsNothing);
-    expect(find.widgetWithText(OutlinedButton, 'Abandonar equipo'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsOneWidget);
   });
 
   testWidgets('al confirmar sale del equipo, avisa y la pantalla queda como la de quien no tiene equipo', (tester) async {
@@ -118,7 +118,7 @@ void main() {
     expect(players.leftPlayerIds, ['ana']);
     expect(find.text('Saliste del equipo.'), findsOneWidget);
     expect(find.text('Aún no tienes un equipo'), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Abandonar equipo'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsNothing);
   });
 
   testWidgets('al capitán se le avisa que también pierde la capitanía', (tester) async {
@@ -146,7 +146,7 @@ void main() {
     await _settleAfterReload(tester);
 
     expect(find.text('No se pudo abandonar el equipo. Inténtalo de nuevo.'), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Abandonar equipo'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsOneWidget);
     expect(find.text('Aún no tienes un equipo'), findsNothing);
   });
 }

@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Lo primero que ve quien aún no tiene equipo: sin equipo no hay partidos que mostrar, así que el inicio
 /// le ofrece directamente lo único que puede hacer, escribir el código que le dio su administrador.
@@ -16,7 +16,7 @@ class JoinTeamCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      accent: AppColors.primaryLight,
+      accent: context.palette.action,
       padding: const EdgeInsets.all(AppSpacing.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -27,10 +27,10 @@ class JoinTeamCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: AppColors.primaryLight.withValues(alpha: 0.2),
+                  color: context.palette.action.withValues(alpha: 0.2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.groups_outlined, color: AppColors.primaryLight, size: 26),
+                child: Icon(Icons.groups_outlined, color: context.palette.actionInk, size: 26),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
@@ -39,7 +39,7 @@ class JoinTeamCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          Text(LocaleKeys.join_team_home_hint.tr(), style: AppTextStyles.bodyMuted),
+          Text(LocaleKeys.join_team_home_hint.tr(), style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2)),
           const SizedBox(height: AppSpacing.lg),
           SizedBox(
             width: double.infinity,

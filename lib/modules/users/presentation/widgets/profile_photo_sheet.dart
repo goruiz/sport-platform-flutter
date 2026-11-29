@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Lo que la persona decide hacer con su foto de perfil.
 enum ProfilePhotoAction { takePhoto, chooseFromGallery, remove }
@@ -50,7 +50,7 @@ class _ProfilePhotoSheet extends StatelessWidget {
                 ProfilePhotoAction.remove,
                 Icons.delete_outline,
                 LocaleKeys.mobile_profile_photo_remove.tr(),
-                color: AppColors.error,
+                color: context.palette.liveInk,
               ),
           ],
         ),
@@ -63,12 +63,12 @@ class _ProfilePhotoSheet extends StatelessWidget {
     ProfilePhotoAction action,
     IconData icon,
     String label, {
-    Color color = AppColors.white,
+    Color? color,
   }) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-      leading: Icon(icon, color: color == AppColors.white ? AppColors.primaryLight : color),
-      title: Text(label, style: AppTextStyles.body.copyWith(fontSize: 16, color: color)),
+      leading: Icon(icon, color: color ?? context.palette.ink2),
+      title: Text(label, style: AppTextStyles.body.copyWith(fontSize: 16, color: color ?? context.palette.ink)),
       onTap: () => Navigator.of(context).pop(action),
     );
   }

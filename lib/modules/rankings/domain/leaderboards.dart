@@ -86,3 +86,11 @@ EventModel? resolveSelectedEvent(List<EventModel> events, String? currentEventId
   }
   return pickDefaultEvent(events);
 }
+
+/// El puesto (desde 1) de un jugador en un listado ya ordenado ([buildLeaderboard]), o null si no está en él: no tiene nada
+/// que contar o no es de los jugadores que se muestran.
+int? findPlayerRank(List<PlayerStatsModel> leaders, String? playerId) {
+  if (playerId == null || playerId.isEmpty) return null;
+  final index = leaders.indexWhere((player) => player.playerId == playerId);
+  return index < 0 ? null : index + 1;
+}

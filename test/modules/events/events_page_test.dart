@@ -13,6 +13,8 @@ import 'package:sport_platform/modules/events/shared/domain/enums/event_status.d
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
 import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
+import 'package:sport_platform/shared/widgets/app_search_field.dart';
+import 'package:sport_platform/shared/widgets/scope_segmented.dart';
 
 import '../../support/builders.dart';
 import '../../support/real_translations.dart';
@@ -93,7 +95,7 @@ Future<void> _pumpFrames(WidgetTester tester, {int frames = 10}) async {
 
 /// Un segmento del selector «Mi equipo / Todos» (el chip de estado «Todos» también existe, por eso se acota).
 Finder _scopeSegment(String label) =>
-    find.descendant(of: find.byType(SegmentedButton<EventsScope>), matching: find.text(label));
+    find.descendant(of: find.byType(ScopeSegmented<EventsScope>), matching: find.text(label));
 
 void main() {
   setUpAll(initRealTranslations);
@@ -103,7 +105,7 @@ void main() {
   testWidgets('con varios equipos abre en «Mi equipo»: el equipo activo y solo sus eventos', (tester) async {
     await _openEvents(tester, player: _playerIn([_tigres, _pumas]));
 
-    expect(find.byType(SegmentedButton<EventsScope>), findsOneWidget);
+    expect(find.byType(ScopeSegmented<EventsScope>), findsOneWidget);
     expect(find.byType(ActiveTeamPill), findsOneWidget);
     expect(find.text('Tigres'), findsOneWidget);
     expect(find.text('Liga de barrio'), findsOneWidget);
@@ -154,7 +156,7 @@ void main() {
   testWidgets('con un solo equipo no hay nada que cambiar: sin píldora, pero con «Mi equipo» y «Todos»', (tester) async {
     await _openEvents(tester, player: _playerIn([_tigres]));
 
-    expect(find.byType(SegmentedButton<EventsScope>), findsOneWidget);
+    expect(find.byType(ScopeSegmented<EventsScope>), findsOneWidget);
     expect(find.text('Tigres'), findsNothing);
     expect(find.text('Liga de barrio'), findsOneWidget);
   });
@@ -175,8 +177,22 @@ void main() {
   testWidgets('quien aún no tiene equipo ve todos los eventos y no el selector', (tester) async {
     await _openEvents(tester, player: null);
 
-    expect(find.byType(SegmentedButton<EventsScope>), findsNothing);
+    expect(find.byType(ScopeSegmented<EventsScope>), findsNothing);
     expect(find.byType(ActiveTeamPill), findsNothing);
     expect(find.text('Copa pública'), findsOneWidget);
+  });
+  testWidgets('la lupa abre la búsqueda y volver a tocarla la cierra y borra lo escrito', (tester) async {
+    await _openEvents(tester, player: null);
+    expect(find.byType(AppSearchField), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.search).first);
+    await _pumpFrames(tester, frames: 2);
+    expect(find.byType(AppSearchField), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'copa');
+    await tester.tap(find.bySemanticsLabel('Buscar torneos').first);
+    await _pumpFrames(tester, frames: 2);
+
+    expect(find.byType(AppSearchField), findsNothing);
   });
 }

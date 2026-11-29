@@ -11,11 +11,15 @@ import 'package:sport_platform/modules/teams/data/models/team_model.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/modules/teams/presentation/pages/teams_page.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
+import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
+import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
 
 import '../../support/real_translations.dart';
 
-/// Un jugador puede jugar en varios equipos, uno por organización: la pantalla los ofrece en un carrusel de tarjetas (el
-/// último al que entró primero), muestra el detalle del elegido y ese equipo pasa a ser el activo de toda la app.
+/// Un jugador puede jugar en varios equipos, uno por organización: la pantalla los ofrece en una fila de fichas (el último
+/// al que entró primero), muestra el detalle del elegido y ese equipo pasa a ser el activo de toda la app.
 const _tigres = TeamModel(id: 'team-1', name: 'Los Tigres');
 const _pumas = TeamModel(id: 'team-2', name: 'Los Pumas');
 
@@ -73,6 +77,17 @@ class _FakeTeamsService extends TeamsService {
       };
 }
 
+/// El rendimiento lee los partidos y las estadísticas del equipo: aquí no hay ninguno jugado.
+class _FakeMatchesService extends MatchesService {
+  @override
+  Future<List<MatchModel>> getMine() async => const [];
+}
+
+class _FakePlayerStatsService extends PlayerStatsService {
+  @override
+  Future<List<PlayerStatsModel>> getByEvent(String eventId) async => const [];
+}
+
 const _menuItem = MenuItemModel(id: 'menu-teams', name: 'Equipo');
 
 Future<void> _openTeamsPage(WidgetTester tester, _FakePlayersService players) async {
@@ -83,21 +98,18 @@ Future<void> _openTeamsPage(WidgetTester tester, _FakePlayersService players) as
   getIt.registerSingleton<PlayersService>(players);
   getIt.registerSingleton<TeamsService>(_FakeTeamsService());
   getIt.registerSingleton<ActiveTeamNotifier>(ActiveTeamNotifier());
+  getIt.registerSingleton<MatchesService>(_FakeMatchesService());
+  getIt.registerSingleton<PlayerStatsService>(_FakePlayerStatsService());
   await pumpWithRealTranslations(tester, home: (_) => const TeamsPage(item: _menuItem));
   await tester.pumpAndSettle();
 }
 
-Finder _card(String teamId) => find.byKey(ValueKey('team-card-$teamId'));
+Finder _chip(String teamId) => find.byKey(ValueKey('team-chip-$teamId'));
 
 Finder _detail(String teamId) => find.byKey(ValueKey('team-detail-$teamId'));
 
-/// Las flechas bajo el carrusel (su tooltip es lo que lee un lector de pantalla).
-Finder get _nextArrow => find.byTooltip('Equipo siguiente');
-
-Finder get _previousArrow => find.byTooltip('Equipo anterior');
-
-Future<void> _goToNextTeam(WidgetTester tester) async {
-  await tester.tap(_nextArrow);
+Future<void> _selectTeam(WidgetTester tester, String teamId) async {
+  await tester.tap(_chip(teamId));
   await tester.pumpAndSettle();
 }
 
@@ -113,7 +125,7 @@ Future<void> _settleAfterReload(WidgetTester tester) async {
 }
 
 Future<void> _tapLeaveButton(WidgetTester tester) async {
-  await tester.tap(find.widgetWithText(OutlinedButton, 'Abandonar equipo'));
+  await tester.tap(find.widgetWithText(TextButton, 'Abandonar equipo'));
   await tester.pumpAndSettle();
 }
 
@@ -122,69 +134,44 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   tearDown(getIt.reset);
 
-  testWidgets('quien juega en varios equipos ve su tarjeta y el detalle del último al que entró', (tester) async {
+  testWidgets('quien juega en varios equipos ve una ficha por equipo y el detalle del último al que entró', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService());
 
-    expect(find.text('Tus equipos (2)'), findsOneWidget);
+    expect(_chip('team-1'), findsOneWidget);
+    expect(_chip('team-2'), findsOneWidget);
     expect(find.textContaining('La app muestra la información del equipo que elijas'), findsOneWidget);
-    expect(_card('team-1'), findsOneWidget);
     expect(_detail('team-1'), findsOneWidget);
     expect(_detail('team-2'), findsNothing);
     expect(find.text('Luis Gómez'), findsOneWidget);
     expect(find.text('Eva Gómez'), findsNothing);
-    expect(find.byType(ChoiceChip), findsNothing);
     // Una sola acción de abandonar: la del equipo elegido.
-    expect(find.widgetWithText(OutlinedButton, 'Abandonar equipo'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsOneWidget);
   });
 
-  testWidgets('la tarjeta del equipo elegido queda dentro de los márgenes de la pantalla', (tester) async {
+  testWidgets('la tarjeta del equipo dice quién es su capitán, o que lo es la persona', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService());
 
-    final rect = tester.getRect(_card('team-1'));
-    expect(rect.left, 16);
-    expect(rect.right, 800 - 16);
+    // En Los Tigres la capitana es Ana, la persona de la cuenta.
+    expect(find.text('Eres el capitán'), findsOneWidget);
+    expect(find.text('2 jugadores'), findsOneWidget);
+
+    await _selectTeam(tester, 'team-2');
+
+    expect(find.text('Capitán: Eva Gómez'), findsOneWidget);
+    expect(find.text('Eres el capitán'), findsNothing);
   });
 
-  testWidgets('las flechas pasan de un equipo al otro, y la de un extremo se apaga', (tester) async {
+  testWidgets('elegir otra ficha cambia el detalle y el equipo activo de toda la app, que se guarda en el dispositivo', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService());
-    expect(tester.widget<IconButton>(find.ancestor(of: find.byIcon(Icons.chevron_left_rounded), matching: find.byType(IconButton))).onPressed, isNull);
+    final activeTeam = getIt<ActiveTeamNotifier>();
+    expect(activeTeam.activeTeamId, 'team-1');
 
-    await _goToNextTeam(tester);
+    await _selectTeam(tester, 'team-2');
 
     expect(_detail('team-2'), findsOneWidget);
     expect(_detail('team-1'), findsNothing);
     expect(find.text('Eva Gómez'), findsOneWidget);
     expect(find.text('Luis Gómez'), findsNothing);
-    expect(tester.widget<IconButton>(find.ancestor(of: find.byIcon(Icons.chevron_right_rounded), matching: find.byType(IconButton))).onPressed, isNull);
-
-    await tester.tap(_previousArrow);
-    await tester.pumpAndSettle();
-    expect(_detail('team-1'), findsOneWidget);
-    expect(find.text('Luis Gómez'), findsOneWidget);
-  });
-
-  testWidgets('deslizar el carrusel elige el equipo vecino, y se puede volver deslizando', (tester) async {
-    await _openTeamsPage(tester, _FakePlayersService());
-
-    // Más de media página (800 / 2) más la holgura táctil que el arrastre de la prueba descuenta.
-    await tester.drag(find.byType(PageView), const Offset(-500, 0));
-    await tester.pumpAndSettle();
-    expect(_detail('team-2'), findsOneWidget);
-    expect(find.text('Eva Gómez'), findsOneWidget);
-
-    await tester.drag(find.byType(PageView), const Offset(500, 0));
-    await tester.pumpAndSettle();
-    expect(_detail('team-1'), findsOneWidget);
-    expect(find.text('Luis Gómez'), findsOneWidget);
-  });
-
-  testWidgets('el equipo elegido pasa a ser el activo de toda la app y se guarda en el dispositivo', (tester) async {
-    await _openTeamsPage(tester, _FakePlayersService());
-    final activeTeam = getIt<ActiveTeamNotifier>();
-    expect(activeTeam.activeTeamId, 'team-1');
-
-    await _goToNextTeam(tester);
-
     expect(activeTeam.activeTeamId, 'team-2');
     expect((await SharedPreferences.getInstance()).getString('active_team_id'), 'team-2');
   });
@@ -206,45 +193,55 @@ void main() {
     expect(_detail('team-1'), findsOneWidget);
   });
 
-  testWidgets('cada tarjeta marca con una estrella si el jugador es capitán de ese equipo', (tester) async {
+  testWidgets('la ficha de un equipo del que es capitán lleva una estrella', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService());
     final captainStar = find.byIcon(Icons.star_rounded);
 
-    expect(find.descendant(of: _card('team-1'), matching: captainStar), findsOneWidget);
-    expect(find.descendant(of: _card('team-1'), matching: find.text('2 jugadores · Capitán')), findsOneWidget);
-
-    await _goToNextTeam(tester);
-
-    expect(find.descendant(of: _card('team-2'), matching: captainStar), findsNothing);
-    expect(find.descendant(of: _card('team-2'), matching: find.text('2 jugadores')), findsOneWidget);
+    expect(find.descendant(of: _chip('team-1'), matching: captainStar), findsOneWidget);
+    expect(find.descendant(of: _chip('team-2'), matching: captainStar), findsNothing);
   });
 
-  testWidgets('un lector de pantalla lee la tarjeta con su equipo y dice que está elegida', (tester) async {
+  testWidgets('un lector de pantalla lee la ficha con su equipo y dice que está elegida', (tester) async {
     final semantics = tester.ensureSemantics();
     await _openTeamsPage(tester, _FakePlayersService());
 
-    final selected = tester.getSemantics(_card('team-1'));
+    final selected = tester.getSemantics(_chip('team-1'));
     expect(selected.label, allOf(contains('Los Tigres'), contains('Capitán')));
     expect(selected.flagsCollection.isSelected, Tristate.isTrue);
     semantics.dispose();
   });
 
-  testWidgets('en el detalle de cada equipo su capitán va primero', (tester) async {
+  testWidgets('en la plantilla de cada equipo su capitán va primero y la persona se reconoce con «Tú»', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService());
-    await _goToNextTeam(tester);
+    await _selectTeam(tester, 'team-2');
 
-    // En Los Pumas la capitana es Eva, y va antes que Ana.
-    expect(tester.getTopLeft(find.text('Eva Gómez')).dy, lessThan(tester.getTopLeft(find.text('Ana Gómez')).dy));
+    // En Los Pumas la capitana es Eva, y va antes que Ana, que es quien mira.
+    expect(tester.getTopLeft(find.text('Eva Gómez')).dy, lessThan(tester.getTopLeft(find.text('Ana Gómez (Tú)')).dy));
   });
 
-  testWidgets('con un solo equipo no hay nada que elegir: su tarjeta y su detalle', (tester) async {
+  testWidgets('«Rendimiento» abre la sección con cómo le va al equipo, sin salir de la pantalla', (tester) async {
+    await _openTeamsPage(tester, _FakePlayersService());
+    expect(find.text('Plantilla'), findsOneWidget);
+    expect(find.text('Rendimiento'), findsOneWidget);
+
+    await tester.tap(find.text('Rendimiento'));
+    await _settleAfterReload(tester);
+
+    // Sin partidos jugados: lo explica en vez de dejar la sección vacía, y la plantilla ya no se ve.
+    expect(find.text('Sin resultados todavía'), findsOneWidget);
+    expect(find.text('Luis Gómez'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Abandonar equipo'), findsNothing);
+
+    await tester.tap(find.text('Plantilla'));
+    await tester.pumpAndSettle();
+    expect(find.text('Luis Gómez'), findsOneWidget);
+  });
+
+  testWidgets('con un solo equipo no hay nada que elegir: sin fichas ni aviso, solo su tarjeta y su plantilla', (tester) async {
     await _openTeamsPage(tester, _FakePlayersService(teams: const [PlayerTeam(teamId: 'team-1', teamName: 'Los Tigres')]));
 
-    expect(find.text('Tu equipo'), findsOneWidget);
-    expect(find.textContaining('Tus equipos'), findsNothing);
+    expect(_chip('team-1'), findsNothing);
     expect(find.textContaining('La app muestra la información'), findsNothing);
-    expect(find.byType(PageView), findsNothing);
-    expect(_nextArrow, findsNothing);
     expect(find.text('Los Tigres'), findsOneWidget);
     expect(find.text('Luis Gómez'), findsOneWidget);
   });
@@ -270,7 +267,7 @@ void main() {
   testWidgets('abandonar saca solo del equipo elegido, y la pantalla sigue con el otro', (tester) async {
     final players = _FakePlayersService();
     await _openTeamsPage(tester, players);
-    await _goToNextTeam(tester);
+    await _selectTeam(tester, 'team-2');
 
     await _tapLeaveButton(tester);
     expect(find.text('¿Abandonar Los Pumas?'), findsOneWidget);
@@ -278,11 +275,11 @@ void main() {
     await _settleAfterReload(tester);
 
     expect(players.left, [(playerId: 'ana', teamId: 'team-2')]);
-    // No queda como quien no tiene equipo: le queda Los Tigres, ya sin carrusel, y pasa a ser el activo.
+    // No queda como quien no tiene equipo: le queda Los Tigres, ya sin fichas, y pasa a ser el activo.
     expect(find.text('Aún no tienes un equipo'), findsNothing);
     expect(_detail('team-1'), findsOneWidget);
     expect(find.text('Los Pumas'), findsNothing);
-    expect(find.byType(PageView), findsNothing);
+    expect(_chip('team-1'), findsNothing);
     expect(getIt<ActiveTeamNotifier>().activeTeamId, 'team-1');
   });
 
@@ -296,7 +293,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Jugadora de Los Pumas: no.
-    await _goToNextTeam(tester);
+    await _selectTeam(tester, 'team-2');
     await _tapLeaveButton(tester);
     expect(find.textContaining('También dejarás de ser el capitán.'), findsNothing);
   });

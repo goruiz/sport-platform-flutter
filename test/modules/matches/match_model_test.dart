@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sport_platform/core/network/json_reader.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import 'package:sport_platform/modules/matches/presentation/widgets/match_scoreboard.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_summary_card.dart';
 import 'package:sport_platform/shared/enums/match_status.dart';
 
 /// Lo que el backend siempre manda de un partido.
@@ -66,7 +65,6 @@ void main() {
     });
 
     test('un partido desconocido enseña su estado en vez de esconderlo como uno normal', () {
-      expect(MatchSummaryCard.shouldShowStatus(MatchStatus.unknown), isTrue);
       expect(MatchScoreboard.hasFirmSchedule(MatchStatus.unknown), isTrue);
     });
   });

@@ -5,6 +5,7 @@ import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/constants/app_constants.dart';
 import 'package:sport_platform/core/theme/app_colors.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 class AuthLogo extends StatelessWidget {
   const AuthLogo({super.key});
@@ -28,17 +29,17 @@ class AuthLogo extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(
+          child: Icon(
             Icons.sports_soccer,
             size: 50,
-            color: AppColors.white,
+            color: context.palette.onFill,
           ),
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
           AppConstants.appName.value,
-          style: const TextStyle(
-            color: AppColors.white,
+          style: TextStyle(
+            color: context.palette.onHero,
             fontSize: 32,
             fontWeight: FontWeight.bold,
             letterSpacing: 1,
@@ -47,7 +48,7 @@ class AuthLogo extends StatelessWidget {
         const SizedBox(height: AppSpacing.xs),
         Text(
           LocaleKeys.app_tagline.tr(),
-          style: AppTextStyles.secondary,
+          style: AppTextStyles.secondary.copyWith(color: context.palette.onHero2),
         ),
       ],
     );

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/constants/app_constants.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
@@ -13,17 +12,20 @@ import 'package:sport_platform/modules/events/event_types/leagues/presentation/p
 import 'package:sport_platform/modules/events/event_types/leagues/presentation/widgets/team_in_event_sections.dart';
 import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
 import 'package:sport_platform/modules/matches/presentation/pages/match_detail_page.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_summary_card.dart';
+import 'package:sport_platform/modules/matches/presentation/widgets/match_row.dart';
 import 'package:sport_platform/modules/rankings/domain/leaderboards.dart';
 import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/recent_form_chips.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_record_card.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_stats_card.dart';
+import 'package:sport_platform/modules/reports/presentation/widgets/team_balance_card.dart';
+import 'package:sport_platform/modules/reports/presentation/widgets/team_discipline_card.dart';
+import 'package:sport_platform/modules/reports/presentation/widgets/team_goals_row.dart';
 import 'package:sport_platform/modules/teams/domain/team_members.dart';
 import 'package:sport_platform/shared/enums/summary_status.dart';
 import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:sport_platform/shared/widgets/form_chip.dart';
+import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:sport_platform/shared/widgets/team_crest.dart';
 import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Un equipo dentro de un evento, para conocer a un rival: su balance y su racha, sus próximos partidos y últimos
 /// resultados, sus goleadores, sus tarjetas y, si el backend lo deja ver, su plantilla. Todo es de lectura.
@@ -34,12 +36,7 @@ class TeamInEventPage extends StatefulWidget {
   /// Los nombres de los equipos del evento por id, para rotular un partido cuyo nombre no vino.
   final Map<String, String> teamNames;
 
-  const TeamInEventPage({
-    super.key,
-    required this.event,
-    required this.team,
-    this.teamNames = const {},
-  });
+  const TeamInEventPage({super.key, required this.event, required this.team, this.teamNames = const {}});
 
   @override
   State<TeamInEventPage> createState() => _TeamInEventPageState();
@@ -68,8 +65,7 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
     super.dispose();
   }
 
-  String _nameOf(String teamId, String? backendName) =>
-      backendName ?? widget.teamNames[teamId] ?? '—';
+  String _nameOf(String teamId, String? backendName) => backendName ?? widget.teamNames[teamId] ?? '—';
 
   void _openMatch(MatchModel match) {
     Navigator.of(context).push(
@@ -88,51 +84,48 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
   Widget build(BuildContext context) {
     context.locale;
     return Scaffold(
-      backgroundColor: AppColors.backgroundEnd,
-      appBar: AppBar(title: Text(widget.team.teamName)),
-      body: ListenableBuilder(
-        listenable: _notifier,
-        builder: (context, _) => RefreshIndicator(
-          onRefresh: _notifier.load,
-          color: AppColors.primaryLight,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.page,
-              AppSpacing.lg,
-              AppSpacing.page,
-              AppSpacing.listBottom,
-            ),
-            children: [
-              _buildHeader(),
-              _gap,
-              ..._buildMatchesSections(),
-              ..._buildPlayersSections(),
-            ],
-          ),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ScreenHeader(title: widget.team.teamName, onBack: () => Navigator.of(context).maybePop()),
+          Expanded(child: _buildBody()),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody() {
+    return ListenableBuilder(
+      listenable: _notifier,
+      builder: (context, _) => RefreshIndicator(
+        onRefresh: _notifier.load,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.lg, AppSpacing.page, AppSpacing.listBottom),
+          children: [_buildHeader(), _gap, ..._buildMatchesSections(), ..._buildPlayersSections()],
         ),
       ),
     );
   }
 
   Widget _buildHeader() => AppCard(
-        child: Row(
-          children: [
-            InitialsAvatar(name: widget.team.teamName, size: 56),
-            const SizedBox(width: AppSpacing.lg),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(widget.team.teamName, style: AppTextStyles.pageTitle),
-                  const SizedBox(height: AppSpacing.hairline),
-                  Text(widget.event.name, style: AppTextStyles.caption),
-                ],
-              ),
-            ),
-          ],
+    child: Row(
+      children: [
+        TeamCrest(name: widget.team.teamName, size: 56),
+        const SizedBox(width: AppSpacing.lg),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(widget.team.teamName, style: AppTextStyles.sectionTitle.copyWith(color: context.palette.ink, fontSize: 22)),
+              const SizedBox(height: AppSpacing.hairline),
+              Text(widget.event.name, style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
+            ],
+          ),
         ),
-      );
+      ],
+    ),
+  );
 
   // --------------- Partidos: balance, racha, próximos y resultados ---------------
 
@@ -144,10 +137,7 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
       case SummaryStatus.failed:
         return [
           TeamInEventSectionTitle(title),
-          TeamInEventMessage(
-            message: LocaleKeys.leagues_team_detail_matches_error.tr(),
-            onRetry: _notifier.loadMatches,
-          ),
+          TeamInEventMessage(message: LocaleKeys.leagues_team_detail_matches_error.tr(), onRetry: _notifier.loadMatches),
           _gap,
         ];
       case SummaryStatus.ready:
@@ -159,11 +149,7 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
     final teamId = widget.team.teamId;
     final matches = splitTeamMatches(teamId, _notifier.eventMatches);
     if (matches.isEmpty) {
-      return [
-        TeamInEventSectionTitle(recordTitle),
-        TeamInEventMessage(message: LocaleKeys.leagues_team_detail_no_matches.tr()),
-        _gap,
-      ];
+      return [TeamInEventSectionTitle(recordTitle), TeamInEventMessage(message: LocaleKeys.leagues_team_detail_no_matches.tr()), _gap];
     }
     final limit = AppConstants.teamMatchesPreviewLimit.value;
     final record = buildTeamRecord(teamId, _notifier.eventMatches);
@@ -171,10 +157,11 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
     return [
       if (!record.isEmpty) ...[
         TeamInEventSectionTitle(recordTitle),
-        TeamRecordCard(record: record),
-        const SizedBox(height: AppSpacing.lg),
-        TeamInEventSectionTitle(LocaleKeys.reports_recent_form.tr()),
-        RecentFormChips(form: form),
+        TeamBalanceCard(record: record),
+        const SizedBox(height: AppSpacing.md),
+        TeamGoalsRow(record: record),
+        const SizedBox(height: AppSpacing.md),
+        AppCard(child: FormChipsRow(results: form)),
         _gap,
       ],
       if (matches.upcoming.isNotEmpty) ...[
@@ -191,23 +178,27 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
   }
 
   Iterable<Widget> _matchCards(Iterable<MatchModel> matches) => matches.map(
-        (match) => MatchSummaryCard(
-          match: match,
-          homeName: _nameOf(match.homeTeamId, match.homeTeamName),
-          awayName: _nameOf(match.awayTeamId, match.awayTeamName),
-          onTap: () => _openMatch(match),
-        ),
-      );
+    (match) => Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: MatchRow(
+        match: match,
+        homeName: _nameOf(match.homeTeamId, match.homeTeamName),
+        awayName: _nameOf(match.awayTeamId, match.awayTeamName),
+        myTeamId: widget.team.teamId,
+        onTap: () => _openMatch(match),
+      ),
+    ),
+  );
 
   // --------------- Jugadores: goleadores, tarjetas y plantilla ---------------
 
   List<Widget> _buildPlayersSections() => [
-        ..._buildStatsSections(),
-        if (_notifier.rosterStatus == SummaryStatus.ready && _notifier.roster.isNotEmpty) ...[
-          TeamInEventSectionTitle(LocaleKeys.mobile_teams_players.tr()),
-          TeamRosterList(players: sortCaptainFirst(_notifier.roster)),
-        ],
-      ];
+    ..._buildStatsSections(),
+    if (_notifier.rosterStatus == SummaryStatus.ready && _notifier.roster.isNotEmpty) ...[
+      TeamInEventSectionTitle(LocaleKeys.mobile_teams_players.tr()),
+      TeamRosterList(players: sortCaptainFirst(_notifier.roster)),
+    ],
+  ];
 
   List<Widget> _buildStatsSections() {
     final scorersTitle = LocaleKeys.leagues_team_detail_scorers_title.tr();
@@ -217,10 +208,7 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
       case SummaryStatus.failed:
         return [
           TeamInEventSectionTitle(scorersTitle),
-          TeamInEventMessage(
-            message: LocaleKeys.leagues_team_detail_stats_error.tr(),
-            onRetry: _notifier.loadStats,
-          ),
+          TeamInEventMessage(message: LocaleKeys.leagues_team_detail_stats_error.tr(), onRetry: _notifier.loadStats),
           _gap,
         ];
       case SummaryStatus.ready:
@@ -229,14 +217,8 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
   }
 
   List<Widget> _buildLoadedStatsSections(String scorersTitle) {
-    final teamStats = filterStatsByScope(
-      _notifier.eventStats,
-      LeaderboardScope.myTeam,
-      [widget.team.teamId],
-    );
-    final scorers = buildLeaderboard(teamStats, LeaderboardKind.scorers)
-        .take(AppConstants.teamMatchesPreviewLimit.value)
-        .toList();
+    final teamStats = filterStatsByScope(_notifier.eventStats, LeaderboardScope.myTeam, [widget.team.teamId]);
+    final scorers = buildLeaderboard(teamStats, LeaderboardKind.scorers).take(AppConstants.teamMatchesPreviewLimit.value).toList();
     return [
       TeamInEventSectionTitle(scorersTitle),
       if (scorers.isEmpty)
@@ -245,7 +227,8 @@ class _TeamInEventPageState extends State<TeamInEventPage> {
         TeamScorersList(scorers: scorers),
       const SizedBox(height: AppSpacing.lg),
       TeamInEventSectionTitle(LocaleKeys.leagues_team_detail_discipline_title.tr()),
-      TeamStatsCard(
+      TeamDisciplineCard(
+        recentForm: const [],
         disciplineStatus: SummaryStatus.ready,
         discipline: buildTeamDiscipline(widget.team.teamId, [_notifier.eventStats]),
       ),

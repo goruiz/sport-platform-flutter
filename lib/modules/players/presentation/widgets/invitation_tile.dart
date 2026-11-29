@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/utils/date_formatters.dart';
 import 'package:sport_platform/modules/players/data/models/team_invitation_model.dart';
 import 'package:sport_platform/shared/widgets/app_card.dart';
 import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Una invitación a un equipo con sus dos respuestas: aceptar o rechazar.
 class InvitationTile extends StatelessWidget {
@@ -45,7 +45,7 @@ class InvitationTile extends StatelessWidget {
                   children: [
                     Text(teamName, style: AppTextStyles.cardTitle.copyWith(fontSize: 16)),
                     const SizedBox(height: AppSpacing.hairline),
-                    Text(LocaleKeys.invitations_invited_you.tr(), style: AppTextStyles.caption),
+                    Text(LocaleKeys.invitations_invited_you.tr(), style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
                   ],
                 ),
               ),
@@ -55,11 +55,11 @@ class InvitationTile extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Row(
               children: [
-                const Icon(Icons.schedule, size: 15, color: AppColors.whiteSubtle),
+                Icon(Icons.schedule, size: 15, color: context.palette.ink3),
                 const SizedBox(width: AppSpacing.tight),
                 Text(
                   LocaleKeys.invitations_expires.tr(args: [DateFormatters.date(expiresAt)]),
-                  style: AppTextStyles.caption,
+                  style: AppTextStyles.caption.copyWith(color: context.palette.ink3),
                 ),
               ],
             ),
@@ -78,10 +78,10 @@ class InvitationTile extends StatelessWidget {
                 child: FilledButton(
                   onPressed: busy ? null : onAccept,
                   child: busy
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                          child: CircularProgressIndicator(strokeWidth: 2, color: context.palette.onAction),
                         )
                       : Text(LocaleKeys.invitations_accept.tr()),
                 ),

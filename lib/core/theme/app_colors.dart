@@ -1,41 +1,25 @@
 import 'package:flutter/material.dart';
 
+/// Lo que es igual en claro y en oscuro: la marca, el degradado de las cabeceras, los escudos de equipo y las tarjetas del
+/// árbitro. Las superficies, el texto y los estados dependen del modo y salen de `AppPalette` (`context.palette`).
 class AppColors {
+  /// El verde de la marca. Con él se pinta el círculo del logo; para un botón o un elemento activo usa `palette.action`.
   static const Color primary = Color(0xFF2E7D32);
   static const Color primaryLight = Color(0xFF4CAF50);
-  static const Color primaryDark = Color(0xFF0A1F0A);
+
+  /// El degradado de las cabeceras: de `backgroundStart` (arriba) a `backgroundEnd` (abajo).
   static const Color backgroundStart = Color(0xFF1B5E20);
   static const Color backgroundEnd = Color(0xFF071407);
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color whiteSubtle = Color(0xB3FFFFFF);
-  static const Color inputFill = Color(0x1AFFFFFF);
-  static const Color inputBorder = Color(0x33FFFFFF);
-  static const Color error = Color(0xFFEF5350);
-  static const Color success = Color(0xFF4CAF50);
-  static const Color warning = Color(0xFFFF9800);
-  static const Color info = Color(0xFF2196F3);
-  static const Color sheetBackground = Color(0xFF0F2A0F);
-  static const Color warningLight = Color(0xFFFFB347);
-  static const Color rescheduled = Color(0xFF64B5F6);
-  static const Color podiumGold = Color(0xFFFFD700);
-  static const Color podiumSilver = Color(0xFFB0B8C1);
-  static const Color podiumBronze = Color(0xFFCD7F32);
-  static const Color cardYellow = Color(0xFFFFEB3B);
+
+  /// La tarjeta amarilla y la roja de un partido, que se reconocen por su color en los dos modos.
+  static const Color cardYellow = Color(0xFFF5C400);
   static const Color cardRed = Color(0xFFE53935);
 
-  /// Fondo de los botones principales. Con texto blanco da un contraste de 5:1; el verde claro
-  /// ([primaryLight]) solo da 2,8:1, así que se reserva para iconos, enlaces y acentos sobre fondo oscuro.
-  static const Color action = primary;
+  /// Los matices (0 a 360) de los escudos de equipo y de las iniciales de una persona: cada nombre toma siempre el mismo.
+  /// La saturación y la claridad de un escudo salen de [crestBackgroundSaturation], [crestForegroundSaturation] y de
+  /// `AppPalette`, que las invierte en oscuro.
+  static const List<double> crestPalette = [123, 210, 21, 291, 186, 337, 47, 200];
 
-  /// Los colores de los escudos de equipo: cada equipo toma siempre el mismo según su nombre.
-  static const List<Color> crestPalette = [
-    Color(0xFF2E7D32),
-    Color(0xFF1565C0),
-    Color(0xFFE65100),
-    Color(0xFF6A1B9A),
-    Color(0xFF00838F),
-    Color(0xFFAD1457),
-    Color(0xFF9E7B00),
-    Color(0xFF37474F),
-  ];
+  static const double crestBackgroundSaturation = 0.45;
+  static const double crestForegroundSaturation = 0.55;
 }

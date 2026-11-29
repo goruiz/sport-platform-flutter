@@ -16,7 +16,8 @@ Future<void> initRealTranslations() async {
 }
 
 /// Pinta [home] con los diccionarios reales de `assets/translations`, cargados como los carga la app (EasyLocalization
-/// y los delegados de un MaterialApp).
+/// y los delegados de un MaterialApp), con el [theme] que se pida (el de Material por defecto; `AppTheme.light` o `AppTheme.dark`
+/// para ver un componente en cada modo).
 ///
 /// Mientras se cargan, `tr()` responde la propia clave y EasyLocalization no construye nada. Leer los assets es E/S
 /// real, que el reloj simulado de los tests no espera, así que se espera fuera de él hasta que [home] se construye; si
@@ -25,6 +26,7 @@ Future<void> pumpWithRealTranslations(
   WidgetTester tester, {
   required Widget Function(BuildContext context) home,
   Locale locale = const Locale('es'),
+  ThemeData? theme,
 }) async {
   var hasBuilt = false;
 
@@ -37,6 +39,7 @@ Future<void> pumpWithRealTranslations(
         startLocale: locale,
         child: Builder(
           builder: (easyContext) => MaterialApp(
+            theme: theme,
             localizationsDelegates: easyContext.localizationDelegates,
             supportedLocales: easyContext.supportedLocales,
             locale: easyContext.locale,

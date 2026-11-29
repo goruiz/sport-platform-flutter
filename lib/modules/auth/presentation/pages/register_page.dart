@@ -7,10 +7,11 @@ import 'package:sport_platform/core/network/api_endpoints.dart';
 import 'package:sport_platform/core/network/dio_client.dart';
 import 'package:sport_platform/core/services/auth_storage.dart';
 import 'package:sport_platform/core/services/user_session.dart';
+import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
 import 'package:sport_platform/modules/auth/presentation/widgets/register_body.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/gradient_background.dart';
+import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -81,7 +82,8 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GradientBackground(
+      body: AuthPanelLayout(
+        header: const AuthLogo(),
         child: RegisterBody(
           formKey: _formKey,
           emailController: _emailController,

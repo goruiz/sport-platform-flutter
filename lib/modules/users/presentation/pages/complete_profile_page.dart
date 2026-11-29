@@ -11,9 +11,10 @@ import 'package:sport_platform/core/models/user_entity.dart';
 import 'package:sport_platform/modules/users/domain/entities/user_profile_update.dart';
 import 'package:sport_platform/modules/users/domain/profile_field_errors.dart';
 import 'package:sport_platform/modules/users/domain/repositories/i_user_profile_repository.dart';
+import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
 import 'package:sport_platform/modules/users/presentation/widgets/complete_profile_body.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/gradient_background.dart';
+import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
 
 class CompleteProfilePage extends StatefulWidget {
   final bool editing;
@@ -144,14 +145,8 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: widget.editing
-          ? AppBar(
-              backgroundColor: Colors.transparent,
-              foregroundColor: Colors.white,
-              elevation: 0,
-            )
-          : null,
-      body: GradientBackground(
+      body: AuthPanelLayout(
+        header: const AuthLogo(),
         child: CompleteProfileBody(
           formKey: _formKey,
           firstNameController: _firstNameController,

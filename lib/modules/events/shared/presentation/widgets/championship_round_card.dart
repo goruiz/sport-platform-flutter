@@ -2,10 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
 import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
 import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Una ronda de la llave (Final, Semifinales…) con sus cruces.
 class ChampionshipRoundCard extends StatelessWidget {
@@ -28,8 +28,8 @@ class ChampionshipRoundCard extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.sm, left: AppSpacing.xs),
           child: Text(
             title.key.tr(args: title.args),
-            style: const TextStyle(
-              color: AppColors.white,
+            style: TextStyle(
+              color: context.palette.ink,
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),
@@ -62,9 +62,9 @@ class _TieTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.inputFill,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(AppRadius.compact),
-        border: Border.all(color: AppColors.inputBorder),
+        border: Border.all(color: context.palette.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,8 +72,8 @@ class _TieTile extends StatelessWidget {
           if (stage != null && _labelledStages.contains(stage)) ...[
             Text(
               stage.translationKey.tr(),
-              style: const TextStyle(
-                color: AppColors.primaryLight,
+              style: TextStyle(
+                color: context.palette.actionInk,
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
               ),
@@ -89,8 +89,8 @@ class _TieTile extends StatelessWidget {
           if (tie.bye)
             Text(
               LocaleKeys.championship_bye.tr(),
-              style: const TextStyle(
-                color: AppColors.whiteSubtle,
+              style: TextStyle(
+                color: context.palette.ink2,
                 fontSize: 12,
                 fontStyle: FontStyle.italic,
               ),
@@ -105,7 +105,7 @@ class _TieTile extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               LocaleKeys.championship_needs_tiebreak.tr(),
-              style: const TextStyle(color: AppColors.warning, fontSize: 12),
+              style: TextStyle(color: context.palette.warnInk, fontSize: 12),
             ),
           ],
         ],
@@ -134,22 +134,22 @@ class _TeamLine extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: isWinner ? AppColors.primaryLight : AppColors.white,
+              color: isWinner ? context.palette.actionInk : context.palette.ink,
               fontSize: 14,
               fontWeight: isWinner ? FontWeight.bold : FontWeight.w500,
             ),
           ),
         ),
         if (isWinner)
-          const Padding(
-            padding: EdgeInsets.only(right: AppSpacing.sm),
-            child: Icon(Icons.check_circle, size: 16, color: AppColors.primaryLight),
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.sm),
+            child: Icon(Icons.check_circle, size: 16, color: context.palette.actionInk),
           ),
         if (goals != null)
           Text(
             '$goals',
             style: TextStyle(
-              color: isWinner ? AppColors.primaryLight : AppColors.white,
+              color: isWinner ? context.palette.actionInk : context.palette.ink,
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),

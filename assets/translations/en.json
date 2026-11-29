@@ -9,7 +9,6 @@
     "password_hint": "Password",
     "forgot_password": "Forgot password?",
     "sign_in": "Sign In",
-    "or_continue_with": "or continue with",
     "no_account": "Don't have an account? ",
     "sign_up": "Sign Up",
     "email_required": "Enter your email",
@@ -42,8 +41,6 @@
     "reset_token_invalid": "This link has expired or was already used. Request a new one.",
     "passwords_do_not_match": "Passwords do not match",
     "back_to_login": "Back to sign in",
-    "google": "Google",
-    "apple": "Apple",
     "show_hide_password": "Show or hide the password"
   },
   "register": {
@@ -56,7 +53,6 @@
     "sign_up_button": "Create Account",
     "already_have_account": "Already have an account? ",
     "sign_in_link": "Sign In",
-    "or_continue_with": "or continue with",
     "name_required": "Enter your full name",
     "name_too_short": "Name must be at least 2 characters",
     "email_required": "Enter your email",
@@ -66,8 +62,6 @@
     "password_weak": "Must include uppercase, lowercase, number and special character",
     "confirm_password_required": "Confirm your password",
     "passwords_do_not_match": "Passwords do not match",
-    "google": "Google",
-    "apple": "Apple",
     "success": "Registration successful",
     "error": "Error registering. Please try again.",
     "email_already_exists": "This email is already registered. Please sign in.",
@@ -118,7 +112,34 @@
     "menu_empty": "No shortcuts available",
     "section_latest_result": "Latest result",
     "switch_to_grid": "Grid view",
-    "view_team": "View my team"
+    "view_team": "View my team",
+    "standing": {
+      "title": "Your team in the league",
+      "rank_of": "Position {position} of {total}",
+      "of_total": "of {total}",
+      "points_line": "{team} · {points} points",
+      "gap_line": "{played} played · {gap} points behind position {position}",
+      "leader_line": "{played} played · top of the table",
+      "view_table": "View table"
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "more": "More",
+      "join_with_code": "Join with a code"
+    },
+    "in_progress": {
+      "title": "In progress",
+      "percent": "{percent} % of the tournament"
+    },
+    "view_matches": "View matches",
+    "no_match": {
+      "title": "Your team has no matches yet",
+      "subtitle": "When the organizer schedules one, it will appear here.",
+      "action": "See all tournaments"
+    },
+    "invitation_strip": {
+      "hint": "Reply to join the team"
+    }
   },
   "mobile": {
     "home": {
@@ -147,7 +168,10 @@
       "scope_all": "All",
       "empty_mine_title": "Your team isn't in any event yet",
       "empty_mine_subtitle": "Events in which your team has matches will appear here. In the meantime, you can browse all events.",
-      "see_all": "See all events"
+      "see_all": "See all events",
+      "search_label": "Search tournaments",
+      "starts_on": "Starts {date}",
+      "ended_on": "Ended {date}"
     },
     "teams": {
       "load_error": "Your team could not be loaded.",
@@ -158,7 +182,7 @@
       "your_team": "Your team",
       "your_teams": "Your teams ({count})",
       "active_team_label": "Active team",
-      "active_hint": "The app shows the information of the team you choose here: your home, matches, events, rankings and reports.",
+      "active_hint": "The app shows the information of the team you choose here: your home, matches, tournaments and performance.",
       "switch_title": "Switch team",
       "previous_team": "Previous team",
       "next_team": "Next team",
@@ -170,7 +194,12 @@
       "leave_captain_note": "You will also stop being the captain.",
       "leave_confirm": "Leave",
       "leave_success": "You left the team.",
-      "leave_error": "Could not leave the team. Please try again."
+      "leave_error": "Could not leave the team. Please try again.",
+      "squad_tab": "Squad",
+      "performance_tab": "Performance",
+      "captain_line": "Captain: {name}",
+      "you_captain": "You are the captain",
+      "you_tag": "You"
     },
     "matches": {
       "upcoming": "Upcoming",
@@ -194,7 +223,10 @@
       "schedule_error": "The schedule could not be loaded.",
       "upcoming_title": "Upcoming matches",
       "upcoming_empty": "There are no matches scheduled on this court.",
-      "upcoming_error": "The matches could not be loaded."
+      "upcoming_error": "The matches could not be loaded.",
+      "busy_count": "Matches: {count}",
+      "day_bar_label": "Occupancy of {court}",
+      "day_bar_legend": "Green: free. Orange: taken by a match."
     },
     "profile": {
       "load_error": "Profile details could not be loaded.",
@@ -235,7 +267,17 @@
         "error_no_player": "You don't have a player profile to save the photo to yet."
       },
       "gender": "Gender",
-      "birth_date": "Date of birth"
+      "birth_date": "Date of birth",
+      "section_numbers": "Your numbers",
+      "section_data": "My details",
+      "missing": "Missing",
+      "theme": "Theme",
+      "theme_light": "Light",
+      "theme_dark": "Dark",
+      "theme_system": "Automatic",
+      "birth_notice_title": "Complete your date of birth",
+      "birth_notice_text": "Some categories require a minimum age. Without it you won't be able to play in them.",
+      "birth_notice_action": "Complete now"
     },
     "complexes": {
       "load_error": "The complexes could not be loaded.",
@@ -327,8 +369,8 @@
     "teams_empty_subtitle": "Add teams to get started",
     "matches_empty": "No matches scheduled",
     "matches_empty_subtitle": "Schedule the first match",
-    "match_status_scheduled": "Scheduled",
-    "match_status_in_progress": "In progress",
+    "match_status_scheduled": "Upcoming",
+    "match_status_in_progress": "Live",
     "match_status_finished": "Finished",
     "match_status_cancelled": "Cancelled",
     "match_status_postponed": "Postponed",
@@ -362,7 +404,14 @@
       "scorers_empty": "No goals have been recorded yet.",
       "stats_error": "The team's statistics could not be loaded.",
       "discipline_title": "Cards and fouls"
-    }
+    },
+    "standings_zone_legend": "The top {count} advance to the next stage",
+    "hero_title": "Tournament",
+    "detail_tab_summary": "Summary",
+    "detail_tab_leaders": "Leaders",
+    "summary_next_matches": "Upcoming matches",
+    "summary_see_matches": "See matches",
+    "summary_teams_count": "{count} registered"
   },
   "menu": {
     "home": "Home",
@@ -371,8 +420,8 @@
     "reports": "Reports",
     "courts": "Courts",
     "admin": {
-      "events": "Events",
-      "teams": "Teams",
+      "events": "Tournaments",
+      "teams": "Team",
       "group_competition": "Competition",
       "group_teams": "Teams and categories",
       "group_facilities": "Facilities",
@@ -563,7 +612,7 @@
   },
   "match_detail": {
     "title": "Match details",
-    "timeline": "TIMELINE",
+    "timeline": "Timeline",
     "error_load": "The match timeline could not be loaded.",
     "empty_title": "No events recorded",
     "empty_subtitle": "The goals, cards and fouls of the match will appear here.",
@@ -618,7 +667,15 @@
         "SCORE_INCOMPLETE": "Enter the goals of both teams, or leave both boxes empty.",
         "INVALID_SCORE": "Goals must be whole numbers from 0."
       }
-    }
+    },
+    "attendance_card": {
+      "title": "Attendance"
+    },
+    "venue": {
+      "title": "The venue",
+      "open_hours": "Open from {opens} to {closes}"
+    },
+    "directions": "Directions"
   },
   "invitations": {
     "title": "Invitations",
@@ -668,7 +725,8 @@
     "scope_event": "Whole event",
     "scope_team": "My team",
     "empty_team_subtitle": "Your teammates will appear once goals and cards are recorded.",
-    "you": "You"
+    "you": "You",
+    "your_rank": "You are ranked {rank}"
   },
   "reports": {
     "load_error": "The report could not be loaded.",
@@ -695,7 +753,9 @@
     "yellow_cards": "Yellow",
     "red_cards": "Red",
     "fouls": "Fouls",
-    "team_stats_error": "The team's cards and fouls could not be loaded."
+    "team_stats_error": "The team's cards and fouls could not be loaded.",
+    "balance_title": "Record from {count} matches",
+    "streak_and_discipline": "Form and discipline"
   },
   "account": {
     "change_password": {
@@ -778,5 +838,33 @@
     },
     "complete_profile": "Complete my profile",
     "not_now": "Not now"
+  },
+  "match_row": {
+    "final": "Final"
+  },
+  "attendance_block": {
+    "question": "Are you going to the match?",
+    "no": "I'm out",
+    "confirmed_title": "You confirmed you're going",
+    "declined_title": "You said you're not going",
+    "team_going": "{count} from your team are going",
+    "change": "Change"
+  },
+  "match_ticket": {
+    "title": "Next match",
+    "countdown": "{time} to go",
+    "days_hours": "{days} d {hours} h",
+    "hours_minutes": "{hours} h {minutes} min",
+    "minutes": "{minutes} min"
+  },
+  "match_timeline": {
+    "sub_in": "In: {player}",
+    "sub_out": "Out: {player}"
+  },
+  "form_chip": {
+    "win": "Won",
+    "draw": "Drew",
+    "loss": "Lost",
+    "last_five": "Last 5"
   }
 }

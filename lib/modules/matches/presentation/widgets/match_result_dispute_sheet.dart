@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_input_decoration.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import 'package:sport_platform/modules/matches/domain/match_dispute_rules.dart';
 import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Envía el aviso. Devuelve la clave de traducción de lo que salió mal, o null si se envió.
 typedef SendDispute = Future<String?> Function({
@@ -110,9 +110,9 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
     final bottom = MediaQuery.of(context).viewInsets.bottom;
     final match = widget.match;
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.sheetBackground,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
+      decoration: BoxDecoration(
+        color: context.palette.surface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
       ),
       padding: EdgeInsets.fromLTRB(AppSpacing.xxl, AppSpacing.lg, AppSpacing.xxl, AppSpacing.xxl + bottom),
       child: SingleChildScrollView(
@@ -135,7 +135,7 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
                     'away': widget.awayName,
                   },
                 ),
-                style: AppTextStyles.bodyMuted,
+                style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2),
               ),
               const SizedBox(height: AppSpacing.xl),
               TextFormField(
@@ -146,16 +146,16 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
                 maxLines: 5,
                 maxLength: disputeReasonMaxLength,
                 textCapitalization: TextCapitalization.sentences,
-                style: const TextStyle(color: AppColors.white),
+                style: TextStyle(color: context.palette.ink),
                 decoration: AppInputDecoration.standard(LocaleKeys.match_detail_dispute_reason_label.tr()).copyWith(
                   hintText: LocaleKeys.match_detail_dispute_reason_hint.tr(),
-                  hintStyle: const TextStyle(color: AppColors.whiteSubtle),
+                  hintStyle: TextStyle(color: context.palette.ink2),
                   alignLabelWithHint: true,
                 ),
                 validator: _validateReason,
               ),
               const SizedBox(height: AppSpacing.sm),
-              Text(LocaleKeys.match_detail_dispute_score_title.tr(), style: AppTextStyles.caption),
+              Text(LocaleKeys.match_detail_dispute_score_title.tr(), style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
               const SizedBox(height: AppSpacing.snug),
               Row(
                 children: [
@@ -166,7 +166,7 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
               ),
               if (_problemKey != null) ...[
                 const SizedBox(height: AppSpacing.md),
-                Text(_problemKey!.tr(), style: const TextStyle(color: AppColors.error, fontSize: 13)),
+                Text(_problemKey!.tr(), style: TextStyle(color: context.palette.liveInk, fontSize: 13)),
               ],
               const SizedBox(height: AppSpacing.xxl),
               Row(
@@ -182,10 +182,10 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
                     child: FilledButton(
                       onPressed: _isSending ? null : _send,
                       child: _isSending
-                          ? const SizedBox(
+                          ? SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
+                              child: CircularProgressIndicator(strokeWidth: 2, color: context.palette.onAction),
                             )
                           : Text(LocaleKeys.match_detail_dispute_send.tr()),
                     ),
@@ -205,7 +205,7 @@ class _MatchResultDisputeSheetState extends State<MatchResultDisputeSheet> {
       enabled: !_isSending,
       keyboardType: TextInputType.number,
       inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
-      style: const TextStyle(color: AppColors.white),
+      style: TextStyle(color: context.palette.ink),
       decoration: AppInputDecoration.standard(teamName),
     );
   }

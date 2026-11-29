@@ -186,4 +186,20 @@ void main() {
       expect(resolveSelectedEvent(const [], 'older'), isNull);
     });
   });
+
+  group('findPlayerRank', () {
+    final leaders = [_stats('Eva', goals: 5), _stats('Ana', goals: 3), _stats('Luis', goals: 1)];
+
+    test('da el puesto del jugador desde 1', () {
+      expect(findPlayerRank(leaders, 'Eva'), 1);
+      expect(findPlayerRank(leaders, 'Luis'), 3);
+    });
+
+    test('es null si el jugador no está en el listado, no se sabe quién es o no hay nadie', () {
+      expect(findPlayerRank(leaders, 'Ivo'), isNull);
+      expect(findPlayerRank(leaders, null), isNull);
+      expect(findPlayerRank(leaders, ''), isNull);
+      expect(findPlayerRank(const [], 'Eva'), isNull);
+    });
+  });
 }

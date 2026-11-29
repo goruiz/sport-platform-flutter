@@ -1,4 +1,5 @@
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:sport_platform/shared/enums/match_result.dart';
 import 'package:sport_platform/shared/enums/match_status.dart';
 
 /// Reglas de los partidos que usan varias pantallas. Funciones puras: el reloj entra por parámetro.
@@ -35,4 +36,18 @@ List<MatchModel> playedMatches(List<MatchModel> matches) {
 /// Todos los partidos en orden de calendario: el más antiguo primero.
 List<MatchModel> matchesInCalendarOrder(List<MatchModel> matches) {
   return [...matches]..sort((a, b) => a.matchDate.compareTo(b.matchDate));
+}
+
+/// El resultado de [match] para [teamId]; null si el partido no tiene resultado o el equipo no lo jugó.
+MatchResult? resultFor(String teamId, MatchModel match) {
+  final home = match.homeScore;
+  final away = match.awayScore;
+  if (home == null || away == null) return null;
+  final isHome = match.homeTeamId == teamId;
+  if (!isHome && match.awayTeamId != teamId) return null;
+  final own = isHome ? home : away;
+  final other = isHome ? away : home;
+  if (own > other) return MatchResult.win;
+  if (own < other) return MatchResult.loss;
+  return MatchResult.draw;
 }

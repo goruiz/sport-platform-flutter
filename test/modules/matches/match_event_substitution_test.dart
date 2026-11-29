@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
 import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_event_tile.dart';
 
 import '../../support/real_translations.dart';
 
@@ -45,66 +43,6 @@ void main() {
 
     test('el tipo se reconoce por el valor del backend', () {
       expect(MatchEventType.fromApi('SUBSTITUTION'), MatchEventType.substitution);
-    });
-  });
-
-  group('MatchEventTile', () {
-    Future<void> pumpTile(WidgetTester tester, MatchEventModel event) {
-      return pumpWithRealTranslations(
-        tester,
-        home: (_) => Scaffold(body: MatchEventTile(event: event, teamName: 'Tigres')),
-      );
-    }
-
-    testWidgets('un cambio se lee «Entra X · Sale Y»', (tester) async {
-      await pumpTile(
-        tester,
-        MatchEventModel.fromJson({
-          'id': 'e1',
-          'matchId': 'm1',
-          'playerId': 'p2',
-          'playerName': 'Luis Mora',
-          'replacedPlayerName': 'Ana Lopez',
-          'teamId': 't1',
-          'eventType': 'SUBSTITUTION',
-          'minute': 60,
-        }),
-      );
-
-      expect(find.text('Entra Luis Mora · Sale Ana Lopez'), findsOneWidget);
-    });
-
-    testWidgets('un cambio cuyo jugador que sale se borró no rompe: dice «jugador desconocido»', (tester) async {
-      await pumpTile(
-        tester,
-        MatchEventModel.fromJson({
-          'id': 'e1',
-          'matchId': 'm1',
-          'playerId': 'p2',
-          'playerName': 'Luis Mora',
-          'teamId': 't1',
-          'eventType': 'SUBSTITUTION',
-        }),
-      );
-
-      expect(find.textContaining('Entra Luis Mora · Sale '), findsOneWidget);
-    });
-
-    testWidgets('un gol sigue mostrando solo a su jugador', (tester) async {
-      await pumpTile(
-        tester,
-        MatchEventModel.fromJson({
-          'id': 'e1',
-          'matchId': 'm1',
-          'playerId': 'p1',
-          'playerName': 'Ana Lopez',
-          'teamId': 't1',
-          'eventType': 'GOAL',
-          'minute': 23,
-        }),
-      );
-
-      expect(find.text('Ana Lopez'), findsOneWidget);
     });
   });
 }

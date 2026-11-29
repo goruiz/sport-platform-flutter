@@ -1,8 +1,7 @@
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:sport_platform/modules/matches/domain/match_rules.dart';
 import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-
-/// Cómo terminó un partido para un equipo.
-enum MatchResult { win, draw, loss }
+import 'package:sport_platform/shared/enums/match_result.dart';
 
 /// El balance de un equipo: lo que suman sus partidos con resultado.
 class TeamRecord {
@@ -49,20 +48,6 @@ class TeamDiscipline {
   const TeamDiscipline({this.yellowCards = 0, this.redCards = 0, this.fouls = 0});
 
   int get cards => yellowCards + redCards;
-}
-
-/// El resultado de [match] para [teamId]; null si el partido no tiene resultado o el equipo no lo jugó.
-MatchResult? resultFor(String teamId, MatchModel match) {
-  final home = match.homeScore;
-  final away = match.awayScore;
-  if (home == null || away == null) return null;
-  final isHome = match.homeTeamId == teamId;
-  if (!isHome && match.awayTeamId != teamId) return null;
-  final own = isHome ? home : away;
-  final other = isHome ? away : home;
-  if (own > other) return MatchResult.win;
-  if (own < other) return MatchResult.loss;
-  return MatchResult.draw;
 }
 
 /// Suma los partidos con resultado de [teamId].

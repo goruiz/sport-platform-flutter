@@ -1,15 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/modules/auth/data/datasource/login_service.dart';
 import 'package:sport_platform/modules/auth/domain/enums/login_failure.dart';
 import 'package:sport_platform/modules/auth/presentation/pages/register_page.dart';
 import 'package:sport_platform/modules/auth/presentation/pages/password_recovery_page.dart';
+import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
 import 'package:sport_platform/modules/auth/presentation/widgets/login_body.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/gradient_background.dart';
-import 'package:sport_platform/shared/widgets/language_selector.dart';
+import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -58,13 +57,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        actions: const [LanguageSelector(), SizedBox(width: AppSpacing.sm)],
-      ),
-      body: GradientBackground(
+      body: AuthPanelLayout(
+        header: const AuthLogo(),
         child: LoginBody(
           formKey: _formKey,
           emailController: _emailController,
@@ -72,14 +66,9 @@ class _LoginPageState extends State<LoginPage> {
           obscurePassword: _obscurePassword,
           isLoading: _isLoading,
           onLogin: _onLogin,
-          onTogglePassword: () =>
-              setState(() => _obscurePassword = !_obscurePassword),
-          onSignUp: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const RegisterPage())),
-          onForgotPassword: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const ForgotPasswordPage())),
+          onTogglePassword: () => setState(() => _obscurePassword = !_obscurePassword),
+          onSignUp: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const RegisterPage())),
+          onForgotPassword: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ForgotPasswordPage())),
         ),
       ),
     );

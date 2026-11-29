@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
+/// El asa de una hoja inferior: una rayita que dice que se puede arrastrar para cerrarla.
 class SheetHandle extends StatelessWidget {
+  static const double _width = 44;
+  static const double _height = 5;
+  static const double _radius = 3;
+
   const SheetHandle({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        width: 40,
-        height: 4,
+        width: _width,
+        height: _height,
         decoration: BoxDecoration(
-          color: AppColors.inputBorder,
-          borderRadius: BorderRadius.circular(2),
+          color: context.palette.line2,
+          borderRadius: BorderRadius.circular(_radius),
         ),
       ),
     );

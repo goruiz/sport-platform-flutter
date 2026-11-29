@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
 import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
+import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// El aviso de que el correo aún no está confirmado: sin confirmarlo no se puede entrar a un equipo. No se dibuja
 /// nada cuando ya está confirmado o cuando todavía no se sabe.
@@ -42,25 +43,21 @@ class _EmailVerificationBannerState extends State<EmailVerificationBanner> {
           margin: const EdgeInsets.only(bottom: AppSpacing.xl),
           padding: const EdgeInsets.all(AppSpacing.lg),
           decoration: BoxDecoration(
-            color: AppColors.warning.withValues(alpha: 0.12),
+            color: context.palette.warnSoft,
             borderRadius: BorderRadius.circular(AppRadius.md),
-            border: Border.all(color: AppColors.warning.withValues(alpha: 0.6)),
+            border: Border.all(color: context.palette.warn),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.mark_email_unread_outlined, color: AppColors.warningLight),
+                  Icon(Icons.mark_email_unread_outlined, color: context.palette.warnInk),
                   const SizedBox(width: AppSpacing.snug),
                   Expanded(
                     child: Text(
                       LocaleKeys.verify_email_title.tr(),
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
+                      style: AppTextStyles.cardTitle.copyWith(color: context.palette.ink),
                     ),
                   ),
                 ],
@@ -68,11 +65,11 @@ class _EmailVerificationBannerState extends State<EmailVerificationBanner> {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 LocaleKeys.verify_email_text.tr(args: [UserSession.current?.email ?? '']),
-                style: const TextStyle(color: AppColors.whiteSubtle, fontSize: 13, height: 1.4),
+                style: AppTextStyles.secondary.copyWith(color: context.palette.ink2),
               ),
               const SizedBox(height: AppSpacing.md),
               Wrap(
-                spacing: 8,
+                spacing: AppSpacing.sm,
                 children: [
                   OutlinedButton(
                     onPressed: _busy ? null : () => _run(notifier.resend),

@@ -1,102 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sport_platform/core/theme/theme_preference.dart';
+import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
 import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
 import 'package:sport_platform/modules/users/presentation/providers/profile_summary_notifier.dart';
+import 'package:sport_platform/modules/users/presentation/widgets/profile_data_notice.dart';
+import 'package:sport_platform/modules/users/presentation/widgets/profile_section.dart';
 import 'package:sport_platform/modules/users/presentation/widgets/profile_stats_section.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/profile_team_section.dart';
+import 'package:sport_platform/modules/users/presentation/widgets/theme_mode_row.dart';
 import 'package:sport_platform/shared/widgets/skeleton_box.dart';
 
 import '../../support/real_translations.dart';
-
-PlayerModel _player({bool isCaptain = false, String? teamId = 't1'}) => PlayerModel(
-  id: 'ana',
-  firstName: 'Ana',
-  lastName: 'Pérez',
-  email: 'ana@email.com',
-  teamId: teamId,
-  teamName: teamId == null ? null : 'Los Tigres',
-  isCaptain: isCaptain,
-);
-
-Widget _teamSection(SummaryStatus status, PlayerModel? player, {VoidCallback? onRetry}) =>
-    Scaffold(body: ProfileTeamSection(status: status, player: player, onRetry: onRetry ?? () {}));
 
 Widget _statsSection(SummaryStatus status, PlayerStatsModel? stats, {VoidCallback? onRetry}) =>
     Scaffold(body: SingleChildScrollView(child: ProfileStatsSection(status: status, stats: stats, onRetry: onRetry ?? () {})));
 
 void main() {
   setUpAll(initRealTranslations);
-
-  group('ProfileTeamSection', () {
-    testWidgets('muestra el equipo del jugador y su rol', (tester) async {
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.ready, _player()));
-
-      expect(find.text('MI EQUIPO'), findsOneWidget);
-      expect(find.text('Los Tigres'), findsOneWidget);
-      expect(find.text('Jugador'), findsOneWidget);
-      expect(find.text('Capitán'), findsNothing);
-    });
-
-    testWidgets('quien juega en varios equipos los ve todos, cada uno con su rol', (tester) async {
-      const player = PlayerModel(
-        id: 'ana',
-        firstName: 'Ana',
-        lastName: 'Pérez',
-        email: 'ana@email.com',
-        teamId: 't2',
-        teamName: 'Los Pumas',
-        teams: [
-          PlayerTeam(teamId: 't2', teamName: 'Los Pumas'),
-          PlayerTeam(teamId: 't1', teamName: 'Los Tigres', isCaptain: true),
-        ],
-      );
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.ready, player));
-
-      expect(find.text('MIS EQUIPOS'), findsOneWidget);
-      expect(find.text('Los Pumas'), findsOneWidget);
-      expect(find.text('Los Tigres'), findsOneWidget);
-      // Capitán de uno y jugador en el otro.
-      expect(find.text('Capitán'), findsOneWidget);
-      expect(find.text('Jugador'), findsOneWidget);
-    });
-
-    testWidgets('al capitán lo dice como su rol', (tester) async {
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.ready, _player(isCaptain: true)));
-
-      expect(find.text('Capitán'), findsOneWidget);
-      expect(find.text('Jugador'), findsNothing);
-    });
-
-    testWidgets('sin equipo lo dice, y una cuenta sin jugador también', (tester) async {
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.ready, _player(teamId: null)));
-      expect(find.text('Aún no perteneces a un equipo'), findsOneWidget);
-
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.ready, null));
-      expect(find.text('Aún no perteneces a un equipo'), findsOneWidget);
-    });
-
-    testWidgets('si falla ofrece reintentar', (tester) async {
-      var retries = 0;
-      await pumpWithRealTranslations(
-        tester,
-        home: (_) => _teamSection(SummaryStatus.failed, null, onRetry: () => retries++),
-      );
-
-      expect(find.text('No se pudo cargar tu equipo.'), findsOneWidget);
-
-      await tester.tap(find.text('Reintentar'));
-
-      expect(retries, 1);
-    });
-
-    testWidgets('mientras carga muestra un esqueleto, no datos', (tester) async {
-      await pumpWithRealTranslations(tester, home: (_) => _teamSection(SummaryStatus.loading, null));
-
-      expect(find.byType(SkeletonBox), findsOneWidget);
-      expect(find.text('Los Tigres'), findsNothing);
-    });
-  });
+  setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('ProfileStatsSection', () {
     const totals = PlayerStatsModel(
@@ -107,15 +29,16 @@ void main() {
       yellowCards: 2,
       redCards: 1,
       fouls: 9,
+      matchesPlayed: 13,
     );
 
-    testWidgets('muestra los totales con la aclaración de que suman todos los eventos del equipo', (tester) async {
+    testWidgets('muestra «Tus números»: partidos, goles, asistencias y amarillas', (tester) async {
       await pumpWithRealTranslations(tester, home: (_) => _statsSection(SummaryStatus.ready, totals));
 
-      expect(find.text('Mis estadísticas'), findsOneWidget);
-      expect(find.text('Suma de todos los eventos de tu equipo'), findsOneWidget);
-      for (final value in ['7', '4', '2', '1', '9']) {
-        expect(find.text(value), findsOneWidget, reason: 'falta el contador $value');
+      expect(find.text('TUS NÚMEROS'), findsOneWidget);
+      for (final entry in {'13': 'Partidos', '7': 'Goles', '4': 'Asist.', '2': 'Amarillas'}.entries) {
+        expect(find.text(entry.key), findsOneWidget, reason: 'falta el número ${entry.key}');
+        expect(find.text(entry.value), findsOneWidget, reason: 'falta el rótulo ${entry.value}');
       }
     });
 
@@ -143,6 +66,68 @@ void main() {
       await pumpWithRealTranslations(tester, home: (_) => _statsSection(SummaryStatus.loading, null));
 
       expect(find.byType(SkeletonBox), findsOneWidget);
+    });
+  });
+
+  group('ProfileInfoRow', () {
+    Widget row({String? value, bool isRequired = false}) =>
+        Scaffold(body: ProfileInfoRow(icon: Icons.cake_outlined, label: 'Fecha de nacimiento', value: value, isRequired: isRequired));
+
+    testWidgets('muestra el dato cuando lo hay', (tester) async {
+      await pumpWithRealTranslations(tester, home: (_) => row(value: '12/03/1998', isRequired: true));
+
+      expect(find.text('12/03/1998'), findsOneWidget);
+      expect(find.text('Falta'), findsNothing);
+    });
+
+    testWidgets('un dato que hace falta para jugar y no está dice «Falta», no solo un guion', (tester) async {
+      await pumpWithRealTranslations(tester, home: (_) => row(isRequired: true));
+
+      expect(find.text('Falta'), findsOneWidget);
+      expect(find.text('—'), findsNothing);
+    });
+
+    testWidgets('un dato opcional que no está se ve con un guion', (tester) async {
+      await pumpWithRealTranslations(tester, home: (_) => row());
+
+      expect(find.text('—'), findsOneWidget);
+      expect(find.text('Falta'), findsNothing);
+    });
+  });
+
+  group('ProfileDataNotice', () {
+    testWidgets('dice qué falta y por qué, y deja completarlo desde el aviso', (tester) async {
+      var completed = 0;
+      await pumpWithRealTranslations(tester, home: (_) => Scaffold(body: ProfileDataNotice(onComplete: () => completed++)));
+
+      expect(find.text('Completa tu fecha de nacimiento'), findsOneWidget);
+      expect(find.textContaining('Algunas categorías piden una edad mínima'), findsOneWidget);
+
+      await tester.tap(find.text('Completar ahora'));
+
+      expect(completed, 1);
+    });
+  });
+
+  group('ThemeModeRow', () {
+    testWidgets('ofrece Claro, Oscuro y Automático y marca el que está en uso', (tester) async {
+      final notifier = ThemePreferenceNotifier();
+      await pumpWithRealTranslations(tester, home: (_) => Scaffold(body: ThemeModeRow(notifier: notifier)));
+
+      expect(find.text('Claro'), findsOneWidget);
+      expect(find.text('Oscuro'), findsOneWidget);
+      expect(find.text('Automático'), findsOneWidget);
+      expect(notifier.preference, ThemePreference.system);
+    });
+
+    testWidgets('elegir otro aspecto lo cambia al instante', (tester) async {
+      final notifier = ThemePreferenceNotifier();
+      await pumpWithRealTranslations(tester, home: (_) => Scaffold(body: ThemeModeRow(notifier: notifier)));
+
+      await tester.tap(find.text('Oscuro'));
+      await tester.pump();
+
+      expect(notifier.preference, ThemePreference.dark);
     });
   });
 }

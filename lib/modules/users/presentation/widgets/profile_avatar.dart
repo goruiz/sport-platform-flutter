@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// La foto de perfil del encabezado, con su botón de cámara para cambiarla. Sin foto muestra las iniciales; mientras
 /// se sube o se quita, un indicador de progreso encima. Solo dibuja y avisa: quien la usa decide qué pasa al tocarla.
@@ -45,18 +45,18 @@ class ProfileAvatar extends StatelessWidget {
                 child: InitialsAvatar(name: name, logoUrl: photoUrl, size: _size),
               ),
               if (isBusy)
-                const Positioned(
+                Positioned(
                   left: 0,
                   top: 0,
                   width: _size,
                   height: _size,
                   child: DecoratedBox(
-                    decoration: BoxDecoration(color: Color(0x88000000), shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: context.palette.overlay, shape: BoxShape.circle),
                     child: Center(
                       child: SizedBox(
                         width: 28,
                         height: 28,
-                        child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.white),
+                        child: CircularProgressIndicator(strokeWidth: 3, color: context.palette.onFill),
                       ),
                     ),
                   ),
@@ -79,10 +79,10 @@ class _CameraBadge extends StatelessWidget {
         width: ProfileAvatar._cameraButtonSize,
         height: ProfileAvatar._cameraButtonSize,
         decoration: BoxDecoration(
-          color: AppColors.action,
+          color: context.palette.action,
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.backgroundEnd, width: 2),
+          border: Border.all(color: context.palette.bg, width: 2),
         ),
-        child: const Icon(Icons.photo_camera, size: 16, color: AppColors.white),
+        child: Icon(Icons.photo_camera, size: 16, color: context.palette.onAction),
       );
 }

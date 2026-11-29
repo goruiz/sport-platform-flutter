@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/data/models/team_event_model.dart';
 import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 class TeamEventCard extends StatelessWidget {
   final TeamEventModel team;
@@ -24,9 +24,9 @@ class TeamEventCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.tight),
       decoration: BoxDecoration(
-        color: AppColors.inputFill,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(AppRadius.compact),
-        border: Border.all(color: AppColors.inputBorder),
+        border: Border.all(color: context.palette.line),
       ),
       child: InkWell(
         onTap: onOpen,
@@ -43,8 +43,8 @@ class TeamEventCard extends StatelessWidget {
                   children: [
                     Text(
                       team.teamName,
-                      style: const TextStyle(
-                        color: AppColors.white,
+                      style: TextStyle(
+                        color: context.palette.ink,
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
                       ),
@@ -53,14 +53,14 @@ class TeamEventCard extends StatelessWidget {
                       const SizedBox(height: AppSpacing.hairline),
                       Text(
                         LocaleKeys.leagues_team_detail_tap_hint.tr(),
-                        style: AppTextStyles.footnote,
+                        style: AppTextStyles.footnote.copyWith(color: context.palette.ink3),
                       ),
                     ],
                   ],
                 ),
               ),
               if (onOpen != null)
-                const Icon(Icons.chevron_right, color: AppColors.whiteSubtle),
+                Icon(Icons.chevron_right, color: context.palette.ink3),
             ],
           ),
         ),

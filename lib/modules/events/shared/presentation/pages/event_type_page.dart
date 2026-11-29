@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
 import 'package:sport_platform/modules/events/shared/data/providers/events_notifier.dart';
@@ -51,19 +50,13 @@ class _EventTypePageState extends State<EventTypePage> {
       length: 2,
       initialIndex: _allEventsTabIndex,
       child: Scaffold(
-        backgroundColor: AppColors.backgroundEnd,
         appBar: AppBar(
-          backgroundColor: AppColors.primaryDark,
-          title: Text(
-            widget.menuItem.localizedName,
-            style: const TextStyle(color: AppColors.white),
-          ),
-          iconTheme: const IconThemeData(color: AppColors.white),
+          title: Text(widget.menuItem.localizedName),
           elevation: 0,
           actions: [
             Consumer<EventsNotifier>(
               builder: (context, notifier, child) => IconButton(
-                icon: const Icon(Icons.refresh, color: AppColors.white),
+                icon: const Icon(Icons.refresh),
                 onPressed: notifier.loading
                     ? null
                     : () => notifier.load(force: true),
@@ -72,10 +65,6 @@ class _EventTypePageState extends State<EventTypePage> {
             ),
           ],
           bottom: TabBar(
-            labelColor: AppColors.primaryLight,
-            unselectedLabelColor: AppColors.whiteSubtle,
-            indicatorColor: AppColors.primaryLight,
-            dividerColor: AppColors.inputBorder,
             tabs: [
               Tab(text: '$_prefix.tab_mine'.tr()),
               Tab(text: '$_prefix.tab_all'.tr()),
@@ -155,7 +144,6 @@ class _EventListView extends StatelessWidget {
 
     return RefreshIndicator(
       onRefresh: onRefresh,
-      color: AppColors.primaryLight,
       child: ListView.builder(
         padding: const EdgeInsets.only(top: AppSpacing.md, bottom: AppSpacing.listBottom),
         itemCount: events.length,

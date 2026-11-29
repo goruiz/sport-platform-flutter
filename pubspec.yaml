@@ -72,6 +72,16 @@ flutter:
   assets:
     - assets/translations/
 
+  # Dos fuentes variables (la licencia OFL va junto a cada archivo): el peso se pide con el eje wght desde AppTextStyles.
+  # Van como archivos de la app y no con google_fonts, para que nunca pidan nada por red.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+    - family: BricolageGrotesque
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque-Variable.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

@@ -9,7 +9,6 @@
     "password_hint": "Mot de passe",
     "forgot_password": "Mot de passe oublié ?",
     "sign_in": "Se connecter",
-    "or_continue_with": "ou continuer avec",
     "no_account": "Pas de compte ? ",
     "sign_up": "S'inscrire",
     "email_required": "Entrez votre e-mail",
@@ -42,8 +41,6 @@
     "reset_token_invalid": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
     "passwords_do_not_match": "Les mots de passe ne correspondent pas",
     "back_to_login": "Retour à la connexion",
-    "google": "Google",
-    "apple": "Apple",
     "show_hide_password": "Afficher ou masquer le mot de passe"
   },
   "register": {
@@ -56,7 +53,6 @@
     "sign_up_button": "Créer un compte",
     "already_have_account": "Vous avez déjà un compte ? ",
     "sign_in_link": "Se connecter",
-    "or_continue_with": "ou continuer avec",
     "name_required": "Entrez votre nom complet",
     "name_too_short": "Le nom doit comporter au moins 2 caractères",
     "email_required": "Entrez votre e-mail",
@@ -66,8 +62,6 @@
     "password_weak": "Doit inclure majuscule, minuscule, chiffre et caractère spécial",
     "confirm_password_required": "Confirmez votre mot de passe",
     "passwords_do_not_match": "Les mots de passe ne correspondent pas",
-    "google": "Google",
-    "apple": "Apple",
     "success": "Inscription réussie",
     "error": "Erreur lors de l'inscription. Veuillez réessayer.",
     "email_already_exists": "Cet e-mail est déjà enregistré. Veuillez vous connecter.",
@@ -118,7 +112,34 @@
     "menu_empty": "Aucun accès disponible",
     "section_latest_result": "Dernier résultat",
     "switch_to_grid": "Vue en grille",
-    "view_team": "Voir mon équipe"
+    "view_team": "Voir mon équipe",
+    "standing": {
+      "title": "Ton équipe dans la ligue",
+      "rank_of": "Place {position} sur {total}",
+      "of_total": "sur {total}",
+      "points_line": "{team} · {points} points",
+      "gap_line": "{played} joués · à {gap} points de la place {position}",
+      "leader_line": "{played} joués · en tête du classement",
+      "view_table": "Voir le classement"
+    },
+    "shortcuts": {
+      "title": "Raccourcis",
+      "more": "Plus",
+      "join_with_code": "Rejoindre avec un code"
+    },
+    "in_progress": {
+      "title": "En cours",
+      "percent": "{percent} % du tournoi"
+    },
+    "view_matches": "Voir les matchs",
+    "no_match": {
+      "title": "Ton équipe n'a pas encore de match",
+      "subtitle": "Quand l'organisateur en programmera un, il apparaîtra ici.",
+      "action": "Voir tous les tournois"
+    },
+    "invitation_strip": {
+      "hint": "Réponds pour rejoindre l'équipe"
+    }
   },
   "mobile": {
     "home": {
@@ -147,7 +168,10 @@
       "scope_all": "Tous",
       "empty_mine_title": "Votre équipe ne joue encore aucun événement",
       "empty_mine_subtitle": "Les événements où votre équipe a des matchs apparaîtront ici. En attendant, vous pouvez voir tous les événements.",
-      "see_all": "Voir tous les événements"
+      "see_all": "Voir tous les événements",
+      "search_label": "Rechercher des tournois",
+      "starts_on": "Commence le {date}",
+      "ended_on": "Terminé le {date}"
     },
     "teams": {
       "load_error": "Impossible de charger votre équipe.",
@@ -158,7 +182,7 @@
       "your_team": "Votre équipe",
       "your_teams": "Vos équipes ({count})",
       "active_team_label": "Équipe active",
-      "active_hint": "L'application affiche les informations de l'équipe que vous choisissez ici : accueil, matchs, événements, classements et rapports.",
+      "active_hint": "L'application affiche les informations de l'équipe que vous choisissez ici : accueil, matchs, tournois et performances.",
       "switch_title": "Changer d'équipe",
       "previous_team": "Équipe précédente",
       "next_team": "Équipe suivante",
@@ -170,7 +194,12 @@
       "leave_captain_note": "Vous ne serez plus non plus le capitaine.",
       "leave_confirm": "Quitter",
       "leave_success": "Vous avez quitté l’équipe.",
-      "leave_error": "Impossible de quitter l’équipe. Réessayez."
+      "leave_error": "Impossible de quitter l’équipe. Réessayez.",
+      "squad_tab": "Effectif",
+      "performance_tab": "Performances",
+      "captain_line": "Capitaine : {name}",
+      "you_captain": "Vous êtes le capitaine",
+      "you_tag": "Vous"
     },
     "matches": {
       "upcoming": "À venir",
@@ -194,7 +223,10 @@
       "schedule_error": "Impossible de charger les horaires.",
       "upcoming_title": "Prochains matchs",
       "upcoming_empty": "Aucun match n'est programmé sur ce terrain.",
-      "upcoming_error": "Impossible de charger les matchs."
+      "upcoming_error": "Impossible de charger les matchs.",
+      "busy_count": "Matchs : {count}",
+      "day_bar_label": "Occupation de {court}",
+      "day_bar_legend": "Vert : libre. Orange : occupé par un match."
     },
     "profile": {
       "load_error": "Impossible de charger le profil.",
@@ -235,7 +267,17 @@
         "error_no_player": "Vous n'avez pas encore de profil de joueur où enregistrer la photo."
       },
       "gender": "Genre",
-      "birth_date": "Date de naissance"
+      "birth_date": "Date de naissance",
+      "section_numbers": "Vos chiffres",
+      "section_data": "Mes données",
+      "missing": "Manquant",
+      "theme": "Thème",
+      "theme_light": "Clair",
+      "theme_dark": "Sombre",
+      "theme_system": "Automatique",
+      "birth_notice_title": "Complétez votre date de naissance",
+      "birth_notice_text": "Certaines catégories exigent un âge minimum. Sans cette donnée, vous ne pourrez pas y jouer.",
+      "birth_notice_action": "Compléter maintenant"
     },
     "complexes": {
       "load_error": "Impossible de charger les complexes.",
@@ -327,8 +369,8 @@
     "teams_empty_subtitle": "Ajoutez des équipes pour commencer",
     "matches_empty": "Aucun match programmé",
     "matches_empty_subtitle": "Programmez le premier match",
-    "match_status_scheduled": "Programmé",
-    "match_status_in_progress": "En cours",
+    "match_status_scheduled": "À jouer",
+    "match_status_in_progress": "En direct",
     "match_status_finished": "Terminé",
     "match_status_cancelled": "Annulé",
     "error_load_teams": "Erreur lors du chargement des équipes",
@@ -362,7 +404,14 @@
       "scorers_empty": "Aucun but n'a encore été enregistré.",
       "stats_error": "Impossible de charger les statistiques de l'équipe.",
       "discipline_title": "Cartons et fautes"
-    }
+    },
+    "standings_zone_legend": "Les {count} premiers passent à la phase suivante",
+    "hero_title": "Tournoi",
+    "detail_tab_summary": "Résumé",
+    "detail_tab_leaders": "Leaders",
+    "summary_next_matches": "Prochains matchs",
+    "summary_see_matches": "Voir les matchs",
+    "summary_teams_count": "{count} inscrites"
   },
   "menu": {
     "home": "Accueil",
@@ -371,8 +420,8 @@
     "reports": "Rapports",
     "courts": "Terrains",
     "admin": {
-      "events": "Événements",
-      "teams": "Équipes",
+      "events": "Tournois",
+      "teams": "Équipe",
       "group_competition": "Compétition",
       "group_teams": "Équipes et catégories",
       "group_facilities": "Installations",
@@ -563,7 +612,7 @@
   },
   "match_detail": {
     "title": "Détail du match",
-    "timeline": "CHRONOLOGIE",
+    "timeline": "Chronologie",
     "error_load": "Impossible de charger la chronologie du match.",
     "empty_title": "Aucun événement enregistré",
     "empty_subtitle": "Les buts, cartons et fautes du match apparaîtront ici.",
@@ -618,7 +667,15 @@
         "SCORE_INCOMPLETE": "Saisissez les buts des deux équipes, ou laissez les deux cases vides.",
         "INVALID_SCORE": "Les buts doivent être des nombres entiers à partir de 0."
       }
-    }
+    },
+    "attendance_card": {
+      "title": "Présence"
+    },
+    "venue": {
+      "title": "Le lieu",
+      "open_hours": "Ouvert de {opens} à {closes}"
+    },
+    "directions": "Itinéraire"
   },
   "invitations": {
     "title": "Invitations",
@@ -668,7 +725,8 @@
     "scope_event": "Tout l’événement",
     "scope_team": "Mon équipe",
     "empty_team_subtitle": "Les joueurs de votre équipe apparaîtront lorsque des buts et des cartons seront enregistrés.",
-    "you": "Vous"
+    "you": "Vous",
+    "your_rank": "Vous êtes classé n° {rank}"
   },
   "reports": {
     "load_error": "Impossible de charger le rapport.",
@@ -695,7 +753,9 @@
     "yellow_cards": "Jaunes",
     "red_cards": "Rouges",
     "fouls": "Fautes",
-    "team_stats_error": "Impossible de charger les cartons et les fautes de l'équipe."
+    "team_stats_error": "Impossible de charger les cartons et les fautes de l'équipe.",
+    "balance_title": "Bilan de {count} matchs",
+    "streak_and_discipline": "Série et discipline"
   },
   "account": {
     "change_password": {
@@ -778,5 +838,33 @@
     },
     "complete_profile": "Compléter mon profil",
     "not_now": "Pas maintenant"
+  },
+  "match_row": {
+    "final": "Terminé"
+  },
+  "attendance_block": {
+    "question": "Tu viens au match ?",
+    "no": "Je n'y vais pas",
+    "confirmed_title": "Tu as confirmé ta présence",
+    "declined_title": "Tu as indiqué que tu n'y vas pas",
+    "team_going": "{count} de ton équipe y vont",
+    "change": "Modifier"
+  },
+  "match_ticket": {
+    "title": "Prochain match",
+    "countdown": "Dans {time}",
+    "days_hours": "{days} j {hours} h",
+    "hours_minutes": "{hours} h {minutes} min",
+    "minutes": "{minutes} min"
+  },
+  "match_timeline": {
+    "sub_in": "Entre : {player}",
+    "sub_out": "Sort : {player}"
+  },
+  "form_chip": {
+    "win": "Gagné",
+    "draw": "Nul",
+    "loss": "Perdu",
+    "last_five": "5 derniers"
   }
 }

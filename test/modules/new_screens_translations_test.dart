@@ -5,7 +5,7 @@ import 'package:sport_platform/modules/courts/presentation/widgets/court_schedul
 import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
 import 'package:sport_platform/modules/matches/presentation/widgets/match_attendance_card.dart';
 import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_stats_card.dart';
+import 'package:sport_platform/modules/reports/presentation/widgets/team_discipline_card.dart';
 import 'package:sport_platform/modules/users/presentation/widgets/profile_avatar.dart';
 import 'package:sport_platform/shared/enums/summary_status.dart';
 
@@ -103,7 +103,7 @@ void main() {
       await pumpWithRealTranslations(tester, home: (_) => _attendanceCard(canAnswer: true));
 
       expect(find.text('Voy'), findsOneWidget);
-      expect(find.text('No puedo ir'), findsOneWidget);
+      expect(find.text('No voy'), findsOneWidget);
       expect(find.text('Confirmados: 1 · No asistirán: 1'), findsOneWidget);
       expect(find.text('Ana'), findsOneWidget);
       expect(find.text('Luis'), findsOneWidget);
@@ -117,7 +117,7 @@ void main() {
       );
 
       expect(find.text('Voy'), findsNothing);
-      expect(find.text('Confirmaste que irás al partido.'), findsOneWidget);
+      expect(find.text('Confirmaste tu asistencia'), findsOneWidget);
     });
   });
 
@@ -160,8 +160,8 @@ void main() {
           tester,
           locale: locale,
           home: (_) => const Scaffold(
-            body: TeamStatsCard(
-              eventsPlayed: 2,
+            body: TeamDisciplineCard(
+              recentForm: [],
               disciplineStatus: SummaryStatus.failed,
               discipline: TeamDiscipline(),
             ),

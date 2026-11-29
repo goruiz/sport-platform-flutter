@@ -1,23 +1,22 @@
-import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
+import 'package:sport_platform/core/theme/status_tone.dart';
 
-/// El estado de un partido (`MatchStatus` del backend), con el texto con que se lee y el color con que se pinta.
+/// El estado de un partido (`MatchStatus` del backend), con el texto con que se lee y el tono con que se pinta (nunca solo el color: siempre con su nombre).
 ///
 /// Un estado que esta versión de la app no conoce es [unknown]: se enseña como «Estado desconocido» y no se confunde
 /// con «Programado», que además es lo que haría creer que el partido sigue en pie.
 enum MatchStatus {
-  scheduled('SCHEDULED', LocaleKeys.leagues_match_status_scheduled, AppColors.primaryLight),
-  inProgress('IN_PROGRESS', LocaleKeys.leagues_match_status_in_progress, AppColors.warning),
-  finished('FINISHED', LocaleKeys.leagues_match_status_finished, AppColors.whiteSubtle),
-  cancelled('CANCELLED', LocaleKeys.leagues_match_status_cancelled, AppColors.error),
-  postponed('POSTPONED', LocaleKeys.leagues_match_status_postponed, AppColors.warningLight),
-  suspended('SUSPENDED', LocaleKeys.leagues_match_status_suspended, AppColors.error),
-  rescheduled('RESCHEDULED', LocaleKeys.leagues_match_status_rescheduled, AppColors.rescheduled),
-  completed('COMPLETED', LocaleKeys.leagues_match_status_finished, AppColors.whiteSubtle),
-  unknown(null, LocaleKeys.leagues_match_status_unknown, AppColors.whiteSubtle);
+  scheduled('SCHEDULED', LocaleKeys.leagues_match_status_scheduled, StatusTone.info),
+  inProgress('IN_PROGRESS', LocaleKeys.leagues_match_status_in_progress, StatusTone.live),
+  finished('FINISHED', LocaleKeys.leagues_match_status_finished, StatusTone.mute),
+  cancelled('CANCELLED', LocaleKeys.leagues_match_status_cancelled, StatusTone.mute),
+  postponed('POSTPONED', LocaleKeys.leagues_match_status_postponed, StatusTone.warn),
+  suspended('SUSPENDED', LocaleKeys.leagues_match_status_suspended, StatusTone.warn),
+  rescheduled('RESCHEDULED', LocaleKeys.leagues_match_status_rescheduled, StatusTone.info),
+  completed('COMPLETED', LocaleKeys.leagues_match_status_finished, StatusTone.mute),
+  unknown(null, LocaleKeys.leagues_match_status_unknown, StatusTone.mute);
 
-  const MatchStatus(this.apiValue, this.label, this.color);
+  const MatchStatus(this.apiValue, this.label, this.tone);
 
   /// El texto con que el backend lo manda; null en [unknown], que es todo lo que no se reconoce.
   final String? apiValue;
@@ -25,7 +24,7 @@ enum MatchStatus {
   /// La clave de traducción del nombre del estado.
   final String label;
 
-  final Color color;
+  final StatusTone tone;
 
   static MatchStatus fromApi(String? value) {
     final normalized = value?.toUpperCase();

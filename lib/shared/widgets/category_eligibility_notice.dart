@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// El aviso de que el jugador sigue en un equipo pero la categoría no lo deja jugar (por su género o su edad, o porque aún
 /// no completó su perfil). Es un aviso y no una alarma: no pasa nada con su plantilla ni con sus datos, solo que mientras
@@ -32,9 +32,9 @@ class CategoryEligibilityNotice extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: AppColors.warning.withValues(alpha: 0.12),
+        color: context.palette.warnSoft,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: AppColors.warning.withValues(alpha: 0.6)),
+        border: Border.all(color: context.palette.warn),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +42,7 @@ class CategoryEligibilityNotice extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.info_outline, color: AppColors.warningLight, size: 22),
+              Icon(Icons.info_outline, color: context.palette.warnInk, size: 22),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Column(
@@ -50,7 +50,7 @@ class CategoryEligibilityNotice extends StatelessWidget {
                   children: [
                     Text(LocaleKeys.category_eligibility_notice_title.tr(), style: AppTextStyles.cardTitle),
                     const SizedBox(height: AppSpacing.xs),
-                    Text((issue?.noticeKey ?? unknownReasonKey).tr(), style: AppTextStyles.bodyMuted),
+                    Text((issue?.noticeKey ?? unknownReasonKey).tr(), style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2)),
                   ],
                 ),
               ),
@@ -63,8 +63,8 @@ class CategoryEligibilityNotice extends StatelessWidget {
               child: OutlinedButton(
                 onPressed: onCompleteProfile,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.warningLight,
-                  side: const BorderSide(color: AppColors.warning),
+                  foregroundColor: context.palette.warnInk,
+                  side: BorderSide(color: context.palette.warn),
                 ),
                 child: Text(LocaleKeys.category_eligibility_complete_profile.tr()),
               ),

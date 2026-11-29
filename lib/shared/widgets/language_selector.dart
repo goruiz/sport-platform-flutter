@@ -5,6 +5,7 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/services/locale_storage.dart';
 import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/shared/enums/app_language.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Cambia el idioma de la app y lo guarda para que la próxima vez abra en él.
 Future<void> applyAppLanguage(BuildContext context, AppLanguage language) async {
@@ -33,8 +34,8 @@ class LanguageSelector extends StatelessWidget {
               Expanded(
                 child: Text(
                   language.nativeName,
-                  style: const TextStyle(
-                    color: AppColors.white,
+                  style: TextStyle(
+                    color: context.palette.onHero,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -54,7 +55,7 @@ class LanguageSelector extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.lg),
           border: Border.all(
-            color: AppColors.white.withValues(alpha: 0.35),
+            color: context.palette.onHero.withValues(alpha: 0.35),
             width: 1.2,
           ),
         ),
@@ -65,15 +66,15 @@ class LanguageSelector extends StatelessWidget {
             const SizedBox(width: AppSpacing.tight),
             Text(
               current.code.toUpperCase(),
-              style: const TextStyle(
-                color: AppColors.white,
+              style: TextStyle(
+                color: context.palette.onHero,
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
               ),
             ),
             const SizedBox(width: AppSpacing.hairline),
-            const Icon(Icons.keyboard_arrow_down, color: AppColors.white, size: 18),
+            Icon(Icons.keyboard_arrow_down, color: context.palette.onHero, size: 18),
           ],
         ),
       ),

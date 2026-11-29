@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
-/// La tarjeta base de la app: superficie translúcida con borde fino. Si recibe [onTap] se puede tocar
-/// (con su efecto de pulsación) y si recibe [accent] se tiñe de ese color para destacarla.
+/// La tarjeta base de la app: superficie con borde fino y una sombra suave. Si recibe [onTap] se puede tocar (con su
+/// efecto de pulsación) y si recibe [accent] se tiñe de ese color para destacarla (un aviso, una invitación).
 class AppCard extends StatelessWidget {
+  static const double _accentFillOpacity = 0.14;
+  static const double _accentBorderOpacity = 0.45;
+
   final Widget child;
   final VoidCallback? onTap;
   final Color? accent;
@@ -22,25 +25,26 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final accentColor = accent;
+    final radius = BorderRadius.circular(AppRadius.lg);
     return Padding(
       padding: margin,
-      child: Material(
-        color: accentColor == null
-            ? AppColors.inputFill
-            : accentColor.withValues(alpha: 0.12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          side: BorderSide(
-            color: accentColor == null
-                ? AppColors.inputBorder
-                : accentColor.withValues(alpha: 0.45),
-          ),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: accentColor == null ? palette.surface : accentColor.withValues(alpha: _accentFillOpacity),
+          borderRadius: radius,
+          border: Border.all(color: accentColor == null ? palette.line : accentColor.withValues(alpha: _accentBorderOpacity)),
+          boxShadow: palette.shadowSmall,
         ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(padding: padding, child: child),
+        child: Material(
+          type: MaterialType.transparency,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(padding: padding, child: child),
+          ),
         ),
       ),
     );

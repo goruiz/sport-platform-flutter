@@ -1,13 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/modules/matches/data/models/match_dispute_model.dart';
 import 'package:sport_platform/modules/matches/domain/match_dispute_rules.dart';
 import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/status_badge.dart';
+import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:sport_platform/core/theme/status_tone.dart';
 
 /// «¿Hay un problema con el resultado?»: el dirigente avisa al organizador y ve en qué va su aviso. Solo dibuja y avisa:
 /// quien la usa lee los avisos y abre el formulario.
@@ -41,16 +42,16 @@ class MatchResultDisputeCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.help_outline, color: AppColors.primaryLight, size: 22),
+              Icon(Icons.help_outline, color: context.palette.actionInk, size: 22),
               const SizedBox(width: AppSpacing.md),
               Expanded(child: Text(LocaleKeys.match_detail_dispute_title.tr(), style: AppTextStyles.cardTitle)),
             ],
           ),
           const SizedBox(height: AppSpacing.md),
           if (latest == null)
-            Text(LocaleKeys.match_detail_dispute_hint.tr(), style: AppTextStyles.bodyMuted)
+            Text(LocaleKeys.match_detail_dispute_hint.tr(), style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2))
           else
-            _buildLatestDispute(latest),
+            _buildLatestDispute(context, latest),
           if (state.canOpenNew) ...[
             const SizedBox(height: AppSpacing.lg),
             _buildReportButton(isFirst: latest == null),
@@ -76,12 +77,12 @@ class MatchResultDisputeCard extends StatelessWidget {
   }
 
   /// El aviso: en qué va, lo que se contó, el marcador que se propuso y lo que respondió el organizador.
-  Widget _buildLatestDispute(MatchDisputeModel dispute) {
+  Widget _buildLatestDispute(BuildContext context, MatchDisputeModel dispute) {
     final note = dispute.resolutionNote?.trim() ?? '';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildStatusBadge(dispute.status),
+        _buildStatusPill(context, dispute.status),
         const SizedBox(height: AppSpacing.md),
         Text(
           LocaleKeys.match_detail_dispute_your_reason.tr(namedArgs: {'reason': dispute.reason}),
@@ -98,25 +99,25 @@ class MatchResultDisputeCard extends StatelessWidget {
                 'away': awayName,
               },
             ),
-            style: AppTextStyles.caption,
+            style: AppTextStyles.caption.copyWith(color: context.palette.ink3),
           ),
         ],
         if (note.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
             LocaleKeys.match_detail_dispute_organizer_note.tr(namedArgs: {'note': note}),
-            style: AppTextStyles.bodyMuted,
+            style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2),
           ),
         ],
       ],
     );
   }
 
-  Widget _buildStatusBadge(DisputeStatus status) {
+  Widget _buildStatusPill(BuildContext context, DisputeStatus status) {
     return switch (status) {
-      DisputeStatus.open => StatusBadge(label: LocaleKeys.match_detail_dispute_status_open.tr(), color: AppColors.warning),
-      DisputeStatus.accepted => StatusBadge(label: LocaleKeys.match_detail_dispute_status_accepted.tr(), color: AppColors.success),
-      DisputeStatus.rejected => StatusBadge(label: LocaleKeys.match_detail_dispute_status_rejected.tr(), color: AppColors.info),
+      DisputeStatus.open => StatusPill(label: LocaleKeys.match_detail_dispute_status_open.tr(), tone: StatusTone.warn),
+      DisputeStatus.accepted => StatusPill(label: LocaleKeys.match_detail_dispute_status_accepted.tr(), tone: StatusTone.ok),
+      DisputeStatus.rejected => StatusPill(label: LocaleKeys.match_detail_dispute_status_rejected.tr(), tone: StatusTone.info),
     };
   }
 }

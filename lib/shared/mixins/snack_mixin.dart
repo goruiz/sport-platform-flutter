@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 mixin SnackMixin<T extends StatefulWidget> on State<T> {
   void showSnack(
@@ -8,12 +8,17 @@ mixin SnackMixin<T extends StatefulWidget> on State<T> {
     bool isWarning = false,
   }) {
     if (!mounted) return;
-    Color bg = AppColors.success;
-    if (isError) bg = AppColors.error;
-    if (isWarning) bg = AppColors.warning;
+    final palette = context.palette;
+    var bg = palette.ok;
+    var textColor = palette.onFill;
+    if (isError) bg = palette.live;
+    if (isWarning) {
+      bg = palette.warn;
+      textColor = palette.onMedal;
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message),
+        content: Text(message, style: TextStyle(color: textColor)),
         backgroundColor: bg,
         behavior: SnackBarBehavior.floating,
         duration:

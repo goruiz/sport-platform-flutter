@@ -13,7 +13,7 @@ class LeagueDetailNotifier extends ChangeNotifier {
   final String eventId;
 
   List<TeamEventModel> _teams = [];
-  List<(DateTime, List<MatchModel>)> _groupedMatches = [];
+  List<MatchModel> _matches = [];
   bool _loadingTeams = true;
   bool _loadingMatches = true;
   String? _teamsError;
@@ -27,8 +27,10 @@ class LeagueDetailNotifier extends ChangeNotifier {
         _matchesRepo = matchesRepo;
 
   List<TeamEventModel> get teams => List.unmodifiable(_teams);
-  List<(DateTime, List<MatchModel>)> get groupedMatches =>
-      List.unmodifiable(_groupedMatches);
+  List<MatchModel> get matches => List.unmodifiable(_matches);
+
+  /// Cómo se llama cada equipo inscrito, por su id.
+  Map<String, String> get teamNames => {for (final team in _teams) team.teamId: team.teamName};
   bool get loadingTeams => _loadingTeams;
   bool get loadingMatches => _loadingMatches;
   String? get teamsError => _teamsError;
@@ -54,7 +56,7 @@ class LeagueDetailNotifier extends ChangeNotifier {
     _matchesError = null;
     notifyListeners();
     try {
-      _groupedMatches = _groupByDate(await _matchesRepo.getByEvent(eventId));
+      _matches = await _matchesRepo.getByEvent(eventId);
     } catch (error, stackTrace) {
       AppLogger.error('LeagueDetailNotifier.loadMatches', error, stackTrace);
       _matchesError = LocaleKeys.leagues_error_load_matches;
@@ -62,20 +64,5 @@ class LeagueDetailNotifier extends ChangeNotifier {
       _loadingMatches = false;
       notifyListeners();
     }
-  }
-
-  static List<(DateTime, List<MatchModel>)> _groupByDate(
-      List<MatchModel> matches) {
-    final sorted = [...matches]
-      ..sort((a, b) => a.matchDate.compareTo(b.matchDate));
-    final keys = <String>[];
-    final groups = <String, List<MatchModel>>{};
-    for (final m in sorted) {
-      final key =
-          '${m.matchDate.year}-${m.matchDate.month.toString().padLeft(2, '0')}-${m.matchDate.day.toString().padLeft(2, '0')}';
-      if (!groups.containsKey(key)) keys.add(key);
-      groups.putIfAbsent(key, () => []).add(m);
-    }
-    return keys.map((k) => (groups[k]!.first.matchDate, groups[k]!)).toList();
   }
 }

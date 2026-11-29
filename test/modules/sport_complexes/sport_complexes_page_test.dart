@@ -15,6 +15,8 @@ import 'package:sport_platform/modules/sport_complexes/presentation/pages/sport_
 import 'package:sport_platform/modules/sport_complexes/presentation/providers/sport_complexes_notifier.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
 import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
+import 'package:sport_platform/shared/widgets/option_picker_chip.dart';
+import 'package:sport_platform/shared/widgets/scope_segmented.dart';
 
 import '../../support/builders.dart';
 import '../../support/real_translations.dart';
@@ -125,20 +127,19 @@ Future<void> _pumpFrames(WidgetTester tester, {int frames = 10}) async {
 }
 
 Finder _scopeSegment(String label) =>
-    find.descendant(of: find.byType(SegmentedButton<ComplexesScope>), matching: find.text(label));
+    find.descendant(of: find.byType(ScopeSegmented<ComplexesScope>), matching: find.text(label));
+
+/// El chip del evento elegido, con sus opciones (se abren en una hoja al tocarlo).
+Finder get _eventChip => find.byType(OptionPickerChip);
 
 /// Los eventos que ofrece el selector, por id.
-List<String> _offeredEventIds(WidgetTester tester) => tester
-    .widget<DropdownButton<String>>(find.byType(DropdownButton<String>))
-    .items!
-    .map((item) => item.value!)
-    .toList();
+List<String> _offeredEventIds(WidgetTester tester) => tester.widget<OptionPickerChip>(_eventChip).options.map((option) => option.id).toList();
 
 /// Abre el selector de eventos y elige el de nombre [eventName].
 Future<void> _chooseEvent(WidgetTester tester, String eventName) async {
-  await tester.tap(find.byType(DropdownButtonFormField<String>));
+  await tester.tap(_eventChip);
   await _pumpFrames(tester);
-  // Con el menú abierto el nombre sale dos veces (el campo y la opción): la opción es la última.
+  // Con la hoja abierta el nombre sale dos veces (el chip y la opción): la opción es la última.
   await tester.tap(find.text(eventName).last);
   await _pumpFrames(tester);
 }
@@ -151,7 +152,7 @@ void main() {
   testWidgets('abre en «Mi equipo» con el selector de los eventos del equipo y, del primero, sus complejos y canchas', (tester) async {
     await _openComplexes(tester, player: _playerIn([_tigres, _pumas]));
 
-    expect(find.byType(SegmentedButton<ComplexesScope>), findsOneWidget);
+    expect(find.byType(ScopeSegmented<ComplexesScope>), findsOneWidget);
     expect(find.byType(ActiveTeamPill), findsOneWidget);
     expect(_offeredEventIds(tester), ['liga', 'copa']);
     expect(find.text('Liga de Barrio'), findsOneWidget);
@@ -232,7 +233,7 @@ void main() {
     await tester.tap(_scopeSegment('Todos'));
     await _pumpFrames(tester);
 
-    expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+    expect(find.byType(OptionPickerChip), findsNothing);
     expect(find.byType(ActiveTeamPill), findsNothing);
     expect(find.text('Complejo Este'), findsOneWidget);
     expect(find.text('Complejo Norte'), findsOneWidget);
@@ -249,7 +250,7 @@ void main() {
     );
 
     expect(find.text('Sin complejos para tu equipo'), findsOneWidget);
-    expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+    expect(find.byType(OptionPickerChip), findsNothing);
     expect(find.text('Complejo Norte'), findsNothing);
 
     await tester.tap(find.text('Ver todos los complejos'));
@@ -280,7 +281,7 @@ void main() {
   testWidgets('quien aún no tiene equipo ve todos los complejos y no el selector', (tester) async {
     await _openComplexes(tester, player: null);
 
-    expect(find.byType(SegmentedButton<ComplexesScope>), findsNothing);
+    expect(find.byType(ScopeSegmented<ComplexesScope>), findsNothing);
     expect(find.byType(ActiveTeamPill), findsNothing);
     expect(find.text('Complejo Este'), findsOneWidget);
     expect(find.text('Cancha suelta'), findsOneWidget);

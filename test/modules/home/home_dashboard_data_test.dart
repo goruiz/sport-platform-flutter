@@ -26,10 +26,10 @@ void main() {
 
   group('currentTeam', () {
     test('es el equipo activo del jugador', () {
-      final data = HomeDashboardData(
-        events: const [],
-        matches: const [],
-        teams: const [TeamModel(id: 'home', name: 'Tigres')],
+      final data = const HomeDashboardData(
+        events: [],
+        matches: [],
+        teams: [TeamModel(id: 'home', name: 'Tigres')],
         activeTeamId: 'home',
       );
 
@@ -39,7 +39,7 @@ void main() {
     test('sin equipo activo, o con uno que no se pudo leer, no hay ninguno', () {
       expect(dataOf().currentTeam, isNull);
       expect(
-        HomeDashboardData(events: const [], matches: const [], teams: const [], activeTeamId: 'home').currentTeam,
+        const HomeDashboardData(events: [], matches: [], teams: [], activeTeamId: 'home').currentTeam,
         isNull,
       );
     });

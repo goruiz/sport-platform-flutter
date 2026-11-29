@@ -9,7 +9,6 @@
     "password_hint": "Passwort",
     "forgot_password": "Passwort vergessen?",
     "sign_in": "Anmelden",
-    "or_continue_with": "oder weiter mit",
     "no_account": "Noch kein Konto? ",
     "sign_up": "Registrieren",
     "email_required": "E-Mail eingeben",
@@ -42,8 +41,6 @@
     "reset_token_invalid": "Dieser Link ist abgelaufen oder wurde bereits verwendet. Fordere einen neuen an.",
     "passwords_do_not_match": "Die Passwörter stimmen nicht überein",
     "back_to_login": "Zurück zur Anmeldung",
-    "google": "Google",
-    "apple": "Apple",
     "show_hide_password": "Passwort anzeigen oder verbergen"
   },
   "register": {
@@ -56,7 +53,6 @@
     "sign_up_button": "Konto erstellen",
     "already_have_account": "Bereits ein Konto? ",
     "sign_in_link": "Anmelden",
-    "or_continue_with": "oder weiter mit",
     "name_required": "Vollständigen Namen eingeben",
     "name_too_short": "Name muss mindestens 2 Zeichen haben",
     "email_required": "E-Mail eingeben",
@@ -66,8 +62,6 @@
     "password_weak": "Muss Groß-, Kleinbuchstabe, Zahl und Sonderzeichen enthalten",
     "confirm_password_required": "Passwort bestätigen",
     "passwords_do_not_match": "Passwörter stimmen nicht überein",
-    "google": "Google",
-    "apple": "Apple",
     "success": "Registrierung erfolgreich",
     "error": "Fehler bei der Registrierung. Bitte versuchen Sie es erneut.",
     "email_already_exists": "Diese E-Mail ist bereits registriert. Bitte melden Sie sich an.",
@@ -118,7 +112,34 @@
     "menu_empty": "Keine Verknüpfungen verfügbar",
     "section_latest_result": "Letztes Ergebnis",
     "switch_to_grid": "Rasteransicht",
-    "view_team": "Mein Team ansehen"
+    "view_team": "Mein Team ansehen",
+    "standing": {
+      "title": "Dein Team in der Liga",
+      "rank_of": "Platz {position} von {total}",
+      "of_total": "von {total}",
+      "points_line": "{team} · {points} Punkte",
+      "gap_line": "{played} gespielt · {gap} Punkte hinter Platz {position}",
+      "leader_line": "{played} gespielt · Tabellenführer",
+      "view_table": "Tabelle ansehen"
+    },
+    "shortcuts": {
+      "title": "Kurzbefehle",
+      "more": "Mehr",
+      "join_with_code": "Mit Code beitreten"
+    },
+    "in_progress": {
+      "title": "Laufend",
+      "percent": "{percent} % des Turniers"
+    },
+    "view_matches": "Spiele ansehen",
+    "no_match": {
+      "title": "Dein Team hat noch keine Spiele",
+      "subtitle": "Sobald der Veranstalter eines ansetzt, erscheint es hier.",
+      "action": "Alle Turniere ansehen"
+    },
+    "invitation_strip": {
+      "hint": "Antworte, um dem Team beizutreten"
+    }
   },
   "mobile": {
     "home": {
@@ -147,7 +168,10 @@
       "scope_all": "Alle",
       "empty_mine_title": "Ihr Team spielt noch bei keiner Veranstaltung",
       "empty_mine_subtitle": "Hier erscheinen die Veranstaltungen, in denen Ihr Team Spiele hat. Bis dahin können Sie alle Veranstaltungen ansehen.",
-      "see_all": "Alle Veranstaltungen ansehen"
+      "see_all": "Alle Veranstaltungen ansehen",
+      "search_label": "Turniere suchen",
+      "starts_on": "Beginnt am {date}",
+      "ended_on": "Endete am {date}"
     },
     "teams": {
       "load_error": "Ihr Team konnte nicht geladen werden.",
@@ -158,7 +182,7 @@
       "your_team": "Ihr Team",
       "your_teams": "Ihre Teams ({count})",
       "active_team_label": "Aktives Team",
-      "active_hint": "Die App zeigt die Informationen des Teams, das Sie hier wählen: Startseite, Spiele, Veranstaltungen, Ranglisten und Berichte.",
+      "active_hint": "Die App zeigt die Informationen des Teams, das Sie hier wählen: Startseite, Spiele, Turniere und Leistung.",
       "switch_title": "Team wechseln",
       "previous_team": "Vorheriges Team",
       "next_team": "Nächstes Team",
@@ -170,7 +194,12 @@
       "leave_captain_note": "Sie sind dann auch nicht mehr der Kapitän.",
       "leave_confirm": "Verlassen",
       "leave_success": "Sie haben das Team verlassen.",
-      "leave_error": "Das Team konnte nicht verlassen werden. Versuchen Sie es erneut."
+      "leave_error": "Das Team konnte nicht verlassen werden. Versuchen Sie es erneut.",
+      "squad_tab": "Kader",
+      "performance_tab": "Leistung",
+      "captain_line": "Kapitän: {name}",
+      "you_captain": "Du bist der Kapitän",
+      "you_tag": "Du"
     },
     "matches": {
       "upcoming": "Bevorstehend",
@@ -194,7 +223,10 @@
       "schedule_error": "Die Zeiten konnten nicht geladen werden.",
       "upcoming_title": "Nächste Spiele",
       "upcoming_empty": "Auf diesem Platz sind keine Spiele angesetzt.",
-      "upcoming_error": "Die Spiele konnten nicht geladen werden."
+      "upcoming_error": "Die Spiele konnten nicht geladen werden.",
+      "busy_count": "Spiele: {count}",
+      "day_bar_label": "Belegung von {court}",
+      "day_bar_legend": "Grün: frei. Orange: durch ein Spiel belegt."
     },
     "profile": {
       "load_error": "Profil konnte nicht geladen werden.",
@@ -235,7 +267,17 @@
         "error_no_player": "Du hast noch kein Spielerprofil, in dem das Foto gespeichert werden kann."
       },
       "gender": "Geschlecht",
-      "birth_date": "Geburtsdatum"
+      "birth_date": "Geburtsdatum",
+      "section_numbers": "Deine Zahlen",
+      "section_data": "Meine Daten",
+      "missing": "Fehlt",
+      "theme": "Design",
+      "theme_light": "Hell",
+      "theme_dark": "Dunkel",
+      "theme_system": "Automatisch",
+      "birth_notice_title": "Ergänze dein Geburtsdatum",
+      "birth_notice_text": "Manche Kategorien verlangen ein Mindestalter. Ohne diese Angabe kannst du dort nicht spielen.",
+      "birth_notice_action": "Jetzt ergänzen"
     },
     "complexes": {
       "load_error": "Die Anlagen konnten nicht geladen werden.",
@@ -327,8 +369,8 @@
     "teams_empty_subtitle": "Teams hinzufügen, um zu beginnen",
     "matches_empty": "Keine Spiele geplant",
     "matches_empty_subtitle": "Planen Sie das erste Spiel",
-    "match_status_scheduled": "Geplant",
-    "match_status_in_progress": "Laufend",
+    "match_status_scheduled": "Anstehend",
+    "match_status_in_progress": "Live",
     "match_status_finished": "Abgeschlossen",
     "match_status_cancelled": "Abgebrochen",
     "error_load_teams": "Fehler beim Laden der Teams",
@@ -362,7 +404,14 @@
       "scorers_empty": "Es wurden noch keine Tore erfasst.",
       "stats_error": "Die Statistiken des Teams konnten nicht geladen werden.",
       "discipline_title": "Karten und Fouls"
-    }
+    },
+    "standings_zone_legend": "Die ersten {count} kommen in die nächste Runde",
+    "hero_title": "Turnier",
+    "detail_tab_summary": "Übersicht",
+    "detail_tab_leaders": "Bestenliste",
+    "summary_next_matches": "Nächste Spiele",
+    "summary_see_matches": "Spiele ansehen",
+    "summary_teams_count": "{count} angemeldet"
   },
   "menu": {
     "home": "Startseite",
@@ -371,8 +420,8 @@
     "reports": "Berichte",
     "courts": "Sportplätze",
     "admin": {
-      "events": "Veranstaltungen",
-      "teams": "Teams",
+      "events": "Turniere",
+      "teams": "Team",
       "group_competition": "Wettbewerb",
       "group_teams": "Teams und Kategorien",
       "group_facilities": "Anlagen",
@@ -563,7 +612,7 @@
   },
   "match_detail": {
     "title": "Spieldetails",
-    "timeline": "SPIELVERLAUF",
+    "timeline": "Spielverlauf",
     "error_load": "Der Spielverlauf konnte nicht geladen werden.",
     "empty_title": "Keine Ereignisse erfasst",
     "empty_subtitle": "Tore, Karten und Fouls des Spiels erscheinen hier.",
@@ -618,7 +667,15 @@
         "SCORE_INCOMPLETE": "Gib die Tore beider Teams ein oder lass beide Felder leer.",
         "INVALID_SCORE": "Tore müssen ganze Zahlen ab 0 sein."
       }
-    }
+    },
+    "attendance_card": {
+      "title": "Teilnahme"
+    },
+    "venue": {
+      "title": "Der Ort",
+      "open_hours": "Geöffnet von {opens} bis {closes}"
+    },
+    "directions": "Route"
   },
   "invitations": {
     "title": "Einladungen",
@@ -668,7 +725,8 @@
     "scope_event": "Ganzes Ereignis",
     "scope_team": "Mein Team",
     "empty_team_subtitle": "Die Spieler Ihres Teams erscheinen, sobald Tore und Karten erfasst sind.",
-    "you": "Sie"
+    "you": "Sie",
+    "your_rank": "Du bist auf Platz {rank}"
   },
   "reports": {
     "load_error": "Der Bericht konnte nicht geladen werden.",
@@ -695,7 +753,9 @@
     "yellow_cards": "Gelb",
     "red_cards": "Rot",
     "fouls": "Fouls",
-    "team_stats_error": "Die Karten und Fouls des Teams konnten nicht geladen werden."
+    "team_stats_error": "Die Karten und Fouls des Teams konnten nicht geladen werden.",
+    "balance_title": "Bilanz aus {count} Spielen",
+    "streak_and_discipline": "Form und Disziplin"
   },
   "account": {
     "change_password": {
@@ -778,5 +838,33 @@
     },
     "complete_profile": "Mein Profil vervollständigen",
     "not_now": "Jetzt nicht"
+  },
+  "match_row": {
+    "final": "Endstand"
+  },
+  "attendance_block": {
+    "question": "Gehst du zum Spiel?",
+    "no": "Ich komme nicht",
+    "confirmed_title": "Du hast deine Teilnahme bestätigt",
+    "declined_title": "Du hast abgesagt",
+    "team_going": "{count} aus deinem Team kommen",
+    "change": "Ändern"
+  },
+  "match_ticket": {
+    "title": "Nächstes Spiel",
+    "countdown": "Noch {time}",
+    "days_hours": "{days} T {hours} Std",
+    "hours_minutes": "{hours} Std {minutes} Min",
+    "minutes": "{minutes} Min"
+  },
+  "match_timeline": {
+    "sub_in": "Ein: {player}",
+    "sub_out": "Aus: {player}"
+  },
+  "form_chip": {
+    "win": "Gewonnen",
+    "draw": "Unentschieden",
+    "loss": "Verloren",
+    "last_five": "Letzte 5"
   }
 }

@@ -12,7 +12,10 @@ void main() {
     AppSpacing.hairline, AppSpacing.xs, AppSpacing.tight, AppSpacing.sm, AppSpacing.snug, AppSpacing.md, AppSpacing.lg,
     AppSpacing.xl, AppSpacing.xxl, AppSpacing.section, AppSpacing.xxxl,
   ]);
-  final radiusValues = _valuesOf([AppRadius.sm, AppRadius.compact, AppRadius.md, AppRadius.lg]);
+  final radiusValues = _valuesOf([
+    AppRadius.sm, AppRadius.compact, AppRadius.md, AppRadius.row, AppRadius.lg, AppRadius.ticket, AppRadius.panel,
+    AppRadius.sheet, AppRadius.heroBottom,
+  ]);
 
   test('los espacios entre elementos salen de AppSpacing', () {
     final offenders = _findInLib(
@@ -42,20 +45,21 @@ void main() {
     expect(offenders, isEmpty, reason: _explain('Usa BorderRadius.circular(AppRadius.<token>)', offenders));
   });
 
-  test('un texto que es exactamente un estilo de AppTextStyles lo usa', () {
-    // Cada estilo de AppTextStyles que es solo un color y un tamaño: «color:tamaño».
-    const stylesByColorAndSize = {
-      'white:14', 'whiteSubtle:14', 'white:15', 'whiteSubtle:13', 'whiteSubtle:12', 'whiteSubtle:11', 'whiteSubtle:12.5',
-    };
+  test('un texto que es solo el tamaño de un estilo de AppTextStyles y un color lo usa', () {
+    // Los tamaños de los estilos de texto corrido: body, bodyLarge, secondary, caption y footnote.
+    const textStyleSizes = {'12', '12.5', '13', '14', '15'};
     final offenders = _findInLib(
-      RegExp(r'TextStyle\(\s*color:\s*AppColors\.(white|whiteSubtle),\s*fontSize:\s*(\d+(?:\.\d+)?),?\s*\)'),
-      isOffender: (match) => stylesByColorAndSize.contains('${match.group(1)}:${match.group(2)}'),
+      RegExp(r'TextStyle(s*color:s*[^,()]+(?:.w+)*,s*fontSize:s*(d+(?:.d+)?),?s*)'),
+      isOffender: (match) => textStyleSizes.contains(match.group(1)),
     );
 
-    expect(offenders, isEmpty, reason: _explain('Usa AppTextStyles.body, bodyMuted, bodyLarge, secondary, footnote, micro o caption', offenders));
-    // Que los estilos existan con el tamaño que dicen.
+    expect(offenders, isEmpty, reason: _explain('Usa AppTextStyles.body, bodyLarge, secondary, caption o footnote con copyWith(color: …)', offenders));
+    // Que los estilos existan con el tamaño que dicen y que ninguno traiga un color fijo.
     expect(AppTextStyles.footnote.fontSize, 12);
     expect(AppTextStyles.secondary.fontSize, 13);
+    for (final style in [AppTextStyles.body, AppTextStyles.caption, AppTextStyles.footnote, AppTextStyles.overline, AppTextStyles.score]) {
+      expect(style.color, isNull, reason: 'el color sale del tema o de la paleta');
+    }
   });
 }
 

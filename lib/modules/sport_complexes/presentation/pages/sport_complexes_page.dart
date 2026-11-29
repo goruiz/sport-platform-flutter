@@ -2,9 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
 import 'package:sport_platform/modules/courts/presentation/pages/court_detail_page.dart';
 import 'package:sport_platform/modules/courts/data/models/court_model.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
@@ -17,6 +15,10 @@ import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pi
 import 'package:sport_platform/shared/widgets/app_search_field.dart';
 import 'package:sport_platform/shared/widgets/empty_state.dart';
 import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:sport_platform/shared/widgets/option_picker_chip.dart';
+import 'package:sport_platform/shared/widgets/scope_segmented.dart';
+import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:sport_platform/shared/widgets/skeleton_box.dart';
 
 /// Los complejos deportivos con sus canchas dentro, en una sola pantalla: por defecto **según el evento elegido**, entre
 /// los eventos en que compite el equipo activo del jugador (el que eligió en «Equipo»; con varios equipos se cambia desde
@@ -32,6 +34,9 @@ class SportComplexesPage extends StatefulWidget {
 }
 
 class _SportComplexesPageState extends State<SportComplexesPage> {
+  static const int _skeletonCards = 3;
+  static const double _skeletonCardHeight = 140;
+
   late final SportComplexesNotifier _notifier;
   String _query = '';
 
@@ -75,21 +80,13 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
   Widget build(BuildContext context) {
     context.locale;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.item.localizedName),
-        actions: [
-          IconButton(
-            onPressed: _notifier.load,
-            tooltip: LocaleKeys.common_retry.tr(),
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-      ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          ScreenHeader(title: widget.item.localizedName, onBack: () => Navigator.of(context).maybePop()),
           _buildTeamHeader(),
           Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.md, AppSpacing.page, AppSpacing.sm),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.sm, AppSpacing.page, AppSpacing.sm),
             child: AppSearchField(
               hint: LocaleKeys.mobile_complexes_search_hint.tr(),
               onChanged: (value) => setState(() => _query = value),
@@ -111,31 +108,21 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
       builder: (context, _) {
         if (!_notifier.hasTeam) return const SizedBox.shrink();
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.md, AppSpacing.page, 0),
-              child: SegmentedButton<ComplexesScope>(
-                segments: [
-                  ButtonSegment(
-                    value: ComplexesScope.myTeam,
-                    icon: const Icon(Icons.shield_outlined),
-                    label: Text(LocaleKeys.mobile_complexes_scope_mine.tr()),
-                  ),
-                  ButtonSegment(
-                    value: ComplexesScope.all,
-                    icon: const Icon(Icons.public),
-                    label: Text(LocaleKeys.mobile_complexes_scope_all.tr()),
-                  ),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+              child: ScopeSegmented<ComplexesScope>(
+                options: [
+                  ScopeOption(value: ComplexesScope.myTeam, label: LocaleKeys.mobile_complexes_scope_mine.tr()),
+                  ScopeOption(value: ComplexesScope.all, label: LocaleKeys.mobile_complexes_scope_all.tr()),
                 ],
-                selected: {_notifier.scope},
-                onSelectionChanged: (selection) => _notifier.selectScope(selection.first),
-                showSelectedIcon: false,
+                selected: _notifier.scope,
+                onChanged: _notifier.selectScope,
               ),
             ),
             if (_notifier.scope == ComplexesScope.myTeam) ...[
-              const ActiveTeamPill(
-                margin: EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.md, AppSpacing.page, 0),
-              ),
+              const ActiveTeamPill(margin: EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.sm, AppSpacing.page, 0)),
               _buildEventSelector(),
             ],
           ],
@@ -151,41 +138,33 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
     if (selected == null) return const SizedBox.shrink();
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.page, AppSpacing.md, AppSpacing.page, 0),
-          child: DropdownButtonFormField<String>(
-            // La clave recrea el campo cuando cambia el evento elegido (al cambiar de equipo, por ejemplo): `initialValue`
-            // solo vale al crearlo.
-            key: ValueKey(selected.event.id),
-            initialValue: selected.event.id,
-            isExpanded: true,
-            dropdownColor: AppColors.sheetBackground,
-            style: const TextStyle(color: AppColors.white),
-            decoration: AppInputDecoration.standard(LocaleKeys.mobile_complexes_pick_event.tr()),
-            items: [
-              for (final group in _notifier.eventGroups)
-                DropdownMenuItem(
-                  value: group.event.id,
-                  child: Text(
-                    group.event.name,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: AppColors.white),
-                  ),
-                ),
-            ],
-            onChanged: (eventId) {
-              if (eventId != null) _notifier.selectEvent(eventId);
-            },
-          ),
+        const SizedBox(height: AppSpacing.sm),
+        OptionPickerChip(
+          options: [for (final group in _notifier.eventGroups) PickerOption(id: group.event.id, label: group.event.name)],
+          selectedId: selected.event.id,
+          sheetTitle: LocaleKeys.mobile_complexes_pick_event.tr(),
+          onSelected: _notifier.selectEvent,
         ),
         SelectedEventInfo(event: selected.event),
       ],
     );
   }
 
+  Widget _buildSkeleton() {
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.page),
+      children: [
+        for (var card = 0; card < _skeletonCards; card++) ...[
+          const SkeletonBox(height: _skeletonCardHeight, radius: AppRadius.lg),
+          const SizedBox(height: AppSpacing.md),
+        ],
+      ],
+    );
+  }
+
   Widget _buildResults() {
     if (_notifier.loading) {
-      return const Center(child: CircularProgressIndicator());
+      return _buildSkeleton();
     }
     final error = _notifier.error;
     if (error != null) return ErrorRetry(message: error.tr(), onRetry: _notifier.load);
@@ -210,7 +189,6 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
     }
     return RefreshIndicator(
       onRefresh: _notifier.load,
-      color: AppColors.primaryLight,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(bottom: AppSpacing.listBottom),
@@ -262,7 +240,6 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
   Widget _scrollableEmptyState(Widget emptyState) {
     return RefreshIndicator(
       onRefresh: _notifier.load,
-      color: AppColors.primaryLight,
       child: ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         children: [

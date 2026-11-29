@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// Un bloque gris que «respira» mientras llega el contenido real. Da la forma de lo que viene
 /// (tarjetas, listas) y se siente más rápido que un círculo de carga en medio de una pantalla vacía.
@@ -24,7 +24,19 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1000),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Quien pidió «reducir movimiento» ve el bloque fijo, sin que respire.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+      _controller.value = 1;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+  }
 
   @override
   void dispose() {
@@ -43,9 +55,8 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
           width: widget.width,
           height: widget.height,
           decoration: BoxDecoration(
-            color: AppColors.inputFill,
+            color: context.palette.sunken,
             borderRadius: BorderRadius.circular(widget.radius),
-            border: Border.all(color: AppColors.inputBorder),
           ),
         ),
       ),

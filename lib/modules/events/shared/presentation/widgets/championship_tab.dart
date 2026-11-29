@@ -4,7 +4,6 @@ import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/modules/events/shared/data/datasource/championship_service.dart';
 import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
 import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
@@ -13,13 +12,17 @@ import 'package:sport_platform/modules/events/shared/presentation/widgets/champi
 import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_table_card.dart';
 import 'package:sport_platform/shared/widgets/empty_state.dart';
 import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// El campeonato de un evento según su formato: la etapa en que va, las tablas de puntos y la llave.
 /// Solo se lee: las fases las genera el organizador desde el panel.
 class ChampionshipTab extends StatefulWidget {
   final String eventId;
 
-  const ChampionshipTab({super.key, required this.eventId});
+  /// El equipo de quien mira, para resaltarlo en las tablas.
+  final String? myTeamId;
+
+  const ChampionshipTab({super.key, required this.eventId, this.myTeamId});
 
   @override
   State<ChampionshipTab> createState() => _ChampionshipTabState();
@@ -74,7 +77,6 @@ class _ChampionshipTabState extends State<ChampionshipTab>
         }
         return RefreshIndicator(
           onRefresh: _reload,
-          color: AppColors.primaryLight,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg, AppSpacing.lg, AppSpacing.listBottom),
@@ -94,7 +96,7 @@ class _ChampionshipTabState extends State<ChampionshipTab>
       const SizedBox(height: AppSpacing.xl),
       if (hasNothingToShow) _buildNothingGenerated(),
       for (final table in championship.tables) ...[
-        ChampionshipTableCard(table: table, advancingRows: advancingRows),
+        ChampionshipTableCard(table: table, advancingRows: advancingRows, myTeamId: widget.myTeamId),
         const SizedBox(height: AppSpacing.xl),
       ],
       if (eliminationRounds.isNotEmpty) ...[
@@ -112,7 +114,7 @@ class _ChampionshipTabState extends State<ChampionshipTab>
         child: Text(
           LocaleKeys.championship_nothing_generated.tr(),
           textAlign: TextAlign.center,
-          style: AppTextStyles.bodyMuted,
+          style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink2),
         ),
       );
 
@@ -120,8 +122,8 @@ class _ChampionshipTabState extends State<ChampionshipTab>
         padding: const EdgeInsets.only(bottom: AppSpacing.snug, left: AppSpacing.xs),
         child: Text(
           title,
-          style: const TextStyle(
-            color: AppColors.primaryLight,
+          style: TextStyle(
+            color: context.palette.actionInk,
             fontSize: 13,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.6,

@@ -55,6 +55,9 @@ class MatchesNotifier extends ChangeNotifier {
 
   Map<String, CourtModel> _courtsById = {};
 
+  /// El equipo del jugador (el activo): la fila de un partido dice cómo le fue a ese equipo.
+  String? get myTeamId => _activeTeam.activeTeamId;
+
   MatchesScope get scope => _scope;
   bool get loading => _loading;
   bool get loadingAll => _loadingAll;

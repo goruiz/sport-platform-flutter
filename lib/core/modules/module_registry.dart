@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/core/modules/placeholder_tab.dart';
 
@@ -43,14 +42,8 @@ class _GenericModulePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.backgroundEnd,
       appBar: AppBar(
-        backgroundColor: AppColors.primaryDark,
-        title: Text(
-          item.localizedName,
-          style: const TextStyle(color: AppColors.white),
-        ),
-        iconTheme: const IconThemeData(color: AppColors.white),
+        title: Text(item.localizedName),
       ),
       body: PlaceholderTab(item: item),
     );

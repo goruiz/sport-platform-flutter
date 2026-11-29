@@ -6,7 +6,6 @@ import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
 import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/modules/auth/data/datasource/login_service.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
 import 'package:sport_platform/modules/players/data/datasource/players_auth_service.dart';
@@ -19,8 +18,9 @@ import 'package:sport_platform/shared/widgets/person_name_input.dart';
 import 'package:sport_platform/shared/widgets/birth_date_field.dart';
 import 'package:sport_platform/shared/widgets/gender_field.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/gradient_background.dart';
+import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
 import 'package:sport_platform/shared/widgets/sport_text_field.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 class InviteRegisterPage extends StatefulWidget {
   final String inviteToken;
@@ -137,76 +137,58 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GradientBackground(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
-          child: Column(
-            children: [
-              const SizedBox(height: 56),
-              _buildHeader(),
-              const SizedBox(height: AppSpacing.xl),
-              _buildInviteBanner(),
-              const SizedBox(height: AppSpacing.section),
-              _buildForm(),
-              const SizedBox(height: AppSpacing.section),
-              _buildRegisterButton(),
-              const SizedBox(height: AppSpacing.xxl),
-              _buildSignIn(),
-              const SizedBox(height: AppSpacing.xxxl),
-            ],
-          ),
+      body: AuthPanelLayout(
+        header: _buildHeader(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _buildInviteBanner(),
+            const SizedBox(height: AppSpacing.xl),
+            _buildForm(),
+            const SizedBox(height: AppSpacing.xl),
+            _buildRegisterButton(),
+            const SizedBox(height: AppSpacing.md),
+            _buildSignIn(),
+          ],
         ),
       ),
     );
   }
 
+  /// La marca de la cabecera verde: un icono y el título, con los colores de la cabecera.
   Widget _buildHeader() {
+    final palette = context.palette;
     return Column(
       children: [
-        const Icon(Icons.sports, color: AppColors.primaryLight, size: 52),
-        const SizedBox(height: AppSpacing.lg),
-        Text(
-          LocaleKeys.invite_register_title.tr(),
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.5,
+        Icon(Icons.sports, color: palette.onHero, size: 52),
+        const SizedBox(height: AppSpacing.md),
+        Semantics(
+          header: true,
+          child: Text(
+            LocaleKeys.invite_register_title.tr(),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.sectionTitle.copyWith(color: palette.onHero, fontSize: 26),
           ),
-          textAlign: TextAlign.center,
         ),
       ],
     );
   }
 
   Widget _buildInviteBanner() {
+    final palette = context.palette;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.primaryLight.withValues(alpha: 0.1),
+        color: palette.actionSoft,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: AppColors.primaryLight.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: palette.action),
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.mark_email_unread_outlined,
-            color: AppColors.primaryLight,
-            size: 22,
-          ),
+          Icon(Icons.mark_email_unread_outlined, color: palette.actionInk),
           const SizedBox(width: AppSpacing.snug),
-          Expanded(
-            child: Text(
-              LocaleKeys.invite_register_subtitle.tr(),
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 13,
-              ),
-            ),
-          ),
+          Expanded(child: Text(LocaleKeys.invite_register_subtitle.tr(), style: AppTextStyles.secondary.copyWith(color: palette.ink))),
         ],
       ),
     );
@@ -282,7 +264,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
                 _obscurePassword
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.whiteSubtle,
+                color: context.palette.ink3,
                 size: 20,
               ),
               onPressed: () =>
@@ -317,7 +299,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
                 _obscureConfirm
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: AppColors.whiteSubtle,
+                color: context.palette.ink3,
                 size: 20,
               ),
               onPressed: () =>
@@ -352,11 +334,11 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
       child: ElevatedButton(
         onPressed: _isLoading ? null : _onRegister,
         child: _isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                  color: AppColors.white,
+                  color: context.palette.ink,
                   strokeWidth: 2.5,
                 ),
               )
@@ -378,7 +360,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
       children: [
         Text(
           LocaleKeys.invite_register_already_have_account.tr(),
-          style: AppTextStyles.bodyMuted,
+          style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink3),
         ),
         GestureDetector(
           onTap: () => Navigator.of(context).pushAndRemoveUntil(
@@ -387,11 +369,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
           ),
           child: Text(
             LocaleKeys.invite_register_sign_in.tr(),
-            style: const TextStyle(
-              color: AppColors.primaryLight,
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-            ),
+            style: AppTextStyles.secondary.copyWith(color: context.palette.actionInk, fontWeight: FontWeight.w700),
           ),
         ),
       ],

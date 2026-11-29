@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/models/gender.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 /// El género en un formulario: una ficha por opción y una sola elegida. Es obligatorio porque la categoría de un equipo
 /// puede pedirlo.
@@ -35,7 +35,7 @@ class GenderField extends StatelessWidget {
               padding: const EdgeInsets.only(left: AppSpacing.xs, bottom: AppSpacing.sm),
               child: Text(
                 LocaleKeys.profile_gender.tr(),
-                style: AppTextStyles.secondary,
+                style: AppTextStyles.secondary.copyWith(color: context.palette.ink2),
               ),
             ),
             Wrap(
@@ -52,7 +52,7 @@ class GenderField extends StatelessWidget {
             if (error != null)
               Padding(
                 padding: const EdgeInsets.only(left: AppSpacing.md, top: AppSpacing.tight),
-                child: Text(error, style: const TextStyle(color: AppColors.error, fontSize: 12.5)),
+                child: Text(error, style: TextStyle(color: context.palette.liveInk, fontSize: 12.5)),
               ),
           ],
         );

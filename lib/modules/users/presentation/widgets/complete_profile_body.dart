@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/core/models/gender.dart';
 import 'package:sport_platform/core/utils/name_rules.dart';
 import 'package:sport_platform/shared/widgets/person_name_input.dart';
 import 'package:sport_platform/shared/widgets/birth_date_field.dart';
 import 'package:sport_platform/shared/widgets/gender_field.dart';
 import 'package:sport_platform/shared/widgets/sport_text_field.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 class CompleteProfileBody extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -59,27 +59,26 @@ class CompleteProfileBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 48),
-        _buildHeader(),
+        _buildHeader(context),
         if (!editing) ...[
-          const SizedBox(height: AppSpacing.xxxl),
-          _buildProgressIndicator(),
-          const SizedBox(height: AppSpacing.xxxl),
+          const SizedBox(height: AppSpacing.xl),
+          _buildProgressIndicator(context),
+          const SizedBox(height: AppSpacing.xl),
         ] else
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.xl),
         _buildForm(),
-        const SizedBox(height: AppSpacing.section),
-        _buildSubmitButton(),
+        const SizedBox(height: AppSpacing.xl),
+        _buildSubmitButton(context),
         if (onSkip != null) ...[
           const SizedBox(height: AppSpacing.lg),
-          _buildSkipButton(),
+          _buildSkipButton(context),
         ],
         const SizedBox(height: AppSpacing.xxl),
       ],
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -88,12 +87,7 @@ class CompleteProfileBody extends StatelessWidget {
                   ? LocaleKeys.profile_edit_title
                   : LocaleKeys.profile_title)
               .tr(),
-          style: const TextStyle(
-            color: AppColors.white,
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 0.5,
-          ),
+          style: AppTextStyles.sectionTitle.copyWith(color: context.palette.ink, fontSize: 24),
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
@@ -101,32 +95,32 @@ class CompleteProfileBody extends StatelessWidget {
                   ? LocaleKeys.profile_edit_subtitle
                   : LocaleKeys.profile_subtitle)
               .tr(),
-          style: AppTextStyles.bodyMuted,
+          style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink3),
         ),
       ],
     );
   }
 
-  Widget _buildProgressIndicator() {
+  Widget _buildProgressIndicator(BuildContext context) {
     return Row(
       children: [
-        _buildStep(label: LocaleKeys.profile_step_account.tr(), isCompleted: true),
-        _buildStepConnector(isCompleted: true),
-        _buildStep(label: LocaleKeys.profile_step_profile.tr(), isActive: true),
-        _buildStepConnector(isCompleted: false),
-        _buildStep(label: LocaleKeys.profile_step_done.tr()),
+        _buildStep(context, label: LocaleKeys.profile_step_account.tr(), isCompleted: true),
+        _buildStepConnector(context, isCompleted: true),
+        _buildStep(context, label: LocaleKeys.profile_step_profile.tr(), isActive: true),
+        _buildStepConnector(context, isCompleted: false),
+        _buildStep(context, label: LocaleKeys.profile_step_done.tr()),
       ],
     );
   }
 
-  Widget _buildStep({
+  Widget _buildStep(BuildContext context, {
     required String label,
     bool isCompleted = false,
     bool isActive = false,
   }) {
     final Color color = isCompleted || isActive
-        ? AppColors.primaryLight
-        : AppColors.inputBorder;
+        ? context.palette.action
+        : context.palette.line2;
 
     return Column(
       children: [
@@ -134,19 +128,19 @@ class CompleteProfileBody extends StatelessWidget {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-            color: isCompleted ? AppColors.primaryLight : Colors.transparent,
+            color: isCompleted ? context.palette.action : Colors.transparent,
             shape: BoxShape.circle,
             border: Border.all(color: color, width: 2),
           ),
           child: isCompleted
-              ? const Icon(Icons.check, color: AppColors.white, size: 16)
+              ? Icon(Icons.check, color: context.palette.onAction, size: 16)
               : isActive
                   ? Center(
                       child: Container(
                         width: 10,
                         height: 10,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primaryLight,
+                        decoration: BoxDecoration(
+                          color: context.palette.action,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -158,8 +152,8 @@ class CompleteProfileBody extends StatelessWidget {
           label,
           style: TextStyle(
             color: isCompleted || isActive
-                ? AppColors.primaryLight
-                : AppColors.whiteSubtle,
+                ? context.palette.actionInk
+                : context.palette.ink3,
             fontSize: 11,
             fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
           ),
@@ -168,12 +162,12 @@ class CompleteProfileBody extends StatelessWidget {
     );
   }
 
-  Widget _buildStepConnector({required bool isCompleted}) {
+  Widget _buildStepConnector(BuildContext context, {required bool isCompleted}) {
     return Expanded(
       child: Container(
         height: 2,
         margin: const EdgeInsets.only(bottom: 18),
-        color: isCompleted ? AppColors.primaryLight : AppColors.inputBorder,
+        color: isCompleted ? context.palette.action : context.palette.line2,
       ),
     );
   }
@@ -270,18 +264,18 @@ class CompleteProfileBody extends StatelessWidget {
         PersonNameIssue.invalidCharacters => PersonNameIssue.invalidCharacters.translationKey!.tr(),
       };
 
-  Widget _buildSubmitButton() {
+  Widget _buildSubmitButton(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       height: 52,
       child: ElevatedButton(
         onPressed: isLoading ? null : onSubmit,
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                  color: AppColors.white,
+                  color: context.palette.ink,
                   strokeWidth: 2.5,
                 ),
               )
@@ -300,13 +294,13 @@ class CompleteProfileBody extends StatelessWidget {
     );
   }
 
-  Widget _buildSkipButton() {
+  Widget _buildSkipButton(BuildContext context) {
     return Center(
       child: TextButton(
         onPressed: onSkip,
         child: Text(
           LocaleKeys.profile_skip_button.tr(),
-          style: AppTextStyles.bodyMuted,
+          style: AppTextStyles.bodyMuted.copyWith(color: context.palette.ink3),
         ),
       ),
     );

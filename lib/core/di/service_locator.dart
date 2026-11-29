@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import 'package:sport_platform/core/routes/app_navigator.dart';
 import 'package:sport_platform/core/services/session_expired_listener.dart';
 import 'package:sport_platform/core/services/session_service.dart';
+import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
 import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
 import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
@@ -41,6 +42,8 @@ final getIt = GetIt.instance;
 const _leaguesNotifierName = 'leagues';
 
 void setupServiceLocator() {
+  // El aspecto elegido no depende de la sesión: sigue puesto al cerrarla, igual que el idioma.
+  getIt.registerLazySingleton<ThemePreferenceNotifier>(() => ThemePreferenceNotifier());
   getIt.registerLazySingleton<SessionService>(
     () => SessionService(
       resetSessionScopedState: _resetSessionScopedServices,

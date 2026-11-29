@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/authorized_image.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/core/theme/crest_tone.dart';
+import 'package:sport_platform/shared/widgets/logo_image.dart';
 
-/// Un círculo con la imagen de un equipo o de una persona (logo, foto) y, si no la hay, sus iniciales sobre un color
-/// que siempre es el mismo para ese nombre. Así un equipo se reconoce de un vistazo en cualquier lista de partidos.
-/// La imagen puede ser una dirección completa (un logo de otro sitio) o relativa al API (la foto de un jugador, que se
-/// pide con la sesión: ver `resolveNetworkImage`).
+/// Un círculo con la imagen de una persona (su foto) y, si no la hay, sus iniciales sobre un color que siempre es el mismo
+/// para ese nombre. Los equipos usan `TeamCrest` (cuadrado redondeado); las personas, este círculo.
 class InitialsAvatar extends StatelessWidget {
   final String name;
   final String? logoUrl;
@@ -31,52 +29,29 @@ class InitialsAvatar extends StatelessWidget {
     return '${words[0][0]}${words[1][0]}'.toUpperCase();
   }
 
-  /// El mismo nombre da siempre el mismo color (no se usa `hashCode`: no está garantizado entre ejecuciones).
-  static Color colorOf(String name) {
-    final sum = name.codeUnits.fold<int>(0, (total, unit) => (total * 31 + unit) & 0x7fffffff);
-    return AppColors.crestPalette[sum % AppColors.crestPalette.length];
-  }
+  /// Un color vivo del matiz de [name]: el mismo nombre da siempre el mismo (ver `CrestTone`).
+  static Color colorOf(String name) => HSLColor.fromAHSL(1, CrestTone.hueOf(name), 0.6, 0.35).toColor();
 
   @override
   Widget build(BuildContext context) {
-    final color = colorOf(name);
-    final logo = logoUrl;
-    final image = logo != null && logo.isNotEmpty
-        ? resolveNetworkImage(
-            logo,
-            apiBaseUrl: ApiEndpoints.baseUrl,
-            token: AuthStorage.cachedToken,
-          )
-        : null;
+    final tone = CrestTone.of(name, context.palette);
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color.withValues(alpha: 0.28),
-        border: Border.all(color: color.withValues(alpha: 0.8), width: 1.5),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: tone.background),
       clipBehavior: Clip.antiAlias,
       alignment: Alignment.center,
-      child: image != null
-          ? Image.network(
-              image.url,
-              headers: image.headers,
-              width: size,
-              height: size,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => _initials(),
-            )
-          : _initials(),
+      child: LogoImage(url: logoUrl, size: size, fallback: _initials(tone)),
     );
   }
 
-  Widget _initials() => Text(
+  Widget _initials(CrestTone tone) => Text(
         initialsOf(name),
         style: TextStyle(
-          color: AppColors.white,
+          color: tone.foreground,
+          fontFamily: AppFonts.display,
           fontSize: size * 0.36,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
         ),
       );

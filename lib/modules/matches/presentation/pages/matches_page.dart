@@ -2,23 +2,25 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_day_groups.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
+import 'package:sport_platform/core/theme/app_dimensions.dart';
+import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:sport_platform/modules/matches/domain/match_list_view.dart';
 import 'package:sport_platform/modules/matches/presentation/pages/match_detail_page.dart';
 import 'package:sport_platform/modules/matches/presentation/providers/matches_notifier.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_summary_card.dart';
+import 'package:sport_platform/modules/matches/presentation/widgets/match_day_list.dart';
 import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
 import 'package:sport_platform/shared/widgets/empty_state.dart';
 import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:sport_platform/shared/widgets/filter_chips.dart';
+import 'package:sport_platform/shared/widgets/option_picker_chip.dart';
+import 'package:sport_platform/shared/widgets/scope_segmented.dart';
+import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:sport_platform/shared/widgets/skeleton_box.dart';
 
-/// Los partidos del equipo del usuario (por defecto) o de toda la plataforma, en tres vistas:
-/// próximos, resultados y todos. Un partido se abre para ver su cronología.
+/// Los partidos del equipo del usuario (por defecto) o de un torneo a elegir, en una sola lista agrupada por día. Las fichas
+/// Próximos / Resultados / Todos filtran con su cuenta, y un partido en vivo sube arriba. Un partido se abre para ver su
+/// cronología.
 class MatchesPage extends StatefulWidget {
   final MenuItemModel item;
 
@@ -28,14 +30,16 @@ class MatchesPage extends StatefulWidget {
   State<MatchesPage> createState() => _MatchesPageState();
 }
 
-class _MatchesPageState extends State<MatchesPage> with SingleTickerProviderStateMixin {
-  late final TabController _tabController;
+class _MatchesPageState extends State<MatchesPage> {
+  static const int _skeletonRows = 4;
+  static const double _skeletonRowHeight = 84;
+
   late final MatchesNotifier _notifier;
+  MatchListFilter _filter = MatchListFilter.upcoming;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
     _notifier = MatchesNotifier(
       matchesService: getIt(),
       eventsSearchService: getIt(),
@@ -47,7 +51,6 @@ class _MatchesPageState extends State<MatchesPage> with SingleTickerProviderStat
 
   @override
   void dispose() {
-    _tabController.dispose();
     _notifier.dispose();
     super.dispose();
   }
@@ -70,126 +73,87 @@ class _MatchesPageState extends State<MatchesPage> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     context.locale;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.item.localizedName),
-        actions: [
-          IconButton(
-            onPressed: _notifier.load,
-            tooltip: LocaleKeys.common_retry.tr(),
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: [
-            Tab(text: LocaleKeys.mobile_matches_upcoming.tr()),
-            Tab(text: LocaleKeys.mobile_matches_results.tr()),
-            Tab(text: LocaleKeys.mobile_matches_all.tr()),
+      body: ListenableBuilder(
+        listenable: _notifier,
+        builder: (context, _) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // «Mi equipo» es el equipo activo: con varios equipos se dice cuál es y se puede cambiar desde aquí.
+            ScreenHeader(title: widget.item.localizedName, trailing: _notifier.scope == MatchesScope.mine ? const ActiveTeamPill() : null),
+            Expanded(child: _buildBody()),
           ],
         ),
       ),
-      body: ListenableBuilder(listenable: _notifier, builder: (_, _) => _buildBody()),
     );
   }
 
   Widget _buildBody() {
-    if (_notifier.loading) {
-      return const Center(child: CircularProgressIndicator());
-    }
+    if (_notifier.loading) return _buildSkeleton();
     final error = _notifier.error;
-    if (error != null && _notifier.visibleMatches.isEmpty) {
-      return ErrorRetry(message: error.tr(), onRetry: _notifier.load);
-    }
-    return Column(
-      children: [
-        _buildScopeSelector(),
-        // «Mi equipo» es el equipo activo: se dice cuál es (con varios equipos) y se puede cambiar desde aquí.
-        if (_notifier.scope == MatchesScope.mine)
-          const ActiveTeamPill(margin: EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0)),
-        if (_notifier.scope == MatchesScope.all) _buildEventPicker(),
-        Expanded(
-          child: _notifier.loadingAll
-              ? const Center(
-                  child: CircularProgressIndicator(),
-                )
-              : _buildTabs(),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildScopeSelector() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.md, AppSpacing.lg, 0),
-      child: SegmentedButton<MatchesScope>(
-        segments: [
-          ButtonSegment(
-            value: MatchesScope.mine,
-            icon: const Icon(Icons.shield_outlined),
-            label: Text(LocaleKeys.mobile_matches_scope_mine.tr()),
-          ),
-          ButtonSegment(
-            value: MatchesScope.all,
-            icon: const Icon(Icons.public),
-            label: Text(LocaleKeys.mobile_matches_scope_all.tr()),
-          ),
-        ],
-        selected: {_notifier.scope},
-        onSelectionChanged: (selection) => _notifier.selectScope(selection.first),
-        showSelectedIcon: false,
-      ),
-    );
-  }
-
-  /// En «Todos» se ven los partidos de un evento a la vez: este es el que se elige.
-  Widget _buildEventPicker() {
-    final events = _notifier.eventOptions;
-    if (events.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, 0),
-      child: DropdownButtonFormField<String>(
-        initialValue: _notifier.selectedEventId,
-        isExpanded: true,
-        dropdownColor: AppColors.sheetBackground,
-        style: const TextStyle(color: AppColors.white),
-        decoration: InputDecoration(labelText: LocaleKeys.mobile_matches_pick_event.tr()),
-        items: [
-          for (final event in events)
-            DropdownMenuItem(
-              value: event.id,
-              child: Text(event.name, overflow: TextOverflow.ellipsis),
-            ),
-        ],
-        onChanged: (eventId) {
-          if (eventId != null) _notifier.selectEvent(eventId);
-        },
-      ),
-    );
-  }
-
-  Widget _buildTabs() {
-    final matches = _notifier.visibleMatches;
+    if (error != null && _notifier.visibleMatches.isEmpty) return ErrorRetry(message: error.tr(), onRetry: _notifier.load);
     final now = DateTime.now();
-    return TabBarView(
-      controller: _tabController,
+    final matches = _notifier.visibleMatches;
+    final counts = countMatchesByFilter(matches, now);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _buildMatchList(upcomingMatches(matches, now)),
-        _buildMatchList(playedMatches(matches)),
-        _buildMatchList(matchesInCalendarOrder(matches)),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.page),
+          child: ScopeSegmented<MatchesScope>(
+            options: [
+              ScopeOption(value: MatchesScope.mine, label: LocaleKeys.mobile_matches_scope_mine.tr()),
+              ScopeOption(value: MatchesScope.all, label: LocaleKeys.mobile_matches_scope_all.tr()),
+            ],
+            selected: _notifier.scope,
+            onChanged: _notifier.selectScope,
+          ),
+        ),
+        // En «Todos» los partidos se ven de un torneo a la vez: este es el que se elige.
+        if (_notifier.scope == MatchesScope.all)
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: OptionPickerChip(
+              options: [for (final event in _notifier.eventOptions) PickerOption(id: event.id, label: event.name)],
+              selectedId: _notifier.selectedEventId,
+              sheetTitle: LocaleKeys.mobile_matches_pick_event.tr(),
+              onSelected: _notifier.selectEvent,
+            ),
+          ),
+        FilterChips<MatchListFilter>(
+          items: [
+            FilterChipItem(value: MatchListFilter.upcoming, label: LocaleKeys.mobile_matches_upcoming.tr(), count: counts[MatchListFilter.upcoming]),
+            FilterChipItem(value: MatchListFilter.results, label: LocaleKeys.mobile_matches_results.tr(), count: counts[MatchListFilter.results]),
+            FilterChipItem(value: MatchListFilter.all, label: LocaleKeys.mobile_matches_all.tr(), count: counts[MatchListFilter.all]),
+          ],
+          selected: _filter,
+          onSelected: (filter) => setState(() => _filter = filter),
+        ),
+        Expanded(child: _notifier.loadingAll ? _buildSkeleton() : _buildList(buildMatchListView(matches, _filter, now))),
       ],
     );
   }
 
-  Widget _buildMatchList(List<MatchModel> matches) {
-    if (matches.isEmpty) {
+  Widget _buildSkeleton() {
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.page),
+      children: [
+        for (var row = 0; row < _skeletonRows; row++) ...[
+          const SkeletonBox(height: _skeletonRowHeight, radius: AppRadius.row),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildList(MatchListView view) {
+    if (view.isEmpty) {
       return RefreshIndicator(
         onRefresh: _notifier.load,
-        color: AppColors.primaryLight,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
             SizedBox(
-              height: MediaQuery.sizeOf(context).height * 0.55,
+              height: MediaQuery.sizeOf(context).height * 0.45,
               child: EmptyState(
                 icon: Icons.sports_soccer_outlined,
                 title: LocaleKeys.mobile_matches_empty_title.tr(),
@@ -202,60 +166,13 @@ class _MatchesPageState extends State<MatchesPage> with SingleTickerProviderStat
         ),
       );
     }
-    final groups = groupMatchesByDay(matches);
-    return RefreshIndicator(
+    return MatchDayList(
+      view: view,
+      homeNameOf: _notifier.homeName,
+      awayNameOf: _notifier.awayName,
+      myTeamId: _notifier.myTeamId,
+      onOpen: _openMatch,
       onRefresh: _notifier.load,
-      color: AppColors.primaryLight,
-      child: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.page,
-          AppSpacing.sm,
-          AppSpacing.page,
-          AppSpacing.listBottom,
-        ),
-        itemCount: groups.length,
-        itemBuilder: (context, index) => _buildDayGroup(groups[index]),
-      ),
-    );
-  }
-
-  /// Un día con sus partidos: el día va una sola vez, en el encabezado, y no en cada tarjeta.
-  Widget _buildDayGroup(MatchDayGroup group) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _DayHeader(day: group.day),
-        for (final match in group.matches)
-          MatchSummaryCard(
-            match: match,
-            homeName: _notifier.homeName(match),
-            awayName: _notifier.awayName(match),
-            eventName: _notifier.eventNameOf(match),
-            courtName: _notifier.courtName(match.courtId),
-            showDay: false,
-            onTap: () => _openMatch(match),
-          ),
-      ],
-    );
-  }
-}
-
-/// El encabezado de cada día de la lista: «Hoy», «Mañana» o «mié, 12 nov».
-class _DayHeader extends StatelessWidget {
-  final DateTime day;
-
-  const _DayHeader({required this.day});
-
-  @override
-  Widget build(BuildContext context) {
-    final label = DateFormatters.friendlyDay(day, context.locale.languageCode);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.xs, AppSpacing.md, 0, AppSpacing.sm),
-      child: Text(
-        toBeginningOfSentenceCase(label) ?? label,
-        style: AppTextStyles.overline.copyWith(letterSpacing: 0.4, fontSize: 13),
-      ),
     );
   }
 }

@@ -1,1 +1,0 @@
-enum HomeMenuStyle { grid, drawer }

@@ -12,9 +12,12 @@ import 'package:sport_platform/modules/events/shared/data/datasource/events_sear
 import 'package:sport_platform/modules/events/shared/data/datasource/team_events_service.dart';
 import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
 import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/home/presentation/enums/menu_style.dart';
 import 'package:sport_platform/modules/home/presentation/widgets/home_tab.dart';
+import 'package:sport_platform/modules/events/event_types/leagues/data/datasource/standings_service.dart';
+import 'package:sport_platform/modules/events/event_types/leagues/data/models/standing_model.dart';
+import 'package:sport_platform/modules/matches/data/datasource/match_attendance_service.dart';
 import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
+import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
 import 'package:sport_platform/modules/players/data/datasource/team_invitations_service.dart';
 import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
@@ -82,6 +85,18 @@ class _FakeMatchesService extends MatchesService {
       ];
 }
 
+/// Nadie ha respondido todavía a ningún partido.
+class _FakeMatchAttendanceService extends MatchAttendanceService {
+  @override
+  Future<MatchAttendanceModel> get(String matchId) async => MatchAttendanceModel(matchId: matchId);
+}
+
+/// Sin tabla: el inicio sigue sin «Tu equipo en la liga».
+class _FakeStandingsService extends StandingsService {
+  @override
+  Future<List<StandingModel>> getById(String id) async => const [];
+}
+
 class _FakeTeamsService extends TeamsService {
   @override
   Future<TeamModel?> getById(String id) async => TeamModel(id: id, name: _teamNames[id] ?? id);
@@ -133,6 +148,8 @@ Future<void> _openHome(WidgetTester tester, {Map<String, List<EventModel>>? even
   );
   getIt.registerSingleton<MatchesService>(_FakeMatchesService());
   getIt.registerSingleton<TeamsService>(_FakeTeamsService());
+  getIt.registerSingleton<MatchAttendanceService>(_FakeMatchAttendanceService());
+  getIt.registerSingleton<StandingsService>(_FakeStandingsService());
   getIt.registerSingleton<PlayersService>(_FakePlayersService());
   getIt.registerSingleton<ActiveTeamNotifier>(ActiveTeamNotifier());
   getIt.registerSingleton<EmailVerificationNotifier>(EmailVerificationNotifier(AccountService()));
@@ -143,12 +160,10 @@ Future<void> _openHome(WidgetTester tester, {Map<String, List<EventModel>>? even
     tester,
     home: (_) => Scaffold(
       body: HomeTab(
-        menuStyle: HomeMenuStyle.drawer,
         menuItems: const [],
         isLoadingMenu: false,
         menuError: false,
         onRetryMenu: () {},
-        onToggleMenuStyle: () {},
       ),
     ),
   );

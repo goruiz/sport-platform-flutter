@@ -9,11 +9,11 @@ import 'package:sport_platform/core/network/api_endpoints.dart';
 import 'package:sport_platform/core/network/dio_client.dart';
 import 'package:sport_platform/core/services/auth_storage.dart';
 import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
 import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/gradient_background.dart';
+import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
 import 'package:sport_platform/shared/widgets/sport_text_field.dart';
+import 'package:sport_platform/core/theme/app_palette.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -63,7 +63,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           ? Text(
               LocaleKeys.login_recovery_sent.tr(),
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyLarge,
+              style: AppTextStyles.bodyLarge.copyWith(color: context.palette.ink),
             )
           : Form(
               key: _formKey,
@@ -164,7 +164,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           ? Text(
               LocaleKeys.login_reset_token_invalid.tr(),
               textAlign: TextAlign.center,
-              style: AppTextStyles.bodyLarge,
+              style: AppTextStyles.bodyLarge.copyWith(color: context.palette.ink),
             )
           : Form(
               key: _formKey,
@@ -180,7 +180,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                         _obscurePassword
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: AppColors.whiteSubtle,
+                        color: context.palette.ink3,
                         size: 20,
                       ),
                       onPressed: () =>
@@ -199,7 +199,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                         _obscureConfirmation
                             ? Icons.visibility_off_outlined
                             : Icons.visibility_outlined,
-                        color: AppColors.whiteSubtle,
+                        color: context.palette.ink3,
                         size: 20,
                       ),
                       onPressed: () => setState(
@@ -230,6 +230,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
 }
 
 class _RecoveryScaffold extends StatelessWidget {
+  static const double _titleSize = 24;
+
   final String title;
   final String subtitle;
   final Widget child;
@@ -244,47 +246,28 @@ class _RecoveryScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Scaffold(
-      body: GradientBackground(
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.section, vertical: AppSpacing.xxxl),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: Column(
-                  children: [
-                    const SizedBox(height: AppSpacing.xxl),
-                    const AuthLogo(),
-                    const SizedBox(height: 36),
-                    Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.snug),
-                    Text(
-                      subtitle,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyMuted,
-                    ),
-                    const SizedBox(height: 30),
-                    child,
-                    const SizedBox(height: 18),
-                    TextButton(
-                      onPressed:
-                          onBack ?? () => Navigator.of(context).maybePop(),
-                      child: Text(LocaleKeys.login_back_to_login.tr()),
-                    ),
-                  ],
-                ),
-              ),
+      body: AuthPanelLayout(
+        header: const AuthLogo(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(title, style: AppTextStyles.sectionTitle.copyWith(color: palette.ink, fontSize: _titleSize)),
             ),
-          ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(subtitle, style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
+            const SizedBox(height: AppSpacing.xl),
+            child,
+            const SizedBox(height: AppSpacing.md),
+            TextButton(
+              onPressed: onBack ?? () => Navigator.of(context).maybePop(),
+              style: TextButton.styleFrom(minimumSize: const Size(0, AppSizes.touchTarget)),
+              child: Text(LocaleKeys.login_back_to_login.tr(), style: AppTextStyles.secondary.copyWith(color: palette.actionInk, fontWeight: FontWeight.w700)),
+            ),
+          ],
         ),
       ),
     );
@@ -310,11 +293,11 @@ class _PrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
-                  color: AppColors.white,
+                  color: context.palette.onAction,
                   strokeWidth: 2.5,
                 ),
               )
