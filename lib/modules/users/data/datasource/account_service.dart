@@ -10,14 +10,18 @@ class AccountService {
 
   AccountService({DioClient? client}) : _client = client ?? DioClient();
 
-  Future<void> changePassword({
+  /// Cambiar la contraseña cierra todas las sesiones abiertas de la cuenta, también esta: el backend responde con una
+  /// sesión nueva y su token (o null si no lo trae) es el que hay que guardar para no sacar a la persona de la app.
+  Future<String?> changePassword({
     required String currentPassword,
     required String newPassword,
   }) async {
-    await _client.put(
+    final response = await _client.put(
       ApiEndpoints.changePassword,
       data: {'currentPassword': currentPassword, 'newPassword': newPassword},
     );
+    final token = ResponseParser.toMap(response.data)['token'];
+    return token is String ? token : null;
   }
 
   /// Borra la cuenta y sus datos personales. Pide la contraseña porque no se puede deshacer.

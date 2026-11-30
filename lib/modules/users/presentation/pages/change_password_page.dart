@@ -4,6 +4,7 @@ import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/constants/app_constants.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
+import 'package:sport_platform/core/services/session_service.dart';
 import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
 import 'package:sport_platform/modules/users/domain/enums/account_error.dart';
 import 'package:sport_platform/modules/users/domain/password_rules.dart';
@@ -40,7 +41,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
     try {
-      await getIt<AccountService>().changePassword(currentPassword: _currentController.text, newPassword: _newController.text);
+      final newToken = await getIt<AccountService>().changePassword(currentPassword: _currentController.text, newPassword: _newController.text);
+      if (newToken != null) await getIt<SessionService>().replaceToken(newToken);
       if (!mounted) return;
       AppSnackbar.success(context, LocaleKeys.account_change_password_success.tr());
       Navigator.of(context).pop();

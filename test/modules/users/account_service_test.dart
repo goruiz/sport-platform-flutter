@@ -49,6 +49,25 @@ void main() {
     expect(client.lastData, {'currentPassword': 'vieja123', 'newPassword': 'nueva1234'});
   });
 
+  test('cambiar la contraseña devuelve el token de la sesión nueva para no perder la actual', () async {
+    final client = _RecordingDioClient({
+      'success': true,
+      'data': {'token': 'token-nuevo'},
+    });
+
+    final token = await AccountService(client: client).changePassword(currentPassword: 'vieja123', newPassword: 'nueva1234');
+
+    expect(token, 'token-nuevo');
+  });
+
+  test('cambiar la contraseña sin token en la respuesta devuelve null', () async {
+    final client = _RecordingDioClient({'success': true});
+
+    final token = await AccountService(client: client).changePassword(currentPassword: 'vieja123', newPassword: 'nueva1234');
+
+    expect(token, isNull);
+  });
+
   test('eliminar la cuenta envía la contraseña con POST (no DELETE: el cuerpo viaja)', () async {
     final client = _RecordingDioClient({'success': true});
 
