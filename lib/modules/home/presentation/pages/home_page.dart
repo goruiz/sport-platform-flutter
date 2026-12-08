@@ -6,17 +6,22 @@ import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/core/routes/app_route_factory.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
 import 'package:sport_platform/modules/home/data/datasource/menu_service.dart';
+import 'package:sport_platform/modules/home/presentation/widgets/home_no_access_state.dart';
 import 'package:sport_platform/modules/home/presentation/widgets/home_tab.dart';
 import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
 import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
 import 'package:sport_platform/shared/widgets/app_bottom_bar.dart';
 import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:sport_platform/shared/widgets/logout_flow.dart';
 
 /// La pantalla principal: el cuerpo de la pestaña elegida y la barra inferior con las pantallas que el backend marca para
 /// ella (Inicio, Partidos, Torneos, Equipo y Perfil). La primera pestaña es siempre el Inicio. Cada pestaña trae su propia
 /// cabecera: ninguna barra superior se comparte.
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  /// De dónde se lee el menú; por defecto el del backend. Solo se cambia en las pruebas.
+  final MenuService? menuService;
+
+  const HomePage({super.key, this.menuService});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -30,7 +35,7 @@ class _HomePageState extends State<HomePage> {
   bool _isLoadingMenu = true;
   bool _menuError = false;
 
-  final _menuService = MenuService();
+  late final MenuService _menuService = widget.menuService ?? MenuService();
 
   @override
   void initState() {
@@ -77,19 +82,26 @@ class _HomePageState extends State<HomePage> {
     if (_navItems.isEmpty && _menuError) {
       return ErrorRetry(message: LocaleKeys.home_menu_error.tr(), onRetry: _loadMenu);
     }
-    if (_navItems.isEmpty) return const SizedBox.shrink();
+    // Sin ninguna opción de menú no hay pestañas ni Perfil donde cerrar sesión: se dice por qué y se ofrece salir.
+    if (_navItems.isEmpty && _menuItems.isEmpty) {
+      return HomeNoAccessState(onLogOut: () => confirmAndLogOut(context));
+    }
+    // Con accesos pero sin barra inferior solo hay Inicio, que es donde se ven esos accesos.
+    if (_navItems.isEmpty) return _buildHomeTab();
     final safeIndex = _currentIndex.clamp(0, _navItems.length - 1);
     // El índice 0 es siempre el Inicio, aunque la URL de la primera opción apunte a otra cosa.
-    if (safeIndex == 0) {
-      return HomeTab(
-        menuItems: _menuItems,
-        isLoadingMenu: _isLoadingMenu,
-        menuError: _menuError,
-        onRetryMenu: _loadMenu,
-        onNavigate: _navigateToUrl,
-      );
-    }
+    if (safeIndex == 0) return _buildHomeTab();
     return AppRouteFactory.tabForItem(_navItems[safeIndex]);
+  }
+
+  Widget _buildHomeTab() {
+    return HomeTab(
+      menuItems: _menuItems,
+      isLoadingMenu: _isLoadingMenu,
+      menuError: _menuError,
+      onRetryMenu: _loadMenu,
+      onNavigate: _navigateToUrl,
+    );
   }
 
   void _navigateToUrl(String url) {

@@ -9,6 +9,7 @@ import 'package:sport_platform/core/network/api_endpoints.dart';
 import 'package:sport_platform/core/network/dio_client.dart';
 import 'package:sport_platform/core/services/auth_storage.dart';
 import 'package:sport_platform/core/services/user_session.dart';
+import 'package:sport_platform/core/utils/email_rules.dart';
 import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
 import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
@@ -313,13 +314,7 @@ class _PrimaryButton extends StatelessWidget {
   }
 }
 
-String? _validateEmail(String? value) {
-  if (value == null || value.isEmpty) {
-    return LocaleKeys.login_email_required.tr();
-  }
-  if (!value.contains('@')) return LocaleKeys.login_email_invalid.tr();
-  return null;
-}
+String? _validateEmail(String? value) => emailIssueOf(value)?.translationKey.tr();
 
 String? _validatePassword(String? value) {
   if (value == null || value.isEmpty) {

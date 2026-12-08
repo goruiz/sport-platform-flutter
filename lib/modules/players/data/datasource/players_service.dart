@@ -35,6 +35,12 @@ class PlayersService {
     return PlayerModel.fromJson(data);
   }
 
+  /// Invita a [email] al equipo [teamId] (lo puede hacer el dirigente de ese equipo). La persona entra al equipo solo cuando
+  /// acepta; la lista de jugadores no cambia hasta entonces.
+  Future<void> invite({required String email, required String teamId}) async {
+    await _client.post(ApiEndpoints.playersInviteRegister, data: {'email': email, 'teamId': teamId});
+  }
+
   Future<List<PlayerModel>> getByTeamId(String teamId) async {
     final response = await _client.get(ApiEndpoints.playersByTeam(teamId));
     final dynamic raw = response.data;

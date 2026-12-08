@@ -86,6 +86,6 @@ void main() {
     );
 
     expect(groupName, 'Resultados y estadísticas');
-    expect(groupDescription, 'Ligas, partidos, rankings y reportes');
+    expect(groupDescription, 'Partidos y resultados');
   });
 }

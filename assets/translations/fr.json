@@ -111,6 +111,8 @@
     "switch_to_drawer": "Menu latéral",
     "open_side_menu": "Ouvrir le menu latéral pour les actions rapides",
     "menu_error": "Impossible de charger le menu. Touchez pour réessayer.",
+    "no_access_title": "Votre compte n’a pas encore d’options activées",
+    "no_access_subtitle": "Demandez à votre organisateur de vous donner accès, puis rouvrez l’application. En attendant, vous pouvez vous déconnecter.",
     "menu_empty": "Aucun accès disponible",
     "section_latest_result": "Dernier résultat",
     "switch_to_grid": "Vue en grille",
@@ -201,7 +203,28 @@
       "performance_tab": "Performances",
       "captain_line": "Capitaine : {name}",
       "you_captain": "Vous êtes le capitaine",
-      "you_tag": "Vous"
+      "you_tag": "Vous",
+      "roster": {
+        "invite": "Inviter un joueur",
+        "invite_title": "Inviter dans {team}",
+        "invite_hint": "Il recevra un e-mail et rejoindra l’équipe quand il acceptera. S’il n’a pas encore de compte, l’e-mail contient le lien pour s’inscrire.",
+        "email_label": "E-mail du joueur",
+        "send": "Envoyer l’invitation",
+        "success": "Invitation envoyée à {email}.",
+        "error": "Impossible d’envoyer l’invitation. Veuillez réessayer.",
+        "remove_named": "Retirer {name} de l’équipe",
+        "remove_title": "Retirer {name} de l’équipe ?",
+        "remove_message": "Il ne fera plus partie de {team} : il ne verra plus ses matchs ni son rapport. Il pourra revenir avec une invitation ou avec le code de l’équipe.",
+        "remove_captain_note": "C’est le capitaine : l’équipe n’aura plus de capitaine tant que l’organisateur n’en désigne pas un autre.",
+        "remove_confirm": "Retirer",
+        "remove_success": "{name} ne fait plus partie de l’équipe.",
+        "remove_error": "Impossible de retirer le joueur. Veuillez réessayer.",
+        "errors": {
+          "CANNOT_INVITE": "Cette personne ne peut pas être invitée dans cette équipe.",
+          "NOT_ALLOWED_FOR_TEAM": "Seul le dirigeant d’une équipe peut le faire pour sa propre équipe.",
+          "TEAM_INACTIVE": "Cette équipe est inactive et ne peut pas recevoir d’invitations."
+        }
+      }
     },
     "matches": {
       "upcoming": "À venir",
@@ -430,7 +453,7 @@
       "group_results": "Résultats et statistiques",
       "group_mobile_app": "Ligues et tournois",
       "group_competition_description": "Les événements de votre compétition",
-      "group_results_description": "Ligues, matchs, classements et rapports",
+      "group_results_description": "Matchs et résultats",
       "group_teams_description": "Les équipes et leurs joueurs",
       "group_facilities_description": "Les terrains où l’on joue",
       "group_mobile_app_description": "Les ligues et tournois de la compétition",
@@ -623,6 +646,7 @@
     "add_to_calendar": "Ajouter au calendrier",
     "share_result": "⚽ {} {} – {} {}",
     "share_upcoming": "⚽ {} vs {}",
+    "share_result_penalties": "⚽ {} {} – {} {} (tirs au but : {} – {})",
     "calendar_title": "{} vs {}",
     "action_error": "L’action n’a pas pu aboutir.",
     "attendance": {
@@ -842,7 +866,8 @@
     "not_now": "Pas maintenant"
   },
   "match_row": {
-    "final": "Terminé"
+    "final": "Terminé",
+    "penalties": "Tirs au but : {home} – {away}"
   },
   "attendance_block": {
     "question": "Tu viens au match ?",

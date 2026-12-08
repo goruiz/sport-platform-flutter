@@ -276,6 +276,19 @@ class TieModel {
   /// El cruce tiene al menos un partido con resultado.
   bool get hasResult => legs.any((leg) => leg.homeScore != null && leg.awayScore != null);
 
+  /// La tanda de penales que desempató el cruce, con los de cada equipo en su lugar (A y B, no local y visitante: en la
+  /// vuelta de un cruce de ida y vuelta el local es el equipo B). Null si el cruce no se definió así.
+  ({int teamA, int teamB})? get penaltyShootout {
+    for (final leg in legs) {
+      final homePenalties = leg.homePenaltyScore;
+      final awayPenalties = leg.awayPenaltyScore;
+      if (homePenalties == null || awayPenalties == null) continue;
+      final isTeamAAtHome = leg.homeTeamId == teamAId;
+      return (teamA: isTeamAAtHome ? homePenalties : awayPenalties, teamB: isTeamAAtHome ? awayPenalties : homePenalties);
+    }
+    return null;
+  }
+
   factory TieModel.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'cruce');
     return TieModel(
@@ -300,6 +313,10 @@ class LegModel {
   final String? awayTeamId;
   final int? homeScore;
   final int? awayScore;
+
+  /// La tanda de penales que desempató este partido; null si no la hubo.
+  final int? homePenaltyScore;
+  final int? awayPenaltyScore;
   final int? legNumber;
   final DateTime? matchDate;
 
@@ -309,9 +326,13 @@ class LegModel {
     this.awayTeamId,
     this.homeScore,
     this.awayScore,
+    this.homePenaltyScore,
+    this.awayPenaltyScore,
     this.legNumber,
     this.matchDate,
   });
+
+  bool get hasPenaltyShootout => homePenaltyScore != null && awayPenaltyScore != null;
 
   factory LegModel.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'partido del cruce');
@@ -321,6 +342,8 @@ class LegModel {
       awayTeamId: reader.optionalString('awayTeamId'),
       homeScore: reader.optionalInt('homeScore'),
       awayScore: reader.optionalInt('awayScore'),
+      homePenaltyScore: reader.optionalInt('homePenaltyScore'),
+      awayPenaltyScore: reader.optionalInt('awayPenaltyScore'),
       legNumber: reader.optionalInt('legNumber'),
       matchDate: reader.optionalDateTime('matchDate'),
     );

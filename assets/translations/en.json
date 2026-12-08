@@ -111,6 +111,8 @@
     "switch_to_drawer": "Side menu",
     "open_side_menu": "Open side menu for quick actions",
     "menu_error": "Couldn't load the menu. Tap to retry.",
+    "no_access_title": "Your account has no options enabled yet",
+    "no_access_subtitle": "Ask your organizer to give you access, then reopen the app. In the meantime, you can sign out.",
     "menu_empty": "No shortcuts available",
     "section_latest_result": "Latest result",
     "switch_to_grid": "Grid view",
@@ -201,7 +203,28 @@
       "performance_tab": "Performance",
       "captain_line": "Captain: {name}",
       "you_captain": "You are the captain",
-      "you_tag": "You"
+      "you_tag": "You",
+      "roster": {
+        "invite": "Invite player",
+        "invite_title": "Invite to {team}",
+        "invite_hint": "They will get an email and join the team once they accept. If they have no account yet, the email has the link to sign up.",
+        "email_label": "Player's email",
+        "send": "Send invitation",
+        "success": "Invitation sent to {email}.",
+        "error": "The invitation could not be sent. Please try again.",
+        "remove_named": "Remove {name} from the team",
+        "remove_title": "Remove {name} from the team?",
+        "remove_message": "They will no longer be part of {team}: they will stop seeing its matches and its report. They can come back with an invitation or with the team code.",
+        "remove_captain_note": "They are the captain: the team will have no captain until the organizer names another one.",
+        "remove_confirm": "Remove",
+        "remove_success": "{name} is no longer on the team.",
+        "remove_error": "The player could not be removed. Please try again.",
+        "errors": {
+          "CANNOT_INVITE": "This person cannot be invited to this team.",
+          "NOT_ALLOWED_FOR_TEAM": "Only a team's manager can do this for their own team.",
+          "TEAM_INACTIVE": "This team is inactive and cannot receive invitations."
+        }
+      }
     },
     "matches": {
       "upcoming": "Upcoming",
@@ -430,7 +453,7 @@
       "group_results": "Results and statistics",
       "group_mobile_app": "Leagues and tournaments",
       "group_competition_description": "Your competition’s events",
-      "group_results_description": "Leagues, matches, rankings and reports",
+      "group_results_description": "Matches and results",
       "group_teams_description": "Teams and their players",
       "group_facilities_description": "The courts where games are played",
       "group_mobile_app_description": "The competition’s leagues and tournaments",
@@ -623,6 +646,7 @@
     "add_to_calendar": "Add to calendar",
     "share_result": "⚽ {} {} – {} {}",
     "share_upcoming": "⚽ {} vs {}",
+    "share_result_penalties": "⚽ {} {} – {} {} (penalties: {} – {})",
     "calendar_title": "{} vs {}",
     "action_error": "The action could not be completed.",
     "attendance": {
@@ -842,7 +866,8 @@
     "not_now": "Not now"
   },
   "match_row": {
-    "final": "Final"
+    "final": "Final",
+    "penalties": "Penalties: {home} – {away}"
   },
   "attendance_block": {
     "question": "Are you going to the match?",

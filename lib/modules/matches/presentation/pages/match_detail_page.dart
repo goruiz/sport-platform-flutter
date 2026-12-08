@@ -391,15 +391,20 @@ class _MatchDetailPageState extends State<MatchDetailPage> {
   /// El resultado si ya hay, y si no, quién juega con quién y cuándo.
   String _shareText() {
     final match = widget.match;
-    final headline = match.hasScore
-        ? LocaleKeys.match_detail_share_result.tr(args: [widget.homeName, '${match.homeScore}', '${match.awayScore}', widget.awayName])
-        : LocaleKeys.match_detail_share_upcoming.tr(args: [widget.homeName, widget.awayName]);
+    final headline = match.hasScore ? _shareResultHeadline(match) : LocaleKeys.match_detail_share_upcoming.tr(args: [widget.homeName, widget.awayName]);
     return [
       headline,
       if (widget.eventName.isNotEmpty) widget.eventName,
       DateFormatters.dateTime(match.matchDate),
       ?_placeText,
     ].join('\n');
+  }
+
+  /// «⚽ Local 2 – 2 Visitante», con «(penales: 4 – 3)» al final si el partido se definió en una tanda.
+  String _shareResultHeadline(MatchModel match) {
+    final teamsAndScore = [widget.homeName, '${match.homeScore}', '${match.awayScore}', widget.awayName];
+    if (!match.hasPenaltyShootout) return LocaleKeys.match_detail_share_result.tr(args: teamsAndScore);
+    return LocaleKeys.match_detail_share_result_penalties.tr(args: [...teamsAndScore, '${match.homePenaltyScore}', '${match.awayPenaltyScore}']);
   }
 
   Future<void> _share() async {

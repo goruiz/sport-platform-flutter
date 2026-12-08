@@ -15,7 +15,9 @@ import 'package:sport_platform/modules/matches/data/datasource/matches_service.d
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
 import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
+import 'package:sport_platform/modules/users/data/providers/account_capabilities_notifier.dart';
 
+import '../../support/fake_capabilities.dart';
 import '../../support/real_translations.dart';
 
 /// Un jugador puede jugar en varios equipos, uno por organización: la pantalla los ofrece en una fila de fichas (el último
@@ -98,6 +100,7 @@ Future<void> _openTeamsPage(WidgetTester tester, _FakePlayersService players) as
   getIt.registerSingleton<PlayersService>(players);
   getIt.registerSingleton<TeamsService>(_FakeTeamsService());
   getIt.registerSingleton<ActiveTeamNotifier>(ActiveTeamNotifier());
+  getIt.registerSingleton<AccountCapabilitiesNotifier>(capabilitiesNotifierOf());
   getIt.registerSingleton<MatchesService>(_FakeMatchesService());
   getIt.registerSingleton<PlayerStatsService>(_FakePlayerStatsService());
   await pumpWithRealTranslations(tester, home: (_) => const TeamsPage(item: _menuItem));

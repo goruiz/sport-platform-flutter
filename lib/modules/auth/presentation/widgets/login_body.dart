@@ -5,6 +5,7 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/core/utils/email_rules.dart';
 import 'package:sport_platform/shared/widgets/sport_text_field.dart';
 
 /// El contenido del panel de inicio de sesión: el saludo, el correo y la contraseña, «¿Olvidaste tu contraseña?», el botón
@@ -83,11 +84,7 @@ class LoginBody extends StatelessWidget {
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
               autofillHints: const [AutofillHints.email],
-              validator: (value) {
-                if (value == null || value.isEmpty) return LocaleKeys.login_email_required.tr();
-                if (!value.contains('@')) return LocaleKeys.login_email_invalid.tr();
-                return null;
-              },
+              validator: (value) => emailIssueOf(value)?.translationKey.tr(),
             ),
             const SizedBox(height: AppSpacing.lg),
             SportTextField(

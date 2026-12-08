@@ -25,6 +25,16 @@ MatchSide? losingSideOf(MatchModel match) {
   return home > away ? MatchSide.away : MatchSide.home;
 }
 
+/// La tanda de penales de [match] lista para traducir (la clave y sus argumentos), o null si el partido no se definió así.
+/// Los penales no cambian el marcador (`2 – 2` sigue siendo un empate), por eso se dicen aparte.
+({String key, Map<String, String> args})? penaltyShootoutOf(MatchModel match) {
+  if (!match.hasPenaltyShootout) return null;
+  return (
+    key: LocaleKeys.match_row_penalties,
+    args: {'home': '${match.homePenaltyScore}', 'away': '${match.awayPenaltyScore}'},
+  );
+}
+
 /// El partido es hoy según [now] (solo cuenta el día, no la hora).
 bool isMatchToday(MatchModel match, DateTime now) {
   final day = match.matchDate;

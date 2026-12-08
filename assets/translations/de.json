@@ -111,6 +111,8 @@
     "switch_to_drawer": "Seitenmenü",
     "open_side_menu": "Seitenmenü für Schnellaktionen öffnen",
     "menu_error": "Das Menü konnte nicht geladen werden. Zum Wiederholen tippen.",
+    "no_access_title": "Für dein Konto sind noch keine Optionen freigeschaltet",
+    "no_access_subtitle": "Bitte deinen Veranstalter, dir Zugang zu geben, und öffne die App dann erneut. Bis dahin kannst du dich abmelden.",
     "menu_empty": "Keine Verknüpfungen verfügbar",
     "section_latest_result": "Letztes Ergebnis",
     "switch_to_grid": "Rasteransicht",
@@ -201,7 +203,28 @@
       "performance_tab": "Leistung",
       "captain_line": "Kapitän: {name}",
       "you_captain": "Du bist der Kapitän",
-      "you_tag": "Du"
+      "you_tag": "Du",
+      "roster": {
+        "invite": "Spieler einladen",
+        "invite_title": "Zu {team} einladen",
+        "invite_hint": "Die Person erhält eine E-Mail und tritt dem Team bei, sobald sie annimmt. Hat sie noch kein Konto, enthält die E-Mail den Link zur Registrierung.",
+        "email_label": "E-Mail des Spielers",
+        "send": "Einladung senden",
+        "success": "Einladung an {email} gesendet.",
+        "error": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+        "remove_named": "{name} aus dem Team entfernen",
+        "remove_title": "{name} aus dem Team entfernen?",
+        "remove_message": "Die Person gehört dann nicht mehr zu {team}: Sie sieht weder seine Spiele noch seinen Bericht. Mit einer Einladung oder dem Team-Code kann sie zurückkehren.",
+        "remove_captain_note": "Das ist der Kapitän: Das Team hat keinen Kapitän, bis der Organisator einen neuen bestimmt.",
+        "remove_confirm": "Entfernen",
+        "remove_success": "{name} gehört nicht mehr zum Team.",
+        "remove_error": "Der Spieler konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
+        "errors": {
+          "CANNOT_INVITE": "Diese Person kann nicht zu diesem Team eingeladen werden.",
+          "NOT_ALLOWED_FOR_TEAM": "Nur der Teamverantwortliche kann das für sein eigenes Team tun.",
+          "TEAM_INACTIVE": "Dieses Team ist inaktiv und kann keine Einladungen erhalten."
+        }
+      }
     },
     "matches": {
       "upcoming": "Bevorstehend",
@@ -430,7 +453,7 @@
       "group_results": "Ergebnisse und Statistiken",
       "group_mobile_app": "Ligen und Turniere",
       "group_competition_description": "Die Veranstaltungen deines Wettbewerbs",
-      "group_results_description": "Ligen, Spiele, Ranglisten und Berichte",
+      "group_results_description": "Spiele und Ergebnisse",
       "group_teams_description": "Teams und ihre Spieler",
       "group_facilities_description": "Die Plätze, auf denen gespielt wird",
       "group_mobile_app_description": "Die Ligen und Turniere des Wettbewerbs",
@@ -623,6 +646,7 @@
     "add_to_calendar": "Zum Kalender",
     "share_result": "⚽ {} {} – {} {}",
     "share_upcoming": "⚽ {} vs {}",
+    "share_result_penalties": "⚽ {} {} – {} {} (Elfmeterschießen: {} – {})",
     "calendar_title": "{} vs {}",
     "action_error": "Die Aktion konnte nicht abgeschlossen werden.",
     "attendance": {
@@ -842,7 +866,8 @@
     "not_now": "Jetzt nicht"
   },
   "match_row": {
-    "final": "Endstand"
+    "final": "Endstand",
+    "penalties": "Elfmeter: {home} – {away}"
   },
   "attendance_block": {
     "question": "Gehst du zum Spiel?",

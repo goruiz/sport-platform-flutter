@@ -9,7 +9,9 @@ import 'package:sport_platform/modules/teams/data/models/team_model.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/modules/teams/presentation/pages/teams_page.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:sport_platform/modules/users/data/providers/account_capabilities_notifier.dart';
 
+import '../../support/fake_capabilities.dart';
 import '../../support/real_translations.dart';
 
 const _team = TeamModel(id: 'team-1', name: 'Los Tigres');
@@ -59,6 +61,7 @@ Future<void> _openTeamsPage(WidgetTester tester, _FakePlayersService players) as
   getIt.registerSingleton<PlayersService>(players);
   getIt.registerSingleton<TeamsService>(_FakeTeamsService());
   getIt.registerSingleton<ActiveTeamNotifier>(ActiveTeamNotifier());
+  getIt.registerSingleton<AccountCapabilitiesNotifier>(capabilitiesNotifierOf());
   await pumpWithRealTranslations(tester, home: (_) => const TeamsPage(item: _menuItem));
   await tester.pumpAndSettle();
 }

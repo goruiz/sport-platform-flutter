@@ -5,7 +5,11 @@
 /// Una capacidad nueva se agrega aquí con el código que manda el backend (`AccountCapability`).
 enum AccountCapability {
   /// Avisar al organizador de que el resultado de un partido de su equipo parece incorrecto (una «disputa»).
-  openMatchDisputes('OPEN_MATCH_DISPUTES');
+  openMatchDisputes('OPEN_MATCH_DISPUTES'),
+
+  /// Invitar jugadores al equipo en el que juega y sacar a otros de él. Lo demás de la plantilla (el capitán, quién administra
+  /// el equipo, activar o desactivar a un jugador) sigue siendo del organizador.
+  manageTeamRoster('MANAGE_TEAM_ROSTER');
 
   const AccountCapability(this.apiValue);
 

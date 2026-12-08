@@ -111,6 +111,8 @@
     "switch_to_drawer": "Menú lateral",
     "open_side_menu": "Abrir menú lateral para acciones rápidas",
     "menu_error": "No se pudo cargar el menú. Toca para reintentar.",
+    "no_access_title": "Tu cuenta aún no tiene opciones habilitadas",
+    "no_access_subtitle": "Pídele al organizador que te dé acceso y vuelve a abrir la app. Mientras tanto, puedes cerrar sesión.",
     "menu_empty": "No hay accesos disponibles",
     "section_latest_result": "Último resultado",
     "switch_to_grid": "Vista en cuadrícula",
@@ -201,7 +203,28 @@
       "performance_tab": "Rendimiento",
       "captain_line": "Capitán: {name}",
       "you_captain": "Eres el capitán",
-      "you_tag": "Tú"
+      "you_tag": "Tú",
+      "roster": {
+        "invite": "Invitar jugador",
+        "invite_title": "Invitar a {team}",
+        "invite_hint": "Le llegará un correo y entrará al equipo cuando acepte. Si aún no tiene cuenta, el correo trae el enlace para registrarse.",
+        "email_label": "Correo del jugador",
+        "send": "Enviar invitación",
+        "success": "Invitación enviada a {email}.",
+        "error": "No se pudo enviar la invitación. Inténtalo de nuevo.",
+        "remove_named": "Sacar a {name} del equipo",
+        "remove_title": "¿Sacar a {name} del equipo?",
+        "remove_message": "Dejará de ser parte de {team}: ya no verá sus partidos ni su reporte. Podrá volver con una invitación o con el código del equipo.",
+        "remove_captain_note": "Es el capitán: el equipo se quedará sin capitán hasta que el organizador designe a otro.",
+        "remove_confirm": "Sacar",
+        "remove_success": "{name} ya no está en el equipo.",
+        "remove_error": "No se pudo sacar al jugador. Inténtalo de nuevo.",
+        "errors": {
+          "CANNOT_INVITE": "No se puede invitar a esa persona a este equipo.",
+          "NOT_ALLOWED_FOR_TEAM": "Solo el dirigente de un equipo puede hacer esto en su propio equipo.",
+          "TEAM_INACTIVE": "Este equipo está inactivo y no puede recibir invitaciones."
+        }
+      }
     },
     "matches": {
       "upcoming": "Próximos",
@@ -430,7 +453,7 @@
       "group_results": "Resultados y estadísticas",
       "group_mobile_app": "Ligas y torneos",
       "group_competition_description": "Los eventos de tu competición",
-      "group_results_description": "Ligas, partidos, rankings y reportes",
+      "group_results_description": "Partidos y resultados",
       "group_teams_description": "Los equipos y sus jugadores",
       "group_facilities_description": "Las canchas donde se juega",
       "group_mobile_app_description": "Las ligas y los torneos de la competición",
@@ -623,6 +646,7 @@
     "add_to_calendar": "Al calendario",
     "share_result": "⚽ {} {} – {} {}",
     "share_upcoming": "⚽ {} vs {}",
+    "share_result_penalties": "⚽ {} {} – {} {} (penales: {} – {})",
     "calendar_title": "{} vs {}",
     "action_error": "No se pudo completar la acción.",
     "attendance": {
@@ -842,7 +866,8 @@
     "not_now": "Ahora no"
   },
   "match_row": {
-    "final": "Final"
+    "final": "Final",
+    "penalties": "Penales: {home} – {away}"
   },
   "attendance_block": {
     "question": "¿Vas al partido?",

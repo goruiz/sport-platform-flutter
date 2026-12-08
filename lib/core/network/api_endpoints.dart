@@ -30,6 +30,9 @@ class ApiEndpoints {
   static const String playersMeStats = '/players/me/stats';
   static const String playersAuthRegister = '/players/auth/register';
   static const String playersJoinByCode = '/players/join-by-code';
+  /// Invita a alguien por su correo al equipo: si ya tiene cuenta le llega una invitación, y si no, el enlace para registrarse.
+  /// El backend no dice cuál de las dos cosas pasó.
+  static const String playersInviteRegister = '/players/invite-register';
   static String playersByTeam(String teamId) => '/players/by-team/$teamId';
   // Un jugador puede jugar en varios equipos (uno por organización): [teamId] dice de cuál sale.
   static String playerRemoveFromTeam(String id, {String? teamId}) =>

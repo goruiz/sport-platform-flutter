@@ -5,6 +5,7 @@ import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/utils/date_formatters.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
 import 'package:sport_platform/shared/enums/match_status.dart';
 import 'package:sport_platform/shared/widgets/status_pill.dart';
 import 'package:sport_platform/shared/widgets/team_crest.dart';
@@ -88,10 +89,19 @@ class _Center extends StatelessWidget {
     final secondaryColor = onHero ? palette.onHero2 : palette.ink3;
     final mainStyle = (large ? AppTextStyles.scoreLarge : AppTextStyles.score).copyWith(color: mainColor);
     final hasFirmSchedule = MatchScoreboard.hasFirmSchedule(match.status);
+    final shootout = penaltyShootoutOf(match);
     return Column(
       children: [
         if (statusPill != null) ...[statusPill!, const SizedBox(height: AppSpacing.sm)],
         FittedBox(fit: BoxFit.scaleDown, child: _mainLabel(context, mainStyle, hasFirmSchedule)),
+        if (shootout != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            shootout.key.tr(namedArgs: shootout.args),
+            textAlign: TextAlign.center,
+            style: AppTextStyles.footnote.copyWith(color: secondaryColor, fontWeight: FontWeight.w600),
+          ),
+        ],
         if (showDay && hasFirmSchedule) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(

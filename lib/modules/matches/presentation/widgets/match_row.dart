@@ -78,9 +78,21 @@ class MatchRow extends StatelessWidget {
                     Expanded(
                       child: Column(
                         children: [
-                          _TeamLine(name: homeName, score: match.homeScore, isDimmed: losingSide == MatchSide.home, showScore: phase != MatchRowPhase.upcoming),
+                          _TeamLine(
+                            name: homeName,
+                            score: match.homeScore,
+                            penaltyScore: match.homePenaltyScore,
+                            isDimmed: losingSide == MatchSide.home,
+                            showScore: phase != MatchRowPhase.upcoming,
+                          ),
                           const SizedBox(height: AppSpacing.sm),
-                          _TeamLine(name: awayName, score: match.awayScore, isDimmed: losingSide == MatchSide.away, showScore: phase != MatchRowPhase.upcoming),
+                          _TeamLine(
+                            name: awayName,
+                            score: match.awayScore,
+                            penaltyScore: match.awayPenaltyScore,
+                            isDimmed: losingSide == MatchSide.away,
+                            showScore: phase != MatchRowPhase.upcoming,
+                          ),
                         ],
                       ),
                     ),
@@ -99,10 +111,12 @@ class MatchRow extends StatelessWidget {
   /// Lo que lee un lector de pantalla: los equipos, el marcador o la hora y en qué momento está.
   String _semanticLabel(MatchRowPhase phase) {
     final teams = '$homeName – $awayName';
+    final shootout = penaltyShootoutOf(match);
+    final shootoutText = shootout == null ? '' : ' (${shootout.key.tr(namedArgs: shootout.args)})';
     return switch (phase) {
       MatchRowPhase.upcoming => '$teams, ${DateFormatters.time(match.matchDate)}',
       MatchRowPhase.live => '$teams, ${match.homeScore ?? 0} – ${match.awayScore ?? 0}, ${LocaleKeys.leagues_match_status_in_progress.tr()}',
-      MatchRowPhase.finished => '$teams, ${match.homeScore} – ${match.awayScore}, ${LocaleKeys.match_row_final.tr()}',
+      MatchRowPhase.finished => '$teams, ${match.homeScore} – ${match.awayScore}$shootoutText, ${LocaleKeys.match_row_final.tr()}',
     };
   }
 }
@@ -149,16 +163,18 @@ class _WhenColumn extends StatelessWidget {
   }
 }
 
-/// Un equipo de la fila: su escudo, su nombre (hasta dos líneas) y, si ya hay marcador, sus goles a la derecha.
+/// Un equipo de la fila: su escudo, su nombre (hasta dos líneas) y, si ya hay marcador, sus goles a la derecha, con sus
+/// penales entre paréntesis delante cuando el partido se definió en una tanda.
 class _TeamLine extends StatelessWidget {
   static const double _scoreWidth = 24;
 
   final String name;
   final int? score;
+  final int? penaltyScore;
   final bool isDimmed;
   final bool showScore;
 
-  const _TeamLine({required this.name, required this.score, required this.isDimmed, required this.showScore});
+  const _TeamLine({required this.name, required this.score, required this.penaltyScore, required this.isDimmed, required this.showScore});
 
   @override
   Widget build(BuildContext context) {
@@ -177,6 +193,13 @@ class _TeamLine extends StatelessWidget {
             style: AppTextStyles.body.copyWith(color: color, fontWeight: weight, height: 1.15),
           ),
         ),
+        if (showScore && penaltyScore != null) ...[
+          Text(
+            '($penaltyScore)',
+            style: AppTextStyles.secondary.copyWith(color: palette.ink3, fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+          const SizedBox(width: AppSpacing.xs),
+        ],
         if (showScore)
           SizedBox(
             width: _scoreWidth,

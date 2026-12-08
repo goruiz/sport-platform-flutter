@@ -10,6 +10,11 @@ class MatchModel {
   final MatchStatus status;
   final int? homeScore;
   final int? awayScore;
+
+  /// La tanda de penales que desempató un resultado igualado (de una eliminatoria, si la organización los permite); null
+  /// si no la hubo. Los goles de la tanda no suman al marcador: `2 – 2` y penales `4 – 3` es un empate que ganó el local.
+  final int? homePenaltyScore;
+  final int? awayPenaltyScore;
   final String? courtId;
 
   /// El evento al que pertenece; null en un partido que se creó sin evento.
@@ -35,6 +40,8 @@ class MatchModel {
     required this.status,
     this.homeScore,
     this.awayScore,
+    this.homePenaltyScore,
+    this.awayPenaltyScore,
     this.courtId,
     this.eventId,
     required this.createdAt,
@@ -45,6 +52,9 @@ class MatchModel {
   });
 
   bool get hasScore => homeScore != null && awayScore != null;
+
+  /// El partido se definió en una tanda de penales (el backend guarda los dos valores juntos o ninguno).
+  bool get hasPenaltyShootout => hasScore && homePenaltyScore != null && awayPenaltyScore != null;
 
   factory MatchModel.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'partido');
@@ -57,6 +67,8 @@ class MatchModel {
       status: MatchStatus.fromApi(reader.optionalString('status')),
       homeScore: reader.optionalInt('homeScore'),
       awayScore: reader.optionalInt('awayScore'),
+      homePenaltyScore: reader.optionalInt('homePenaltyScore'),
+      awayPenaltyScore: reader.optionalInt('awayPenaltyScore'),
       courtId: reader.optionalString('courtId'),
       eventId: reader.optionalString('eventId'),
       createdAt: reader.requiredDateTime('createdAt'),
@@ -76,6 +88,8 @@ class MatchModel {
     MatchStatus? status,
     int? homeScore,
     int? awayScore,
+    int? homePenaltyScore,
+    int? awayPenaltyScore,
     String? courtId,
     String? eventId,
     DateTime? createdAt,
@@ -93,6 +107,8 @@ class MatchModel {
         status: status ?? this.status,
         homeScore: homeScore ?? this.homeScore,
         awayScore: awayScore ?? this.awayScore,
+        homePenaltyScore: homePenaltyScore ?? this.homePenaltyScore,
+        awayPenaltyScore: awayPenaltyScore ?? this.awayPenaltyScore,
         courtId: courtId ?? this.courtId,
         eventId: eventId ?? this.eventId,
         createdAt: createdAt ?? this.createdAt,

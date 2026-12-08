@@ -58,6 +58,7 @@ class _TieTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stage = tie.stage;
+    final shootout = tie.penaltyShootout;
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -83,6 +84,7 @@ class _TieTile extends StatelessWidget {
           _TeamLine(
             name: _nameOf(tie.teamAId),
             goals: tie.hasResult ? tie.teamAGoals : null,
+            penalties: shootout?.teamA,
             isWinner: tie.winnerTeamId != null && tie.winnerTeamId == tie.teamAId,
           ),
           const SizedBox(height: AppSpacing.tight),
@@ -99,6 +101,7 @@ class _TieTile extends StatelessWidget {
             _TeamLine(
               name: _nameOf(tie.teamBId),
               goals: tie.hasResult ? tie.teamBGoals : null,
+              penalties: shootout?.teamB,
               isWinner: tie.winnerTeamId != null && tie.winnerTeamId == tie.teamBId,
             ),
           if (tie.needsTiebreak) ...[
@@ -120,9 +123,12 @@ class _TieTile extends StatelessWidget {
 class _TeamLine extends StatelessWidget {
   final String name;
   final int? goals;
+
+  /// Sus penales si el cruce se definió en una tanda; se escriben entre paréntesis delante de los goles.
+  final int? penalties;
   final bool isWinner;
 
-  const _TeamLine({required this.name, required this.goals, required this.isWinner});
+  const _TeamLine({required this.name, required this.goals, required this.penalties, required this.isWinner});
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +150,11 @@ class _TeamLine extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.sm),
             child: Icon(Icons.check_circle, size: 16, color: context.palette.actionInk),
+          ),
+        if (goals != null && penalties != null)
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.xs),
+            child: Text('($penalties)', style: TextStyle(color: context.palette.ink3, fontSize: 13)),
           ),
         if (goals != null)
           Text(
