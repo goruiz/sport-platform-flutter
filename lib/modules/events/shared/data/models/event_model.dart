@@ -27,6 +27,16 @@ class EventModel {
   /// eligió ninguno.
   final List<String> sportComplexIds;
 
+  /// La organización (administrador) que creó el evento; null en lo del propietario de la plataforma.
+  final String? organizationId;
+
+  /// Un evento público lo ve cualquier jugador de la app, sea de la organización que sea.
+  final bool isPublic;
+
+  /// El formato del evento (lo que el panel llama su tipo): su id y su nombre; null en un evento anterior a los formatos.
+  final String? eventFormatId;
+  final String? eventFormatName;
+
   const EventModel({
     required this.id,
     required this.name,
@@ -42,6 +52,10 @@ class EventModel {
     this.minPlayersPerTeam,
     this.maxPlayersPerTeam,
     this.sportComplexIds = const [],
+    this.organizationId,
+    this.isPublic = false,
+    this.eventFormatId,
+    this.eventFormatName,
   });
 
   /// La estructura de juego de su formato; null si no tiene reglas.
@@ -75,6 +89,10 @@ class EventModel {
       sportComplexIds: [
         for (final id in json['sportComplexIds'] as List<dynamic>? ?? const []) id.toString(),
       ],
+      organizationId: reader.optionalString('organizationId'),
+      isPublic: reader.flag('isPublic'),
+      eventFormatId: eventFormat?['id']?.toString(),
+      eventFormatName: eventFormat?['name']?.toString(),
     );
   }
 
@@ -101,6 +119,10 @@ class EventModel {
     int? minPlayersPerTeam,
     int? maxPlayersPerTeam,
     List<String>? sportComplexIds,
+    String? organizationId,
+    bool? isPublic,
+    String? eventFormatId,
+    String? eventFormatName,
   }) =>
       EventModel(
         id: id ?? this.id,
@@ -117,6 +139,10 @@ class EventModel {
         minPlayersPerTeam: minPlayersPerTeam ?? this.minPlayersPerTeam,
         maxPlayersPerTeam: maxPlayersPerTeam ?? this.maxPlayersPerTeam,
         sportComplexIds: sportComplexIds ?? this.sportComplexIds,
+        organizationId: organizationId ?? this.organizationId,
+        isPublic: isPublic ?? this.isPublic,
+        eventFormatId: eventFormatId ?? this.eventFormatId,
+        eventFormatName: eventFormatName ?? this.eventFormatName,
       );
 
   static String _apiDate(DateTime d) =>

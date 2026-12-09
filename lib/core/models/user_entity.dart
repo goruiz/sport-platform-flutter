@@ -13,6 +13,12 @@ class UserEntity {
   /// Lo que una categoría de equipo puede exigir. Null mientras la persona no los diga (cuentas anteriores a pedirlos).
   final Gender? gender;
   final DateTime? birthDate;
+
+  /// Lo que el backend dice en el token de quién es la cuenta: un administrador gestiona desde la app lo que antes solo
+  /// podía desde el panel web, y el propietario de la plataforma ve además todas las organizaciones.
+  final bool isAdmin;
+  final bool isPlatformOwner;
+  final String? organizationId;
   final String? createdBy;
   final DateTime? createdAt;
   final String? updatedBy;
@@ -31,6 +37,9 @@ class UserEntity {
     this.email,
     this.gender,
     this.birthDate,
+    this.isAdmin = false,
+    this.isPlatformOwner = false,
+    this.organizationId,
     this.createdBy,
     this.createdAt,
     this.updatedBy,
@@ -51,6 +60,9 @@ class UserEntity {
         email: email,
         gender: gender ?? this.gender,
         birthDate: birthDate ?? this.birthDate,
+        isAdmin: isAdmin,
+        isPlatformOwner: isPlatformOwner,
+        organizationId: organizationId,
         createdBy: createdBy,
         createdAt: createdAt,
         updatedBy: updatedBy,

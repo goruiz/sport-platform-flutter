@@ -4,7 +4,9 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/core/routes/app_route_factory.dart';
+import 'package:sport_platform/core/services/user_session.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
+import 'package:sport_platform/modules/admin/home/presentation/pages/admin_home_tab.dart';
 import 'package:sport_platform/modules/home/data/datasource/menu_service.dart';
 import 'package:sport_platform/modules/home/presentation/widgets/home_no_access_state.dart';
 import 'package:sport_platform/modules/home/presentation/widgets/home_tab.dart';
@@ -35,12 +37,16 @@ class _HomePageState extends State<HomePage> {
   bool _isLoadingMenu = true;
   bool _menuError = false;
 
+  bool get _isAdministrator => UserSession.current?.isAdmin == true;
+
   late final MenuService _menuService = widget.menuService ?? MenuService();
 
   @override
   void initState() {
     super.initState();
     _loadMenu();
+    // Quien administra no es jugador: no tiene invitaciones a un equipo ni correo de jugador que confirmar.
+    if (_isAdministrator) return;
     // La campana y la tira de invitaciones del inicio leen este mismo estado.
     getIt<InvitationsNotifier>().load();
     // El aviso de «confirma tu correo» solo sale si el backend dice que aún no lo está.
@@ -95,6 +101,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildHomeTab() {
+    if (_isAdministrator) {
+      return AdminHomeTab(menuItems: _menuItems, isLoadingMenu: _isLoadingMenu, menuError: _menuError, onRetryMenu: _loadMenu);
+    }
     return HomeTab(
       menuItems: _menuItems,
       isLoadingMenu: _isLoadingMenu,

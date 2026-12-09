@@ -67,4 +67,12 @@ class AppConfig {
 
   // Zoom con el que se abre el mapa de un complejo (el de calle, para ver dónde queda la entrada).
   static const double mapComplexZoom = 16;
+
+  // El rol «Administrador» de los clientes: debe coincidir con `app.security.admin-role-id` del backend (y con el
+  // `adminRoleId` del panel web). Sirve para reconocer ese rol sin compararlo por nombre, que es editable.
+  // `--dart-define=ADMIN_ROLE_ID=...` lo cambia sin tocar código.
+  static const String adminRoleId = String.fromEnvironment(
+    'ADMIN_ROLE_ID',
+    defaultValue: '4fd36dd3-c40a-4063-9e88-fed84872564f',
+  );
 }

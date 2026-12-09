@@ -21,7 +21,13 @@ class ApiEndpoints {
   static const String users = '/users';
   static String userById(String id) => '/users/$id';
 
+  // Categories and organizations (gestión del administrador)
+  static const String categories = '/categories';
+  static String categoryById(String id) => '/categories/$id';
+  static const String organizations = '/organizations';
+
   // Teams
+  static const String teams = '/teams';
   static String teamById(String id) => '/teams/$id';
 
   // Players
@@ -100,7 +106,83 @@ class ApiEndpoints {
   static String championshipByEvent(String eventId) =>
       '/events/$eventId/championship';
 
+  // Campeonato y calendario automático de un evento (acciones del administrador)
+  static String championshipNext(String eventId) => '/events/$eventId/championship/next';
+  static String championshipDrawGroups(String eventId) => '/events/$eventId/championship/groups/draw';
+  static String championshipAdvancingTeam(String eventId, String matchId) =>
+      '/events/$eventId/championship/matches/$matchId/advancing-team';
+  static String scheduleConfigByEvent(String eventId) => '/events/$eventId/schedule-config';
+  static String scheduleGenerateByEvent(String eventId) => '/events/$eventId/schedule-config/generate';
+
   // Scorers, assists and cards of an event
   static String playerStatsByEvent(String eventId) =>
       '/events/$eventId/player-stats';
+
+  // Roles, permissions and menu management (solo el propietario de la plataforma)
+  static const String roles = '/roles';
+  static String roleById(String id) => '/roles/$id';
+  static const String permissions = '/permissions';
+  static String permissionById(String id) => '/permissions/$id';
+  static const String menuTree = '/menu';
+  static String menuById(String id) => '/menu/$id';
+  static const String menuReorder = '/menu/reorder';
+  static const String rolesMenu = '/roles-menu';
+  static String rolesMenuByRole(String roleId) => '/roles-menu/by-role/$roleId';
+
+  // Gestión de equipos y jugadores (administrador)
+  static String teamJoinCode(String teamId) => '/teams/$teamId/join-code';
+  static String teamStats(String teamId) => '/teams/$teamId/stats';
+  static String teamMatchesHistory(String teamId) => '/teams/$teamId/matches';
+  static String teamPlayerStats(String teamId) => '/teams/$teamId/player-stats';
+  static const String playersSearch = '/players/search';
+  static const String playersInvite = '/players/invite';
+  static String playerStatus(String id) => '/players/$id/status';
+  static String playerCaptain(String id) => '/players/$id/captain';
+  static String playerTeamAdmin(String id) => '/players/$id/team-admin';
+
+  // Gestión de cuentas (pestañas de /users, suspensión, roles de cada cuenta y estadísticas del jugador)
+  static const String usersCounts = '/users/counts';
+  /// La lista paginada de una pestaña de usuarios (el último tramo de la ruta es el `apiPath` de la sección).
+  static String usersBySection(String section) => '/users/$section';
+  static String userSuspension(String id) => '/users/$id/suspension';
+  static const String usersRoles = '/users-roles';
+  static String usersRolesByUser(String userId) => '/users-roles/by-user/$userId';
+  static String userRoleAssignmentById(String id) => '/users-roles/$id';
+  static String playerTotals(String id) => '/players/$id/stats';
+
+  // Catálogos del administrador: formatos de evento, descansos/feriados y organizaciones
+  static const String eventFormats = '/event-formats';
+  static String eventFormatById(String id) => '/event-formats/$id';
+  static const String holidays = '/holidays';
+  static String holidayById(String id) => '/holidays/$id';
+  static String organizationById(String id) => '/organizations/$id';
+
+  // Auditoría, configuración de los partidos y disputas (gestión del administrador)
+  static const String audit = '/audit';
+  static const String settings = '/settings';
+  static const String adminDisputes = '/disputes';
+  static const String adminDisputeCounts = '/disputes/counts';
+  static String adminDisputeResolve(String id) => '/disputes/$id/resolve';
+  static String eventMatchRules(String eventId) => '/events/$eventId/match-rules';
+
+  // Gestión de eventos (administrador): lo que el avance de cada evento lee de todos a la vez y las inscripciones
+  static const String matchesOfAllEvents = '/matches';
+  static const String teamsEventsRegistrations = '/teams-events';
+
+  // Partidos de un evento y sus eventos (goles, tarjetas, cambios): el administrador los crea, cambia y borra
+  static const String matches = '/matches';
+  static String matchById(String id) => '/matches/$id';
+  static String matchPostpone(String id) => '/matches/$id/postpone';
+  static String matchSuspend(String id) => '/matches/$id/suspend';
+  static String matchReschedule(String id) => '/matches/$id/reschedule';
+  static const String matchEvents = '/match-events';
+  static String matchEventById(String id) => '/match-events/$id';
+
+  // Complejos y canchas (gestión del administrador)
+  static String sportComplexById(String id) => '/sport-complexes/$id';
+  static String courtById(String id) => '/courts/$id';
+
+  // Reportes de solo lectura del administrador (una línea por equipo y totales de cuentas)
+  static const String teamsReport = '/teams/stats';
+  static const String usersReport = '/users/report';
 }

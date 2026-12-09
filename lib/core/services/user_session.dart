@@ -101,6 +101,9 @@ class UserSession {
         'secondLastName': claims['secondLastName'],
         'username': claims['username'],
         'email': claims['email'],
+        'admin': claims['admin'],
+        'platformOwner': claims['platformOwner'],
+        'organizationId': claims['organizationId'],
       });
     } catch (error, stackTrace) {
       AppLogger.error('UserSession._decodeToken', error, stackTrace);
@@ -120,6 +123,9 @@ class UserSession {
       email: m['email'] as String?,
       gender: Gender.fromApi(m['gender'] as String?),
       birthDate: parseBirthDate(m['birthDate']),
+      isAdmin: m['admin'] == true,
+      isPlatformOwner: m['platformOwner'] == true,
+      organizationId: m['organizationId'] as String?,
     );
   }
 
@@ -134,5 +140,8 @@ class UserSession {
         'email': e.email,
         'gender': e.gender?.apiValue,
         'birthDate': e.birthDate == null ? null : formatBirthDateForApi(e.birthDate!),
+        'admin': e.isAdmin,
+        'platformOwner': e.isPlatformOwner,
+        'organizationId': e.organizationId,
       };
 }

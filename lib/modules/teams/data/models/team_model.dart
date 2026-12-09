@@ -7,12 +7,17 @@ class TeamModel {
   final String? categoryId;
   final String? status;
 
+  /// La organización (administrador) a la que pertenece el equipo; null en los del propietario de la plataforma y en un
+  /// backend que aún no la manda. Solo la usa la gestión del administrador.
+  final String? organizationId;
+
   const TeamModel({
     required this.id,
     required this.name,
     this.logoUrl,
     this.categoryId,
     this.status,
+    this.organizationId,
   });
 
   factory TeamModel.fromJson(Map<String, dynamic> json) {
@@ -23,6 +28,7 @@ class TeamModel {
       logoUrl: reader.optionalString('logoUrl'),
       categoryId: reader.optionalString('categoryId'),
       status: reader.optionalString('status'),
+      organizationId: reader.optionalString('organizationId'),
     );
   }
 
@@ -39,6 +45,7 @@ class TeamModel {
     String? logoUrl,
     String? categoryId,
     String? status,
+    String? organizationId,
   }) =>
       TeamModel(
         id: id ?? this.id,
@@ -46,5 +53,6 @@ class TeamModel {
         logoUrl: logoUrl ?? this.logoUrl,
         categoryId: categoryId ?? this.categoryId,
         status: status ?? this.status,
+        organizationId: organizationId ?? this.organizationId,
       );
 }

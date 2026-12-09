@@ -31,6 +31,16 @@ class MatchModel {
   final String? awayTeamName;
   final String? eventName;
 
+  /// Cuántas disputas contra el resultado siguen abiertas (las ve el panel del administrador); 0 si el backend no lo dice.
+  final int openDisputeCount;
+
+  /// Dónde cae en el campeonato (solo en un partido que generó el campeonato): la etapa (liga, grupo, eliminatoria…) y su número de
+  /// jornada o ronda, grupo y partido de un cruce de ida y vuelta. Todos null en uno creado a mano.
+  final String? stage;
+  final int? roundNumber;
+  final int? groupNumber;
+  final int? legNumber;
+
   const MatchModel({
     required this.id,
     required this.homeTeamId,
@@ -49,6 +59,11 @@ class MatchModel {
     this.homeTeamName,
     this.awayTeamName,
     this.eventName,
+    this.openDisputeCount = 0,
+    this.stage,
+    this.roundNumber,
+    this.groupNumber,
+    this.legNumber,
   });
 
   bool get hasScore => homeScore != null && awayScore != null;
@@ -76,6 +91,11 @@ class MatchModel {
       homeTeamName: reader.optionalString('homeTeamName'),
       awayTeamName: reader.optionalString('awayTeamName'),
       eventName: reader.optionalString('eventName'),
+      openDisputeCount: reader.optionalInt('openDisputeCount') ?? 0,
+      stage: reader.optionalString('stage'),
+      roundNumber: reader.optionalInt('roundNumber'),
+      groupNumber: reader.optionalInt('groupNumber'),
+      legNumber: reader.optionalInt('legNumber'),
     );
   }
 
@@ -97,6 +117,11 @@ class MatchModel {
     String? homeTeamName,
     String? awayTeamName,
     String? eventName,
+    int? openDisputeCount,
+    String? stage,
+    int? roundNumber,
+    int? groupNumber,
+    int? legNumber,
   }) =>
       MatchModel(
         id: id ?? this.id,
@@ -116,5 +141,10 @@ class MatchModel {
         homeTeamName: homeTeamName ?? this.homeTeamName,
         awayTeamName: awayTeamName ?? this.awayTeamName,
         eventName: eventName ?? this.eventName,
+        openDisputeCount: openDisputeCount ?? this.openDisputeCount,
+        stage: stage ?? this.stage,
+        roundNumber: roundNumber ?? this.roundNumber,
+        groupNumber: groupNumber ?? this.groupNumber,
+        legNumber: legNumber ?? this.legNumber,
       );
 }

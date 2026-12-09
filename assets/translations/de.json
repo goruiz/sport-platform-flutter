@@ -893,5 +893,1568 @@
     "draw": "Unentschieden",
     "loss": "Verloren",
     "last_five": "Letzte 5"
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin-Dashboard",
+      "subtitle": "Ein Überblick über Aktivitäten und Ressourcen Ihrer Organisation.",
+      "updated_at": "Aktualisiert {}",
+      "load_error": "Das Dashboard konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+      "refresh_error": "Aktualisierung fehlgeschlagen. Die zuletzt verfügbaren Daten werden angezeigt.",
+      "overview": "Übersicht",
+      "active_events": "Aktive Veranstaltungen",
+      "upcoming_events": "Bevorstehend: {}",
+      "teams": "Aktive Teams",
+      "active_of_total": "Von insgesamt {} Teams",
+      "matches_today": "Spiele heute",
+      "matches_total": "Gesamt: {}",
+      "pending_results": "Ausstehende Ergebnisse",
+      "pending_results_hint": "Beendete Spiele ohne Ergebnis",
+      "courts": "Spielplätze",
+      "complexes": "{} Anlagen",
+      "users": "Konten",
+      "accounts_hint": "Registrierte Nutzer",
+      "holidays": "Kommende Ruhetage",
+      "holidays_hint": "Eingerichtete Ruhetage",
+      "audit": "Protokollierte Änderungen",
+      "audit_hint": "Aktivität im Prüfprotokoll",
+      "optional_unavailable": "Daten nicht verfügbar",
+      "goals": "Tore",
+      "today_schedule": "Spiele heute",
+      "no_matches_today": "Für heute sind keine Spiele geplant.",
+      "more_matches": "{} weitere Spiele",
+      "home_team": "Heim",
+      "away_team": "Gast",
+      "calendar": "Ruhetage und Feiertage",
+      "no_holidays": "Keine kommenden Ruhetage.",
+      "match_rules": "Spielregeln",
+      "inherited_rules": "Diese Organisation verwendet die Standardeinstellungen der Plattform.",
+      "substitutions": "Erlaubte Auswechslungen",
+      "match_wait": "Wartezeit vor Ergebniseingabe",
+      "minutes_value": "{} Min.",
+      "draws_allowed": "Unentschieden erlaubt",
+      "penalties": "Elfmeterschießen",
+      "extra_time": "Verlängerung",
+      "dispute_window": "Frist für Ergebniseinsprüche",
+      "hours_value": "{} Std.",
+      "yes": "Ja",
+      "no": "Nein",
+      "recent_activity": "Letzte Aktivitäten",
+      "no_activity": "Keine aktuellen Aktivitäten.",
+      "audit_total": "Änderungen im Prüfprotokoll: {}",
+      "unknown_actor": "Unbekannter Nutzer",
+      "management": "Admin-Zugriffe",
+      "events_detail": "Bevorstehend: {} · Beendet: {}",
+      "matches_today_detail": "Noch nicht begonnen: {} · Gesamt: {}"
+    },
+    "home": {
+      "role_owner": "Plattformbetreiber",
+      "role_admin": "Administrator",
+      "section_loose": "Kurzzugriffe",
+      "change_password": "Passwort ändern",
+      "language": "Sprache",
+      "log_out": "Abmelden",
+      "menu_label": "Kontooptionen"
+    },
+    "common": {
+      "save": "Speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Abbrechen",
+      "create": "Erstellen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "close": "Schließen",
+      "back": "Zurück",
+      "search": "Suchen",
+      "clear_filters": "Filter zurücksetzen",
+      "retry": "Erneut versuchen",
+      "name": "Name",
+      "description": "Beschreibung",
+      "status": "Status",
+      "all": "Alle",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "none": "Keine",
+      "optional": "Optional",
+      "actions": "Aktionen",
+      "required_field": "Dieses Feld ist erforderlich",
+      "load_error": "Die Informationen konnten nicht geladen werden.",
+      "save_error": "Speichern nicht möglich. Bitte erneut versuchen.",
+      "delete_error": "Löschen nicht möglich. Bitte erneut versuchen.",
+      "no_connection": "Keine Verbindung zum Server.",
+      "forbidden": "Dafür fehlt dir die Berechtigung.",
+      "saved": "Änderungen gespeichert",
+      "created": "Erfolgreich erstellt",
+      "deleted": "Erfolgreich gelöscht",
+      "confirm_delete_title": "Löschen?",
+      "confirm_delete_message": "„{name}“ wird gelöscht.",
+      "no_results": "Keine Ergebnisse",
+      "no_results_hint": "Versuche eine andere Suche oder entferne die Filter.",
+      "showing_range": "{from}–{to} von {total}",
+      "previous_page": "Zurück",
+      "next_page": "Weiter",
+      "rows_per_page": "Zeilen pro Seite",
+      "of_platform_owner": "Plattformbetreiber (ohne Organisation)",
+      "unnamed_organization": "Organisation ohne Namen",
+      "count": "{count}"
+    },
+    "categories": {
+      "search_hint": "Kategorie suchen",
+      "empty_title": "Noch keine Kategorien",
+      "empty_subtitle": "Erstelle die erste, um deine Teams zu gruppieren (Jugend, Veteranen…).",
+      "requirements_none": "Keine Voraussetzungen",
+      "age_between": "{min}–{max} Jahre",
+      "age_from": "Ab {min} Jahren",
+      "age_until": "Bis {max} Jahre",
+      "gender_any": "Alle",
+      "gender_male": "Männlich",
+      "gender_female": "Weiblich",
+      "teams_count": "Teams: {count}",
+      "view_teams": "Teams ansehen",
+      "teams_empty": "In dieser Kategorie spielt noch kein Team.",
+      "form": {
+        "create_title": "Neue Kategorie",
+        "edit_title": "Kategorie bearbeiten",
+        "gender": "Geschlecht",
+        "min_age": "Mindestalter",
+        "max_age": "Höchstalter",
+        "age_hint": "Leer = keine Grenze"
+      },
+      "errors": {
+        "name_exists": "Eine Kategorie mit diesem Namen existiert bereits.",
+        "in_use": "Löschen nicht möglich: Ein Team oder Event verwendet sie.",
+        "invalid_gender": "Das Geschlecht ist ungültig.",
+        "age_out_of_range": "Das Alter muss zwischen 0 und 120 liegen.",
+        "max_below_min": "Das Höchstalter darf nicht unter dem Mindestalter liegen."
+      }
+    },
+    "users": {
+      "search_hint": "Nach Name, Benutzername oder E-Mail suchen",
+      "no_name": "Ohne Namen",
+      "no_organization": "Plattform",
+      "suspended": "Gesperrt",
+      "sections": {
+        "owners": {
+          "label": "Eigentümer",
+          "description": "Konten der Plattformeigentümer: Sie sehen und verwalten alle Organisationen.",
+          "create": "Neuer Eigentümer",
+          "empty": "Es sind noch keine Eigentümer vorhanden.",
+          "no_matches": "Kein Eigentümer entspricht „{term}“."
+        },
+        "admins": {
+          "label": "Administratoren",
+          "description": "Konten mit Zugriff auf die Plattformverwaltung.",
+          "create": "Neuer Administrator",
+          "empty": "Es sind noch keine Administratoren registriert.",
+          "no_matches": "Kein Administrator entspricht „{term}“."
+        },
+        "app_users": {
+          "label": "App-Benutzer",
+          "description": "Konten der Personen, die die App nutzen.",
+          "create": "Neuer Benutzer",
+          "empty": "Es sind noch keine App-Benutzer registriert.",
+          "no_matches": "Kein App-Benutzer entspricht „{term}“."
+        }
+      },
+      "actions": {
+        "statistics": "Statistiken",
+        "suspend": "Sperren",
+        "reactivate": "Freigeben"
+      },
+      "form": {
+        "create_title": "Neuer Benutzer",
+        "edit_title": "Benutzer bearbeiten",
+        "temporary_password_notice": "Ein temporäres Passwort wird an die E-Mail-Adresse des Benutzers gesendet, damit er sich anmelden kann.",
+        "first_name": "Vorname",
+        "middle_name": "Zweiter Vorname",
+        "last_name": "Nachname",
+        "second_last_name": "Zweiter Nachname",
+        "username": "Benutzername",
+        "email": "E-Mail",
+        "organization": "Organisation",
+        "no_organization_option": "Keine (Konto der Plattform)",
+        "organization_hint": "Der Administrator einer Organisation sieht und verwaltet nur deren Daten.",
+        "organization_change_hint": "Nach der Änderung sieht und verwaltet das Konto nur noch die Daten der neuen Organisation. Hat es eine offene Sitzung, bemerkt es das bei der nächsten Anmeldung.",
+        "organization_required_warning": "Ein Administrator ohne Organisation kann sich nicht anmelden. Wählen Sie die Organisation, zu der er gehört.",
+        "roles_title": "Rollen",
+        "roles_empty": "Es sind keine Rollen verfügbar.",
+        "roles_required": "Wählen Sie mindestens eine Rolle.",
+        "roles_load_error": "Die Rollen konnten nicht geladen werden. Schließen Sie das Fenster und versuchen Sie es erneut.",
+        "email_invalid": "Die E-Mail-Adresse hat kein gültiges Format.",
+        "too_long": "Darf höchstens {max} Zeichen lang sein.",
+        "already_exists": "Ein Benutzer mit dieser E-Mail-Adresse oder diesem Benutzernamen existiert bereits.",
+        "save_failed": "Der Benutzer konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+      },
+      "delete": {
+        "warning": "Diese Aktion ist endgültig: Das Konto wird vollständig entfernt und kann nicht wiederhergestellt werden."
+      },
+      "messages": {
+        "created": "Benutzer erstellt. Ein temporäres Passwort wurde an {email} gesendet.",
+        "roles_partial": "Das Konto wurde gespeichert, aber {count} Rollenänderung(en) konnten nicht angewendet werden. Öffnen Sie es erneut, um sie zu prüfen."
+      },
+      "errors": {
+        "load": "Die Benutzerliste konnte nicht geladen werden.",
+        "delete": "Der Benutzer konnte nicht gelöscht werden."
+      },
+      "statistics": {
+        "title": "Statistiken von {name}",
+        "team": "Team: {team}",
+        "matches_played": "Gespielte Spiele",
+        "goals": "Tore",
+        "assists": "Vorlagen",
+        "yellow_cards": "Gelbe Karten",
+        "red_cards": "Rote Karten",
+        "fouls": "Fouls",
+        "hint": "Summe aller Veranstaltungen, an denen er teilgenommen hat.",
+        "no_activity": "Es sind noch keine Spiele, Tore, Karten oder Fouls erfasst.",
+        "not_a_player": "Dieses Konto ist noch kein Spieler eines Teams, das Sie sehen können, und hat daher keine Statistiken.",
+        "load_error": "Die Statistiken konnten nicht geladen werden."
+      },
+      "suspension": {
+        "title": "Konto sperren",
+        "confirm": "Möchten Sie das Konto von {user} wirklich sperren?",
+        "warning": "Die Person kann sich nicht mehr anmelden, und ihre aktuell geöffneten Sitzungen werden beendet. Daten, Rollen und Team bleiben unverändert, und Sie können das Konto jederzeit wieder freigeben.",
+        "confirm_button": "Sperren",
+        "suspended_message": "Das Konto von {user} wurde gesperrt.",
+        "reactivated_message": "Das Konto von {user} wurde freigegeben.",
+        "suspend_error": "Das Konto konnte nicht gesperrt werden.",
+        "reactivate_error": "Das Konto konnte nicht freigegeben werden.",
+        "cannot_suspend_yourself": "Sie können Ihr eigenes Konto nicht sperren: Das muss ein anderer Administrator tun.",
+        "platform_owner_protected": "Nur der Plattformeigentümer kann das Konto eines anderen Eigentümers sperren."
+      }
+    },
+    "sport_complexes": {
+      "search_hint": "Nach Sportanlage, Adresse oder Spielfeld suchen…",
+      "new_complex": "Neue Sportanlage",
+      "add_court": "Spielfeld hinzufügen",
+      "view_on_map": "Auf der Karte ansehen",
+      "open_map_error": "Die Karte konnte nicht geöffnet werden.",
+      "no_address": "Keine Adresse hinterlegt",
+      "no_location": "Ohne Standort",
+      "empty_title": "Noch keine Sportanlagen",
+      "empty_subtitle": "Legen Sie Ihre erste Sportanlage an, markieren Sie sie auf der Karte und fügen Sie dann ihre Spielfelder hinzu.",
+      "empty_action": "Sportanlage anlegen",
+      "browse": {
+        "root": "Alle Sportanlagen",
+        "administrator_title": "Wessen Sportanlagen sind es?",
+        "administrator_hint": "Wähle einen Administrator oder den Eigentümer, um seine Sportanlagen zu sehen.",
+        "place_title": "Wähle eine Sportanlage",
+        "place_hint": "Öffne eine Sportanlage, um ihre Spielfelder zu sehen und zu verwalten.",
+        "no_complex": "Spielfelder ohne Sportanlage",
+        "no_complex_hint": "Vor Einführung der Sportanlagen registriert",
+        "complexes_count": "Sportanlagen: {count}",
+        "courts_count": "Spielfelder: {count}"
+      },
+      "form": {
+        "create_title": "Neue Sportanlage",
+        "edit_title": "Sportanlage bearbeiten",
+        "address": "Adresse oder Hinweis",
+        "address_placeholder": "Hauptstraße und Querstraße, Stadtteil, Stadt",
+        "address_hint": "Sie wird automatisch ausgefüllt, wenn Sie den Punkt auf der Karte setzen; Sie können sie korrigieren.",
+        "map_point": "Standort auf der Karte",
+        "point_required": "Markiere den Standort der Sportanlage auf der Karte."
+      },
+      "errors": {
+        "in_use": "Eine Sportanlage, die noch Spielfelder hat, kann nicht gelöscht werden. Löschen Sie zuerst ihre Spielfelder.",
+        "name_exists": "Eine Sportanlage mit diesem Namen gibt es bereits.",
+        "coordinates_incomplete": "Der Standort benötigt Breiten- und Längengrad.",
+        "court_name_exists": "In dieser Sportanlage gibt es bereits ein Spielfeld mit diesem Namen.",
+        "max_length": "Es darf höchstens {max} Zeichen lang sein."
+      },
+      "delete": {
+        "complex_warning": "Sie wird beim Anlegen von Spielfeldern nicht mehr angeboten und ihr Name wird für eine andere Sportanlage frei. Nur ein Administrator kann sie aus der Datenbank wiederherstellen.",
+        "has_courts": "Die Sportanlage {name} kann nicht gelöscht werden, solange sie Spielfelder hat (derzeit: {count}). Löschen Sie diese zuerst in ihrer Spielfeldliste.",
+        "court_warning": "Es steht bei der Spielplanung nicht mehr zur Verfügung. Bereits dort geplante Spiele werden nicht geändert.",
+        "blocked_title": "Löschen nicht möglich"
+      },
+      "messages": {
+        "complex_created": "Sportanlage „{name}“ erstellt.",
+        "complex_updated": "Sportanlage „{name}“ aktualisiert.",
+        "complex_deleted": "Sportanlage „{name}“ gelöscht.",
+        "court_created": "Spielfeld „{name}“ hinzugefügt."
+      },
+      "courts": {
+        "heading": "Spielfelder",
+        "hint": "Die Spielfelder dieser Sportanlage. Der Name eines Spielfelds muss nur innerhalb seiner Sportanlage eindeutig sein.",
+        "hint_without_complex": "Diese Spielfelder gehören zu keiner Sportanlage. Bearbeiten Sie jedes, um es einer Sportanlage zuzuordnen.",
+        "empty": "Diese Sportanlage hat noch keine Spielfelder. Fügen Sie das erste hinzu.",
+        "no_matches": "Kein Spielfeld entspricht der Suche.",
+        "create_title": "Neues Spielfeld in {name}",
+        "edit_title": "Spielfeld von {name} bearbeiten",
+        "edit_title_without_complex": "Spielfeld ohne Sportanlage bearbeiten",
+        "form_hint": "Sie können mehrere nacheinander hinzufügen: Das Formular bleibt für das nächste bereit.",
+        "add": "Hinzufügen",
+        "name_placeholder": "Z. B.: Spielfeld 1",
+        "location_placeholder": "Z. B.: Nordseite, neben dem Eingang",
+        "location": "Standort in der Sportanlage",
+        "complex": "Sportanlage",
+        "keep_without_complex": "Ohne Sportanlage lassen",
+        "assign_hint": "Nach der Zuordnung bleibt das Spielfeld in dieser Sportanlage.",
+        "agenda": "Belegung",
+        "count": "Spielfelder: {count}",
+        "complex_without_courts": "Keine Spielfelder"
+      },
+      "agenda": {
+        "title": "Belegung von {name}",
+        "complex": "Anlage: {name}",
+        "tab_availability": "Verfügbarkeit",
+        "tab_matches": "Geplante Spiele",
+        "day_previous": "Vorheriger Tag",
+        "day_next": "Nächster Tag",
+        "day_pick": "Tag auswählen",
+        "today": "Heute",
+        "opening_hours": "Öffnungszeiten: {hours}.",
+        "opening_hours_hint": "Sie gelten für alle Plätze; was belegt ist, ergibt sich aus den geplanten Spielen.",
+        "summary_free": "Freie Zeiträume: {count} ({duration} insgesamt)",
+        "summary_matches": "Spiele: {count}",
+        "free": "Frei",
+        "availability_empty": "Für diesen Tag gibt es keine Zeiten.",
+        "teams_unknown": "Teams nicht verfügbar",
+        "duration_minutes": "{minutes} Min.",
+        "duration_hours": "{hours} Std.",
+        "duration_hours_minutes": "{hours} Std. {minutes} Min.",
+        "matches_hint": "Spiele dieses Platzes, die ab jetzt beginnen, in jedem Status.",
+        "matches_empty": "Dieser Platz hat ab jetzt keine geplanten Spiele.",
+        "ends_at": "Endet um {time}",
+        "error_availability": "Die Verfügbarkeit des Platzes konnte nicht geladen werden.",
+        "error_matches": "Die Spiele des Platzes konnten nicht geladen werden.",
+        "page_title": "Belegung"
+      },
+      "map_picker": {
+        "search_hint": "Adresse oder Ort suchen oder Koordinaten einfügen (Breite, Länge)",
+        "search": "Suchen",
+        "map_label": "Karte zur Auswahl des Standorts",
+        "coordinates": "Koordinaten: {coordinates}",
+        "open_external": "In OpenStreetMap öffnen",
+        "hint_empty": "Suchen Sie die Adresse oder klicken Sie auf die Karte, um die Markierung zu setzen. Anschließend können Sie sie ziehen, um die genaue Position zu verfeinern.",
+        "hint_adjust": "Ziehen Sie die Markierung oder klicken Sie auf einen anderen Punkt, um die genaue Position zu verfeinern.",
+        "no_results": "Dieser Ort wurde nicht gefunden. Versuchen Sie eine andere Adresse oder setzen Sie den Punkt direkt auf der Karte.",
+        "search_failed": "Die Suche ist gerade nicht verfügbar. Setzen Sie den Punkt direkt auf der Karte oder versuchen Sie es in einigen Sekunden erneut.",
+        "searching": "Suche läuft…"
+      }
+    },
+    "audit": {
+      "refresh": "Aktualisieren",
+      "search_hint": "Nach Eintrag, Ort, Typ oder Autor suchen",
+      "hint": "Wer welchen Eintrag erstellt, geändert oder gelöscht hat und wann. Von einem noch vorhandenen Eintrag wird nur die letzte Änderung gespeichert; Änderungen der Plattform selbst (vorgegebene Daten oder Konten, die sich selbst registrieren) werden nicht aufgeführt.",
+      "scope_all": "Du siehst die Änderungen aller Organisationen.",
+      "scope_own": "Du siehst die Änderungen deiner Organisation.",
+      "empty": "Es gibt noch keine Änderungen mit bekanntem Autor.",
+      "empty_filtered": "Keine Änderung entspricht den Filtern.",
+      "filters": {
+        "administrator": "Administrator",
+        "all_administrators": "Alle Administratoren",
+        "platform_administrator": "Vom Eigentümer (ohne Organisation)",
+        "type": "Eintragstyp",
+        "all_types": "Alle Typen",
+        "action": "Aktion",
+        "all_actions": "Alle Aktionen",
+        "from": "Von",
+        "to": "Bis",
+        "range_inverted": "Das Datum „Bis“ darf nicht vor „Von“ liegen."
+      },
+      "row": {
+        "by": "Von {name}",
+        "actor_deleted": "Gelöschtes Konto",
+        "no_label": "Ohne Namen",
+        "organization": "Organisation: {name}",
+        "no_organization": "Plattform"
+      },
+      "elapsed": {
+        "just_now": "gerade eben",
+        "minutes": "vor {count} Min.",
+        "hours": "vor {count} Std.",
+        "days": "vor {count} T."
+      },
+      "actions": {
+        "created": "Erstellt",
+        "updated": "Geändert",
+        "deleted": "Gelöscht"
+      },
+      "entity_types": {
+        "event": "Veranstaltung",
+        "team_event": "Angemeldetes Team",
+        "team": "Team",
+        "team_member": "Teamspieler",
+        "match": "Spiel",
+        "match_event": "Tor, Karte, Foul oder Wechsel",
+        "category": "Kategorie",
+        "court": "Platz",
+        "sport_complex": "Anlage",
+        "holiday": "Pause oder Feiertag",
+        "event_format": "Veranstaltungsformat",
+        "user": "Benutzer",
+        "organization": "Organisation"
+      },
+      "kinds": {
+        "goal": "Tor",
+        "assist": "Vorlage",
+        "yellow_card": "Gelbe Karte",
+        "red_card": "Rote Karte",
+        "foul": "Foul",
+        "substitution": "Wechsel"
+      },
+      "errors": {
+        "load": "Das Audit konnte nicht geladen werden.",
+        "invalid_entity_type": "Der gewählte Eintragstyp existiert nicht.",
+        "invalid_action": "Die gewählte Aktion existiert nicht.",
+        "invalid_date": "Eines der Daten ist ungültig.",
+        "date_range_inverted": "Das Datum „Bis“ darf nicht vor „Von“ liegen.",
+        "invalid_organization": "Der gewählte Administrator existiert nicht."
+      }
+    },
+    "settings": {
+      "subtitle": "Die Regeln, nach denen Spiele gespielt und bestätigt werden.",
+      "scope": {
+        "platform_defaults": "Du bearbeitest die Standardwerte der Plattform: Alle Organisationen ohne eigene Regeln verwenden sie.",
+        "organization_own": "Das sind die Regeln deiner Organisation.",
+        "organization_inherited": "Deine Organisation verwendet die Regeln der Plattform. Beim Speichern bekommt sie eigene."
+      },
+      "sections": {
+        "matches": "Spiele",
+        "results": "Ergebnisse",
+        "disputes": "Einsprüche"
+      },
+      "rules": {
+        "match_wait_minutes": {
+          "label": "Wartezeit vor dem Spiel",
+          "hint": "Minuten, die zur Dauer jedes Spiels hinzukommen: Der Platz bleibt entsprechend länger reserviert, der Spielplan lässt diesen Spielraum und das Ergebnis kann erst danach erfasst werden. Ein bestehender Spielplan wird beim Neuerstellen aktualisiert."
+        },
+        "max_substitutions": {
+          "label": "Auswechslungen pro Team",
+          "hint": "Wie viele Auswechslungen jedes Team pro Spiel machen darf. Die Plattform lehnt eine weitere ab; 0 bedeutet, dass keine Auswechslungen erlaubt sind."
+        },
+        "draws_allowed": {
+          "label": "Unentschieden sind erlaubt",
+          "hint": "Wenn du es ausschaltest, darf ein Spiel ohne K.-o.-Modus nicht unentschieden enden, außer ein Elfmeterschießen entscheidet es."
+        },
+        "penalties_enabled": {
+          "label": "Per Elfmeterschießen entscheiden",
+          "hint": "Erlaubt es, das Elfmeterschießen eines unentschieden beendeten Spiels zu erfassen."
+        },
+        "extra_time_minutes": {
+          "label": "Verlängerung",
+          "hint": "Minuten, die zur Dauer einer K.-o.-Runde hinzukommen, die eine Paarung entscheidet (Einzelspiel oder Rückspiel), falls es eine Verlängerung gibt: Der Platz bleibt reserviert und das Ergebnis kann erst danach erfasst werden. 0 bedeutet, dass es keine gibt."
+        },
+        "dispute_window_hours": {
+          "label": "Frist für einen Einspruch gegen ein Ergebnis",
+          "hint": "Stunden ab der Erfassung des Ergebnisses, in denen ein Team Einspruch einlegen kann."
+        }
+      },
+      "units": {
+        "minutes": "Min.",
+        "hours": "Std.",
+        "substitutions": "Wechsel"
+      },
+      "effect": {
+        "enforced": "Wird angewendet",
+        "enforced_hint": "Die Plattform wendet sie an: Sie lehnt ab, was sie verletzt, oder passt den Spielplan an.",
+        "informative": "Nur Information",
+        "informative_hint": "Sie wird gespeichert und den Teams mitgeteilt; sie ändert weder den Spielplan noch lehnt sie etwas ab."
+      },
+      "limits_hint": "Zwischen {min} und {max}.",
+      "actions": {
+        "save": "Änderungen speichern",
+        "discard": "Änderungen verwerfen"
+      },
+      "unsaved": "Du hast ungespeicherte Änderungen.",
+      "messages": {
+        "saved": "Einstellungen gespeichert."
+      },
+      "errors": {
+        "client_title": "Es fehlen Angaben oder sie sind fehlerhaft. Prüfe diese Felder:",
+        "load": "Die Einstellungen konnten nicht geladen werden.",
+        "save": "Die Einstellungen konnten nicht gespeichert werden."
+      },
+      "validation": {
+        "required": "ist erforderlich",
+        "invalid": "ist ungültig",
+        "integer": "muss eine ganze Zahl sein",
+        "min_value": "muss mindestens {min} sein",
+        "max_value": "darf nicht größer als {max} sein",
+        "out_of_range": "liegt außerhalb des erlaubten Bereichs"
+      }
+    },
+    "disputes": {
+      "subtitle": "Die Ergebnisse, gegen die ein Team Einspruch einlegt: Gib dem Einspruch statt und korrigiere das Ergebnis, oder lehne ihn mit einer Begründung ab.",
+      "actions": {
+        "resolve": "Klären"
+      },
+      "errors": {
+        "load": "Die Einsprüche konnten nicht geladen werden.",
+        "resolve": "Der Einspruch konnte nicht geklärt werden.",
+        "not_open": "Dieser Einspruch wurde bereits geklärt."
+      },
+      "filters": {
+        "all": "Alle",
+        "search_placeholder": "Suche nach Team, Spiel, Veranstaltung oder Grund",
+        "status_label": "Status des Einspruchs"
+      },
+      "form": {
+        "fields": {
+          "corrected_score": "Korrigiertes Ergebnis",
+          "note": "Notiz",
+          "penalties": "Elfmeterschießen"
+        }
+      },
+      "messages": {
+        "resolved": "Einspruch geklärt: {status}."
+      },
+      "resolve": {
+        "title": "Einspruch klären",
+        "decision": "Entscheidung",
+        "accept": "Dem Einspruch stattgeben",
+        "accept_hint": "Du kannst das Ergebnis korrigieren. Ein korrigiertes Ergebnis ist danach nicht mehr bestätigt.",
+        "reject": "Den Einspruch ablehnen",
+        "reject_hint": "Das Ergebnis bleibt, wie es ist. Erkläre den Grund in der Notiz.",
+        "raised_by": "Einspruch von {team}, eingelegt von {name} am {date}.",
+        "use_proposed": "Vorgeschlagenes Ergebnis übernehmen",
+        "score_box_label": "Korrigiertes Ergebnis von {team}",
+        "score_hint": "Leer lassen, um dem Einspruch stattzugeben, ohne das Ergebnis zu ändern.",
+        "penalties_box_label": "Elfmeterschießen von {team}",
+        "penalties_hint": "Nur wenn das korrigierte Ergebnis unentschieden ist und das Elfmeterschießen aktiviert ist.",
+        "submit_accept": "Einspruch annehmen",
+        "submit_reject": "Einspruch ablehnen"
+      },
+      "status": {
+        "open": "Offen",
+        "accepted": "Angenommen",
+        "rejected": "Abgelehnt"
+      },
+      "table": {
+        "empty": "Es gibt noch keine Einsprüche.",
+        "empty_status": "Es gibt keine Einsprüche mit diesem Status.",
+        "no_matches": "Kein Einspruch entspricht „{term}“.",
+        "penalties": "Elfmeterschießen: {score}",
+        "proposes": "Schlägt vor: {score}",
+        "resolved_by": "Geklärt von {name} am {date}",
+        "unknown_team": "Unbekanntes Team",
+        "versus": "vs"
+      },
+      "validation": {
+        "required": "ist erforderlich",
+        "invalid": "ist ungültig",
+        "integer": "muss eine ganze Zahl sein",
+        "min_value": "muss mindestens {min} sein",
+        "max_length": "darf nicht länger als {max} Zeichen sein",
+        "note_required": "ist erforderlich, um den Einspruch abzulehnen",
+        "score_incomplete": "muss das Ergebnis beider Teams enthalten",
+        "invalid_score": "darf nicht negativ sein",
+        "result_before_match_end": "kann erst nach dem Ende des Spiels geändert werden",
+        "draw_not_allowed": "darf nicht unentschieden enden: Die Regeln erlauben keine Unentschieden",
+        "penalties_not_enabled": "können nicht erfasst werden: Das Elfmeterschießen ist nicht aktiviert",
+        "penalties_incomplete": "müssen das Ergebnis beider Teams enthalten",
+        "invalid_penalty_score": "darf nicht negativ sein",
+        "penalties_require_level_result": "werden nur erfasst, wenn das Ergebnis unentschieden endet",
+        "penalties_must_decide": "muss einen Sieger haben"
+      }
+    },
+    "championship": {
+      "champion": "Meister: {team}",
+      "champion_unknown": "Unbekanntes Team",
+      "tabs": {
+        "tables": "Tabellen",
+        "bracket": "Turnierbaum",
+        "rounds": "Spieltage"
+      },
+      "status": {
+        "pending": "Ausstehend",
+        "ready": "Bereit",
+        "in_progress": "Läuft",
+        "finished": "Beendet"
+      },
+      "actions": {
+        "configure_calendar": "Spielplan einrichten",
+        "draw_groups": "Gruppen auslosen",
+        "redraw_groups": "Neu auslosen",
+        "generate_league_calendar": "Ligaspielplan erstellen",
+        "generate_groups_calendar": "Gruppenspiele erstellen",
+        "generate_round": "Runde {round} erstellen",
+        "setup_and_generate": "Einrichten und Spiele erzeugen",
+        "view_matches": "Spiele ansehen"
+      },
+      "next": {
+        "no_format": "Diese Veranstaltung hat keinen Veranstaltungstyp mit Regeln. Bearbeite die Veranstaltung und wähle einen, um ihre Meisterschaft zu erstellen.",
+        "not_enough_teams": "Zu wenige Teams: Dieser Veranstaltungstyp braucht mindestens {required}, angemeldet sind {registered}. Melde sie unter „Teams“ an.",
+        "needs_even_teams": "Das Schweizer System braucht eine gerade Anzahl an Teams, angemeldet sind {registered}. Füge unter „Teams“ ein Team hinzu oder entferne eines.",
+        "generate_calendar_league": "Alles bereit, um den gesamten Ligaspielplan zu erstellen.",
+        "generate_calendar_groups": "Du kannst die Gruppen vorher auslosen (optional: sonst werden sie beim Erstellen ausgelost) und dann die Spiele der Gruppenphase erstellen.",
+        "generate_round": "Alles bereit, um Runde {round} zu erstellen.",
+        "waiting_results": "Spiele ohne Ergebnis: {count}. Trage sie unter „Spiele“ ein.",
+        "needs_tiebreak": "Unentschiedene Paarungen: {count}. Wähle im Turnierbaum, welches Team in jeder weiterkommt.",
+        "finished": "Die Meisterschaft ist beendet.",
+        "calendar_required": "Bevor Spiele erstellt werden, muss der Spielplan eingerichtet sein: Spieltage, Uhrzeit des ersten Spiels, Dauer und Pause."
+      },
+      "tables": {
+        "title_league": "Tabelle",
+        "title_group": "Gruppe {group}",
+        "title_swiss": "Rangliste des Schweizer Systems",
+        "advancing_count": "Die ersten {count} kommen weiter",
+        "position": "#",
+        "team": "Team",
+        "played": "Sp",
+        "played_title": "Gespielte Spiele",
+        "won": "S",
+        "won_title": "Gewonnen",
+        "drawn": "U",
+        "drawn_title": "Unentschieden",
+        "lost": "N",
+        "lost_title": "Verloren",
+        "goals_for": "T",
+        "goals_for_title": "Erzielte Tore",
+        "goals_against": "GT",
+        "goals_against_title": "Gegentore",
+        "goal_difference": "TD",
+        "goal_difference_title": "Tordifferenz",
+        "opponents_points": "Buch.",
+        "opponents_points_title": "Punkte der Gegner (Buchholz)",
+        "points": "Pkt",
+        "empty": "In dieser Tabelle sind noch keine Teams.",
+        "none": "Noch keine Tabellen: Sie erscheinen, sobald die Spiele erstellt sind."
+      },
+      "rounds": {
+        "league_unnumbered": "Ligaspiele",
+        "league_matchday": "Spieltag {round}",
+        "group_matchday": "Gruppe {group} · Spieltag {round}",
+        "swiss_round": "Schweizer Runde {round}",
+        "round": "Runde {round}",
+        "select": "Runde oder Spieltag",
+        "home": "Heim",
+        "result": "Ergebnis",
+        "away": "Gast",
+        "date": "Datum und Uhrzeit",
+        "status": "Status",
+        "none": "Es wurden noch keine Spiele erstellt.",
+        "versus": "vs"
+      },
+      "messages": {
+        "generated": "Spiele erstellt.",
+        "groups_drawn": "Gruppen ausgelost.",
+        "advancing_team_set": "Weiterkommendes Team gespeichert.",
+        "calendar_saved": "Spielplan eingerichtet."
+      },
+      "errors": {
+        "load": "Die Meisterschaft konnte nicht geladen werden.",
+        "generate": "Die Spiele konnten nicht erstellt werden.",
+        "draw_groups": "Die Gruppen konnten nicht ausgelost werden.",
+        "set_advancing_team": "Das weiterkommende Team konnte nicht gespeichert werden."
+      },
+      "refusals": {
+        "no_format": "Die Veranstaltung hat keinen Veranstaltungstyp mit Regeln.",
+        "not_enough_teams": "Für diesen Veranstaltungstyp sind nicht genug Teams angemeldet.",
+        "generate_calendar": "Der Spielplan konnte nicht erstellt werden.",
+        "generate_round": "Die Runde konnte nicht erstellt werden.",
+        "waiting_results": "Einige Spiele haben noch kein Ergebnis: Trage alle Ergebnisse ein, bevor die nächste Runde erstellt wird.",
+        "needs_tiebreak": "Einige Paarungen stehen unentschieden: Wähle für jede das weiterkommende Team, bevor es weitergeht.",
+        "finished": "Die Meisterschaft ist bereits beendet.",
+        "schedule_config_required": "Richte zuerst den Spielplan ein (Spieltage, Uhrzeit, Dauer und Pause).",
+        "groups_not_drawn": "Die Gruppen müssen zuerst ausgelost werden.",
+        "groups_already_generated": "Die Gruppenspiele existieren bereits, daher können die Gruppen nicht erneut ausgelost werden.",
+        "format_has_no_groups": "Der Veranstaltungstyp dieser Veranstaltung hat keine Gruppenphase.",
+        "not_an_elimination_match": "Das weiterkommende Team kann nur bei einem K.-o.-Spiel gewählt werden.",
+        "tie_not_level": "Die Paarung ist nicht unentschieden: Das Ergebnis entscheidet, wer weiterkommt.",
+        "team_not_in_tie": "Dieses Team spielt diese Paarung nicht.",
+        "not_the_deciding_match": "Es muss im letzten Spiel der Paarung gewählt werden (dem Rückspiel).",
+        "event_complexes_without_courts": "Die Sportanlagen dieser Veranstaltung haben noch keine Spielfelder. Fügen Sie sie unter „Sportanlagen und Spielfelder“ hinzu, um den Spielplan erzeugen zu können."
+      },
+      "bracket": {
+        "final": "Finale",
+        "semifinals": "Halbfinale",
+        "quarterfinals": "Viertelfinale",
+        "round_of_16": "Achtelfinale",
+        "round_of": "Runde der letzten {teams}",
+        "third_place": "Spiel um Platz 3",
+        "winners": "Gewinnerbaum",
+        "losers": "Verliererbaum",
+        "grand_final": "Großes Finale",
+        "to_be_defined": "Noch offen",
+        "bye": "Kommt direkt in die nächste Runde",
+        "leg": "Spiel {leg}",
+        "choose_advancing": "Gleichstand: Welches Team kommt weiter?",
+        "not_started": "Der Turnierbaum erscheint, sobald die Paarungen erstellt sind.",
+        "penalties_result": "({score} im Elfmeterschießen)"
+      },
+      "match_stage": {
+        "league_matchday": "Spieltag {round}",
+        "group_matchday": "Gruppe {group} · Spieltag {round}",
+        "swiss_round": "Schweizer Runde {round}",
+        "knockout": "K.-o.-Runde · Runde {round}",
+        "knockout_leg": "K.-o.-Runde · Runde {round} · Spiel {leg}",
+        "third_place": "Spiel um Platz 3",
+        "third_place_leg": "Spiel um Platz 3 · Spiel {leg}",
+        "winners": "Gewinner · Runde {round}",
+        "winners_leg": "Gewinner · Runde {round} · Spiel {leg}",
+        "losers": "Verlierer · Runde {round}",
+        "losers_leg": "Verlierer · Runde {round} · Spiel {leg}",
+        "grand_final": "Großes Finale",
+        "grand_final_leg": "Großes Finale · Spiel {leg}"
+      }
+    },
+    "schedule": {
+      "title": "Automatischer Spielplan",
+      "hint": "Das System setzt alle Paarungen an (jeder gegen jeden), eine Runde pro Spieltag, ohne dass ein Team am selben Tag zweimal spielt, und überspringt Feiertage und spielfreie Tage.",
+      "hint_config_only": "Legt fest, wie die Spiele der Meisterschaft angesetzt werden: Spieltage, Uhrzeit des ersten Spiels, Dauer, Pause und Spielfeld. Feiertage und spielfreie Tage werden übersprungen.",
+      "week_days": {
+        "monday": "Montag",
+        "tuesday": "Dienstag",
+        "wednesday": "Mittwoch",
+        "thursday": "Donnerstag",
+        "friday": "Freitag",
+        "saturday": "Samstag",
+        "sunday": "Sonntag"
+      },
+      "fields": {
+        "play_days": "Spieltage",
+        "start_time": "Uhrzeit des ersten Spiels",
+        "match_duration": "Spieldauer (Min.)",
+        "break_between_matches": "Pause zwischen den Spielen (Min.)",
+        "court": "Spielfeld",
+        "blocked_dates": "Spielfreie Tage nur für diese Veranstaltung"
+      },
+      "no_court": "Kein Spielfeld",
+      "complexes": {
+        "info": "Die Spiele werden automatisch auf die {count} Spielfelder von {complexes} verteilt: Sie finden gleichzeitig statt, jedes auf seinem eigenen Spielfeld, und überschneiden sich nie mit denen anderer Veranstaltungen.",
+        "no_courts": "Die Sportanlagen dieser Veranstaltung haben noch keine Spielfelder. Fügen Sie sie unter „Sportanlagen und Spielfelder“ hinzu, um den Spielplan erzeugen zu können.",
+        "none_hint": "Sollen die Spielfelder automatisch verteilt werden? Bearbeiten Sie die Veranstaltung und wählen Sie die Sportanlagen, in denen gespielt wird."
+      },
+      "blocked_dates_hint": "Zusätzlich zu den eingetragenen Feiertagen finden an diesen Tagen keine Spiele dieser Veranstaltung statt.",
+      "summary": "Anzusetzende Spiele: {count} (zwischen {teams} Teams).",
+      "summary_none": "Alle Paarungen der angemeldeten Teams wurden bereits gespielt: Es gibt keine neuen Spiele anzusetzen.",
+      "holidays_info": "Feiertage und spielfreie Tage, die übersprungen werden: {count}.",
+      "holidays_none": "Es sind keine Feiertage eingetragen, daher könnten Spiele auf einen Feiertag fallen. Tragen Sie sie unter „Ruhetage/Feiertage“ ein, bevor Sie den Spielplan erstellen.",
+      "replace_warning": "Die ausstehenden Spiele ({count}) werden durch einen neuen Spielplan ersetzt. Bereits gespielte, laufende oder abgesagte Spiele bleiben erhalten.",
+      "actions": {
+        "generate": "Spielplan erstellen",
+        "regenerate": "Spielplan neu erstellen",
+        "add_blocked_date": "Hinzufügen",
+        "remove_blocked_date": "{date} entfernen",
+        "save": "Spielplan speichern",
+        "save_and_generate": "Speichern und Spiele erzeugen"
+      },
+      "validation": {
+        "play_days_required": "Wähle mindestens einen Spieltag",
+        "min_value": "Muss mindestens {min} sein",
+        "integer": "Muss eine ganze Zahl sein"
+      },
+      "messages": {
+        "generated": "Spielplan erstellt. Angesetzte Spiele: {count}, vom {from} bis {to}.",
+        "nothing_to_schedule": "Es gab keine Spiele anzusetzen: Alle Paarungen wurden bereits gespielt.",
+        "beyond_event_end": "Das letzte Spiel findet am {last} statt, nach dem Ende der Veranstaltung ({end}). Verlängern Sie das Enddatum der Veranstaltung oder fügen Sie weitere Spieltage hinzu."
+      },
+      "errors": {
+        "generate": "Der Spielplan konnte nicht erstellt werden.",
+        "cannot_fit": "Mit diesen Spieltagen und Zeiten konnten nicht alle Spiele untergebracht werden. Wählen Sie mehr Spieltage, eine frühere Startzeit oder kürzere Spiele.",
+        "complexes_without_courts": "Die Sportanlagen dieser Veranstaltung haben noch keine Spielfelder. Fügen Sie sie unter „Sportanlagen und Spielfelder“ hinzu, um den Spielplan erzeugen zu können.",
+        "load": "Die Kalendereinstellungen konnten nicht geladen werden.",
+        "save": "Der Kalender konnte nicht gespeichert werden.",
+        "field_invalid": "Der Wert ist ungültig."
+      },
+      "pick_time": "Uhrzeit wählen",
+      "blocked_none": "Keine eigenen spielfreien Tage."
+    },
+    "competition": {
+      "scope_owner": "Das gesamte System, nach Administrator",
+      "scope_administrator": "Die Daten Ihrer Organisation",
+      "updated_at": "Aktualisiert um {time}",
+      "refresh": "Aktualisieren",
+      "unnamed_event": "Veranstaltung ohne Namen",
+      "unknown_team": "Unbekanntes Team",
+      "all_events": "Alle Veranstaltungen",
+      "event_picker_title": "Nach Veranstaltung filtern",
+      "filter_all": "Alle",
+      "load_error": "Die Informationen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "progress": {
+        "to_play": "Zu spielen",
+        "in_progress": "Läuft",
+        "awaiting_result": "Ergebnis ausstehend",
+        "played": "Gespielt",
+        "on_hold": "Verschoben",
+        "cancelled": "Abgesagt"
+      },
+      "matches": {
+        "search_hint": "Nach Team oder Veranstaltung suchen",
+        "empty_title": "Noch keine Spiele",
+        "empty_hint": "Spiele erscheinen hier, sobald der Kalender einer Veranstaltung erstellt oder sie von Hand angelegt werden.",
+        "empty_hint_owner": "Die Spiele jedes Administrators erscheinen hier, nach Administrator getrennt.",
+        "group_summary": "Spiele: {count}"
+      },
+      "rankings": {
+        "event_picker_title": "Veranstaltung wählen",
+        "owned_by": "Organisation: {name}",
+        "group": "Gruppe {name}",
+        "empty_title": "Noch keine Veranstaltungen",
+        "empty_hint": "Sobald eine Veranstaltung Spiele hat, sehen Sie hier ihre Tabelle.",
+        "empty_hint_owner": "Sobald ein Administrator eine Veranstaltung mit Spielen hat, sehen Sie hier ihre Tabelle.",
+        "load_error": "Die Tabelle dieser Veranstaltung konnte nicht geladen werden.",
+        "tab_standings": "Tabelle",
+        "tab_goals": "Torschützen",
+        "tab_assists": "Vorlagen",
+        "tab_cards": "Karten",
+        "standings_empty_title": "Noch keine Tabelle",
+        "standings_empty_hint": "Diese Veranstaltung hat noch keine gespielten Spiele, oder ihr Format hat keine Tabelle.",
+        "leaders_empty_title": "Noch keine Daten",
+        "leaders_empty_hint": "Sie erscheinen, sobald Tore, Vorlagen und Karten in den Spielen erfasst werden."
+      },
+      "reports": {
+        "view_events": "Veranstaltungen",
+        "view_teams": "Teams",
+        "view_users": "Benutzer",
+        "group_summary": "Veranstaltungen: {events} · Spiele: {matches}",
+        "empty_title": "Noch keine Daten für Berichte",
+        "empty_hint": "Berichte entstehen aus den Veranstaltungen, Teams und Spielen, die Sie anlegen.",
+        "empty_hint_owner": "Berichte entstehen aus den Veranstaltungen, Teams und Spielen jedes Administrators.",
+        "tile_organizations": "Organisationen",
+        "tile_organizations_hint": "Kunden mit Veranstaltungen",
+        "tile_events": "Veranstaltungen",
+        "tile_events_hint": "Laufend: {count}",
+        "tile_teams": "Angemeldete Teams",
+        "tile_teams_hint": "Über alle Veranstaltungen",
+        "tile_matches": "Gespielte Spiele",
+        "tile_matches_hint": "Gespielt von den angesetzten",
+        "tile_awaiting": "Zu erfassende Ergebnisse",
+        "tile_awaiting_hint": "Beendete Spiele ohne Ergebnis",
+        "tile_goals": "Tore",
+        "tile_goals_hint": "Durchschnitt pro Spiel: {average}",
+        "event_teams": "Teams",
+        "event_matches": "Spiele",
+        "event_played": "Gespielt",
+        "event_awaiting": "Ohne Ergebnis",
+        "event_goals": "Tore",
+        "event_average": "Ø",
+        "total_events": "Gesamt · Veranstaltungen: {count}",
+        "teams_load_error": "Der Teambericht konnte nicht geladen werden.",
+        "teams_empty_title": "Es gibt noch keine Teams",
+        "teams_empty_hint": "Sobald Sie Teams und ihre Spiele mit Ergebnis erfassen, sehen Sie hier, was jedes Team geleistet hat.",
+        "teams_empty_hint_owner": "Sobald die Administratoren Teams und ihre Spiele mit Ergebnis erfassen, sehen Sie hier, was jedes Team geleistet hat.",
+        "teams_search_hint": "Team suchen",
+        "teams_group_summary": "Teams: {count}",
+        "teams_total": "Gesamt · Teams: {count}",
+        "col_events": "Ev.",
+        "col_events_title": "Events, für die das Team angemeldet ist",
+        "col_played": "Sp.",
+        "col_played_title": "Gespielte Spiele (mit Ergebnis)",
+        "col_wins": "S",
+        "col_wins_title": "Siege",
+        "col_draws": "U",
+        "col_draws_title": "Unentschieden",
+        "col_losses": "N",
+        "col_losses_title": "Niederlagen",
+        "col_goals_for": "T+",
+        "col_goals_for_title": "Erzielte Tore",
+        "col_goals_against": "T-",
+        "col_goals_against_title": "Gegentore",
+        "col_goal_difference": "TD",
+        "col_goal_difference_title": "Tordifferenz",
+        "col_yellow_cards": "GK",
+        "col_yellow_cards_title": "Gelbe Karten",
+        "col_red_cards": "RK",
+        "col_red_cards_title": "Rote Karten",
+        "col_fouls": "Fouls",
+        "col_fouls_title": "Fouls",
+        "users_load_error": "Der Benutzerbericht konnte nicht geladen werden.",
+        "users_accounts": "Konten",
+        "users_accounts_hint": "Administratoren: {admins} · App-Benutzer: {appUsers}",
+        "users_accounts_hint_owner": "Eigentümer: {owners} · Administratoren: {admins} · App-Benutzer: {appUsers}",
+        "users_verified": "Verifizierte E-Mails",
+        "users_verified_hint": "Verifiziert: {verified} · Nicht verifiziert: {unverified}",
+        "users_with_team": "Spieler mit Team",
+        "users_with_team_hint": "Spieler, die in mindestens einem Team spielen",
+        "users_without_team": "Spieler ohne Team",
+        "users_without_team_hint": "Registrierte Spieler, die in keinem Team sind",
+        "users_count_with_suspended": "{count} (gesperrt: {suspended})",
+        "users_suspended": "Gesperrte Konten",
+        "users_suspended_hint": "Blockiert: Sie können sich nicht anmelden, aber nichts wird gelöscht. Weiterhin in „Konten“ mitgezählt.",
+        "users_chart_title": "Pro Monat erstellte Konten",
+        "users_chart_summary": "Neue Konten im Zeitraum: {count}",
+        "users_chart_bar": "{month}: {count}",
+        "users_organizations_title": "Konten pro Organisation",
+        "users_organizations_summary": "Von der Organisation mit den meisten Konten bis zu der mit den wenigsten",
+        "users_organizations_empty": "Es gibt noch keine Konten."
+      }
+    },
+    "teams": {
+      "search_hint": "Nach Name oder Kategorie suchen",
+      "category_picker": "Kategorie",
+      "category_all": "Alle Kategorien",
+      "empty_title": "Noch keine Teams",
+      "empty_subtitle": "Erstelle das erste, um es für deine Events anzumelden und seine Spieler einzuladen.",
+      "no_category": "Keine Kategorie",
+      "no_status": "Kein Status",
+      "delete_warning": "Es wird im Panel und in der App nicht mehr angezeigt, und sein Name steht für ein anderes Team wieder zur Verfügung. Die Anmeldungen zu Veranstaltungen und die Spieler werden nicht verändert. Nur ein Administrator kann es aus der Datenbank wiederherstellen.",
+      "actions": {
+        "players": "Spieler",
+        "stats": "Statistiken",
+        "join_code": "Code"
+      },
+      "form": {
+        "create_title": "Neues Team",
+        "edit_title": "Team bearbeiten",
+        "logo": "Logo",
+        "logo_hint": "Adresse eines Bildes (https://…). Leer lassen, wenn das Team kein Logo hat; beim Bearbeiten wird das Logo durch Leeren des Feldes entfernt.",
+        "category": "Kategorie",
+        "no_category_option": "Keine Kategorie",
+        "no_categories_hint": "Es sind noch keine Kategorien vorhanden.",
+        "status": "Status"
+      },
+      "errors": {
+        "name_exists": "Ein anderes Team hat bereits diesen Namen.",
+        "category_not_found": "Die Kategorie existiert nicht oder wurde gelöscht.",
+        "invalid_status": "Das ist kein gültiger Status.",
+        "team_inactive": "Das Team ist inaktiv und erhält keine neuen Anmeldungen, Einladungen oder Spieler. Aktivieren Sie es mit «Bearbeiten», um es wieder zu verwenden.",
+        "invalid_url": "Es muss eine Webadresse sein, die mit http:// oder https:// beginnt."
+      },
+      "eligibility": {
+        "gender_not_allowed": "Das Geschlecht des Spielers entspricht nicht dem, was die Kategorie dieses Teams verlangt.",
+        "gender_required": "Der Spieler hat sein Geschlecht noch nicht angegeben, die Kategorie dieses Teams verlangt es.",
+        "birth_date_required": "Der Spieler hat sein Geburtsdatum noch nicht angegeben, die Kategorie dieses Teams verlangt ein Alter.",
+        "too_young": "Der Spieler ist jünger als das Mindestalter der Kategorie dieses Teams.",
+        "too_old": "Der Spieler ist älter als das Höchstalter der Kategorie dieses Teams.",
+        "unknown": "Der Spieler erfüllt nicht, was die Kategorie dieses Teams verlangt."
+      },
+      "players": {
+        "title": "Spieler von {name}",
+        "empty_title": "Dieses Team hat noch keine Spieler",
+        "empty_subtitle": "Lade den ersten per E-Mail ein: Er tritt dem Team bei, sobald er die Einladung annimmt.",
+        "load_error": "Die Spieler konnten nicht geladen werden.",
+        "how_it_works": "So funktioniert es",
+        "badge_captain": "Kapitän",
+        "badge_team_admin": "Teamadministrator",
+        "badge_not_eligible": "Erfüllt die Kategorie nicht",
+        "actions": {
+          "designate_captain": "Zum Kapitän machen",
+          "remove_captain": "Kapitänsamt entziehen",
+          "designate_team_admin": "Zum Teamadministrator machen",
+          "remove_team_admin": "Administration entziehen",
+          "activate": "Aktivieren",
+          "deactivate": "Deaktivieren",
+          "remove": "Aus dem Team entfernen"
+        },
+        "hints": {
+          "captain": "Jedes Team hat nur einen Kapitän: Wer einen anderen benennt, ersetzt den bisherigen. Die Spieler sehen das Abzeichen in der App.",
+          "team_admin": "Ein Teamadministrator kann in der App den Code zum Beitritt zu seinem Team sehen und ändern, ist aber kein Administrator der Plattform. Ein Team kann mehrere haben.",
+          "status": "Der Status gehört zum Spieler, nicht zum Team: Spielt er in mehreren Teams, ändert er sich in allen. Ein inaktiver Spieler bleibt im Kader."
+        },
+        "errors": {
+          "captain": "Der Kapitän konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
+          "team_admin": "Der Teamadministrator konnte nicht geändert werden. Versuchen Sie es erneut.",
+          "status": "Der Status des Spielers konnte nicht geändert werden. Bitte versuchen Sie es erneut.",
+          "remove": "Der Spieler konnte nicht aus dem Team entfernt werden. Bitte versuchen Sie es erneut."
+        },
+        "messages": {
+          "updated": "Kader aktualisiert.",
+          "removed": "{player} hat „{team}“ verlassen."
+        },
+        "remove": {
+          "title": "Aus dem Team entfernen",
+          "confirm": "{player} aus „{team}“ entfernen?",
+          "warning": "Er gehört dann nicht mehr zum Team; was er bereits in Spielen erfasst hat, bleibt erhalten. Um zurückzukehren, muss er eine Einladung annehmen oder den Teamcode verwenden.",
+          "warning_captain": "Er ist der Kapitän: Das Team hat danach keinen Kapitän. Er gehört dann nicht mehr zum Team; was er bereits in Spielen erfasst hat, bleibt erhalten. Um zurückzukehren, muss er eine Einladung annehmen oder den Teamcode verwenden.",
+          "confirm_button": "Aus dem Team entfernen"
+        },
+        "add": {
+          "title": "Spieler hinzufügen",
+          "hint": "Geben Sie die E-Mail-Adresse ein, mit der sich der Spieler in der App registriert hat. Wir senden ihm eine Einladung per E-Mail, und er tritt dem Team nur bei, wenn er sie annimmt. Ist er noch nicht registriert, können Sie ihn zur Registrierung einladen.",
+          "email_label": "E-Mail des Spielers",
+          "email_placeholder": "spieler@email.com",
+          "email_invalid": "Geben Sie eine gültige E-Mail-Adresse ein.",
+          "search": "Suchen",
+          "invite": "Einladung senden",
+          "not_found": "Es ist kein Spieler mit der E-Mail-Adresse {email} registriert.",
+          "not_found_hint": "Sie können ihm eine Einladung senden, sich in der App zu registrieren; er tritt diesem Team bei, sobald er sich registriert hat.",
+          "team_inactive": "Das Team ist inaktiv und nimmt keine neuen Spieler auf. Aktivieren Sie es mit «Bearbeiten» in der Teamliste, um einzuladen.",
+          "invited_player": "Einladung an „{name}“ gesendet. Er tritt „{team}“ bei, sobald er sie in der App annimmt.",
+          "invited": "Einladung an {email} gesendet.",
+          "errors": {
+            "search": "Der Spieler konnte nicht gesucht werden.",
+            "invite": "Die Einladung konnte nicht gesendet werden."
+          },
+          "membership": {
+            "in_this_team": "Ist bereits Mitglied dieses Teams.",
+            "in_another_team": "Ist derzeit in „{team}“; wenn er die Einladung annimmt, verlässt er dieses Team und wechselt in dieses.",
+            "in_another_organization_team": "Ist bereits registriert und spielt in einem Team einer anderen Organisation; wenn er die Einladung annimmt, bleibt er in diesem Team und spielt zusätzlich in diesem.",
+            "in_other_organization_named": "Spielt derzeit in „{teams}“, einer anderen Organisation; wenn er die Einladung annimmt, bleibt er in diesem Team und spielt zusätzlich in diesem.",
+            "without_team": "Hat noch kein Team."
+          }
+        }
+      },
+      "join_code": {
+        "title": "Code von „{name}“",
+        "hint": "Teile diesen Code mit deinen Spielern: Sie geben ihn in der App ein (Teams → „Mit einem Code beitreten“) und treten dem Team ohne Einladung bei.",
+        "none": "Dieses Team akzeptiert noch keine Codes. Erzeuge einen, damit Spieler aus der App beitreten können.",
+        "copy": "Code kopieren",
+        "copied": "Code kopiert.",
+        "generate": "Code erzeugen",
+        "regenerate": "Neuen erzeugen",
+        "disable": "Deaktivieren",
+        "replace_warning": "Wenn du einen neuen erzeugst oder ihn deaktivierst, funktioniert der bisherige Code nicht mehr. Wer schon beigetreten ist, bleibt im Team.",
+        "load_error": "Der Team-Code konnte nicht geladen werden.",
+        "change_error": "Der Code konnte nicht geändert werden. Das kann nur ein Administrator oder der Ersteller des Teams.",
+        "team_inactive": "Das Team ist inaktiv: Ein neuer Code kann nicht erzeugt werden. Den vorhandenen können Sie weiterhin deaktivieren. Aktivieren Sie das Team mit «Bearbeiten», um wieder Spieler aufzunehmen."
+      },
+      "stats": {
+        "title": "Statistiken von {name}",
+        "tabs": {
+          "summary": "Übersicht",
+          "matches": "Spiele",
+          "players": "Spieler"
+        },
+        "errors": {
+          "load": "Die Teamstatistiken konnten nicht geladen werden.",
+          "matches": "Die Spielhistorie konnte nicht geladen werden.",
+          "players": "Die Spielerrangliste konnte nicht geladen werden."
+        },
+        "figures": {
+          "events_enrolled": "Angemeldete Events",
+          "matches_played": "Gespielte Spiele",
+          "wins": "Siege",
+          "draws": "Unentschieden",
+          "losses": "Niederlagen",
+          "goals_for": "Erzielte Tore",
+          "goals_against": "Gegentore",
+          "goal_difference": "Tordifferenz",
+          "yellow_cards": "Gelbe Karten",
+          "red_cards": "Rote Karten",
+          "fouls": "Fouls"
+        },
+        "summary": {
+          "no_activity": "Dieses Team hat noch keine Spiele mit Ergebnis: Die Zahlen beginnen zu zählen, sobald das erste erfasst wird.",
+          "hint": "Zählt die Spiele mit Ergebnis aus allen Events. Karten und Fouls stammen aus der in jedem Spiel erfassten Chronologie."
+        },
+        "matches": {
+          "empty": "Dieses Team hat noch keine Spiele.",
+          "unknown_opponent": "Unbekannter Gegner",
+          "no_event": "Ohne Event",
+          "side": {
+            "home": "Heim",
+            "away": "Auswärts"
+          },
+          "result": {
+            "win": "Sieg",
+            "draw": "Unentschieden",
+            "loss": "Niederlage"
+          },
+          "status": {
+            "scheduled": "Angesetzt",
+            "in_progress": "Läuft",
+            "finished": "Beendet",
+            "completed": "Abgeschlossen",
+            "cancelled": "Abgesagt",
+            "postponed": "Verschoben",
+            "suspended": "Unterbrochen",
+            "rescheduled": "Neu angesetzt"
+          }
+        },
+        "metrics": {
+          "matches_played": "Spiele",
+          "goals": "Tore",
+          "assists": "Vorlagen",
+          "yellow_cards": "Gelb",
+          "red_cards": "Rot",
+          "fouls": "Fouls"
+        },
+        "players": {
+          "sort_by": "Sortieren nach",
+          "compare_hint": "Wählen Sie bis zu {max} Spieler aus, um sie nebeneinander zu vergleichen.",
+          "compare_player": "{name} vergleichen",
+          "pick_another": "Wählen Sie einen weiteren Spieler, um den Vergleich zu starten.",
+          "comparison_title": "Vergleich",
+          "clear_comparison": "Vergleich löschen",
+          "comparison_hint": "Grün: der beste Wert jeder Zeile — der höchste bei Toren, Vorlagen und Spielen, der niedrigste bei Karten und Fouls.",
+          "empty": "Dieses Team hat noch keine Spieler oder erfassten Ereignisse.",
+          "left_team": "Nicht mehr im Team",
+          "unknown_player": "Spieler ohne Namen",
+          "matches_hint": "Die Spiele eines Spielers sind die, die sein Team mit Ergebnis gespielt hat (die Plattform speichert nicht, wann er beigetreten ist). Bei jemandem, der das Team verlassen hat, zählen nur die Spiele mit Toren, Vorlagen, Karten oder Fouls."
+        }
+      }
+    },
+    "roles": {
+      "subtitle": "Die Rollen, die die Konten der Plattform haben können. Hier werden sie erstellt und umbenannt und die Berechtigungen jeder Rolle festgehalten; welche Menüpunkte jede Rolle sieht, wird unter „Menü pro Rolle“ festgelegt.",
+      "search_hint": "Nach Name oder Beschreibung suchen…",
+      "create": "Neue Rolle",
+      "protected_hint": "Das ist eine Rolle der Plattform: Sie wird gebraucht und kann nicht gelöscht werden.",
+      "created_on": "Erstellt: {date}",
+      "empty": {
+        "title": "Es sind noch keine Rollen vorhanden.",
+        "subtitle": "Lege die erste Rolle an, um sie einem Konto zuzuweisen."
+      },
+      "kinds": {
+        "platform_owner": "Eigentümer",
+        "administrator": "Administrator der Kunden"
+      },
+      "messages": {
+        "created": "Rolle „{name}“ erstellt. Sie sieht noch keinen Menüpunkt: Legen Sie unter „Menü pro Rolle“ fest, welche.",
+        "updated": "Rolle „{name}“ aktualisiert.",
+        "deleted": "Rolle „{name}“ gelöscht."
+      },
+      "errors": {
+        "load": "Die Rollen konnten nicht geladen werden.",
+        "delete": "Die Rolle konnte nicht gelöscht werden.",
+        "permissions_unavailable": "Die Berechtigungen konnten nicht geladen werden: Die Rollen werden ohne Anzahl der Berechtigungen angezeigt und ihre Berechtigungen können vorerst nicht bearbeitet werden.",
+        "name_exists": "Eine Rolle mit diesem Namen gibt es bereits."
+      },
+      "form": {
+        "create_title": "Neue Rolle",
+        "edit_title": "Rolle bearbeiten",
+        "name_hint": "Eine neue Rolle sieht keinen Menüpunkt, bis Sie ihr unter „Menü pro Rolle“ welche geben. Der Name kann jederzeit geändert werden: Die Plattform verlässt sich nicht darauf."
+      },
+      "delete": {
+        "warning": "Ändern Sie vor dem Löschen die Rolle der Konten, die sie haben: Das Löschen nimmt sie niemandem weg, und diese Konten könnten mit leerem Menü zurückbleiben."
+      },
+      "permissions": {
+        "action": "Berechtigungen",
+        "count": "Berechtigungen: {count}",
+        "title": "Berechtigungen von {name}",
+        "hint": "Berechtigungen sind Namen, die beschreiben, was die Rolle tun darf. Vorerst ändern sie von sich aus nicht, was ein Konto sieht oder nutzen kann: Das wird festgelegt unter „Menü pro Rolle“.",
+        "add": {
+          "label": "Neue Berechtigung",
+          "placeholder": "Zum Beispiel: Ergebnisse erfassen",
+          "button": "Hinzufügen"
+        },
+        "validation": {
+          "too_long": "Die Berechtigung darf höchstens {max} Zeichen lang sein.",
+          "duplicate": "Diese Rolle hat bereits eine Berechtigung mit diesem Namen."
+        },
+        "empty": "Diese Rolle hat noch keine Berechtigungen.",
+        "rename": {
+          "label": "Neuer Name der Berechtigung"
+        },
+        "actions": {
+          "rename": "Umbenennen",
+          "delete": "Entfernen",
+          "save": "Speichern"
+        },
+        "delete": {
+          "confirm": "Die Berechtigung „{name}“ aus dieser Rolle entfernen?",
+          "warning": "Sie wird aus der Liste der Rolle entfernt; die Konten mit dieser Rolle ändern sich nicht."
+        },
+        "errors": {
+          "add": "Die Berechtigung konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.",
+          "rename": "Die Berechtigung konnte nicht umbenannt werden. Bitte versuchen Sie es erneut.",
+          "delete": "Die Berechtigung konnte nicht entfernt werden. Bitte versuchen Sie es erneut."
+        },
+        "close": "Schließen"
+      },
+      "menu_editor": {
+        "always_visible": "Der Plattforminhaber sieht diese Option immer.",
+        "not_available": "Diese Option ist nur für den Plattforminhaber verfügbar.",
+        "group_nothing_to_switch": "Diese Gruppe enthält keine änderbaren Optionen."
+      }
+    },
+    "event": {
+      "matches": {
+        "groups": {
+          "all": "Alle",
+          "to_record": "Ergebnis ausstehend",
+          "to_play": "Ausstehend",
+          "played": "Gespielt",
+          "postponed": "Verschoben",
+          "cancelled": "Abgesagt"
+        },
+        "errors": {
+          "result_before_match_end": "Das Ergebnis kann erst nach Spielende eingetragen werden.",
+          "match_already_started": "Die Angaben zu einem begonnenen Spiel können nicht geändert werden.",
+          "draw_not_allowed": "Diese Organisation erlaubt keine Unentschieden.",
+          "penalties_not_enabled": "Diese Organisation erlaubt keine Entscheidung durch Elfmeterschießen.",
+          "penalties_incomplete": "Gib die Elfmeterschüsse beider Teams ein.",
+          "invalid_penalty_score": "Das Elfmeterschießen-Ergebnis ist ungültig.",
+          "penalties_require_level_result": "Elfmeterschießen kann nur bei einem Unentschieden eingetragen werden.",
+          "penalties_must_decide": "Das Elfmeterschießen muss einen Sieger bestimmen.",
+          "not_the_creator": "Nur der Ersteller des Events oder ein Administrator kann es ändern.",
+          "load": "Die Spiele konnten nicht geladen werden."
+        },
+        "events": {
+          "player_questions": {
+            "goal": "Wer hat das Tor erzielt?",
+            "assist": "Wer hat die Vorlage gegeben?",
+            "yellow_card": "Wer hat die gelbe Karte erhalten?",
+            "red_card": "Wer hat die rote Karte erhalten?",
+            "foul": "Wer hat das Foul begangen?",
+            "substitution_in": "Wer kommt ins Spiel?"
+          },
+          "submit": {
+            "goal": "Tor eintragen",
+            "assist": "Vorlage eintragen",
+            "yellow_card": "Gelbe Karte eintragen",
+            "red_card": "Rote Karte eintragen",
+            "foul": "Foul eintragen",
+            "substitution": "Auswechslung eintragen"
+          },
+          "errors": {
+            "invalid_event_type": "Der Ereignistyp des Spiels ist ungültig.",
+            "team_not_in_match": "Dieses Team nimmt nicht an diesem Spiel teil.",
+            "player_not_in_team": "Der Spieler gehört nicht zum ausgewählten Team.",
+            "replaced_player_required": "Wähle den Spieler aus, der das Feld verlässt.",
+            "replaced_player_same": "Ein- und ausgewechselter Spieler müssen verschieden sein.",
+            "substitution_limit": "Das Team hat die erlaubte Anzahl an Auswechslungen erreicht.",
+            "category_gender_not_allowed": "Das Geschlecht des Spielers erfüllt die Anforderungen der Kategorie nicht.",
+            "category_gender_required": "Das Profil des Spielers muss für diese Kategorie das Geschlecht enthalten.",
+            "category_birth_date_required": "Das Profil des Spielers muss für diese Kategorie das Geburtsdatum enthalten.",
+            "category_too_young": "Der Spieler ist jünger als das Mindestalter dieser Kategorie.",
+            "category_too_old": "Der Spieler überschreitet das Höchstalter dieser Kategorie.",
+            "load": "Die Spielereignisse konnten nicht geladen werden.",
+            "players": "Der Kader des Teams konnte nicht geladen werden."
+          }
+        },
+        "actions": {
+          "edit": "Bearbeiten",
+          "change_status": "Status ändern",
+          "events": "Spielereignisse",
+          "postpone": "Verschieben",
+          "suspend": "Aussetzen",
+          "reschedule": "Neu ansetzen",
+          "delete": "Löschen"
+        },
+        "stage": {
+          "league_matchday": "Spieltag {round}",
+          "group_matchday": "Gruppe {group} · Spieltag {round}",
+          "swiss_round": "Schweizer Runde {round}",
+          "knockout": "K.-o.-Runde {round}",
+          "knockout_leg": "K.-o.-Runde {round} · Spiel {leg}",
+          "third_place": "Spiel um Platz drei",
+          "third_place_leg": "Spiel um Platz drei · Spiel {leg}",
+          "winners": "Siegerbaum · Runde {round}",
+          "winners_leg": "Siegerbaum · Runde {round} · Spiel {leg}",
+          "losers": "Verliererbaum · Runde {round}",
+          "losers_leg": "Verliererbaum · Runde {round} · Spiel {leg}",
+          "grand_final": "Großes Finale",
+          "grand_final_leg": "Großes Finale · Spiel {leg}"
+        }
+      }
+    },
+    "role": {
+      "menus": {
+        "errors": {
+          "owner_only_menu": "Diese Option ist dem Plattforminhaber vorbehalten.",
+          "owner_menu_required": "Diese Option muss im Menü des Plattforminhabers bleiben."
+        }
+      }
+    },
+    "events": {
+      "search_hint": "Nach Name, Beschreibung oder Typ suchen",
+      "empty_title": "Du hast noch keine Veranstaltungen",
+      "empty_subtitle": "Lege die erste an, um Teams anzumelden, Spiele zu planen und die Tabelle zu führen.",
+      "empty_action": "Meine erste Veranstaltung anlegen",
+      "unnamed": "Ohne Namen",
+      "no_status": "Ohne Status",
+      "no_type": "Ohne Typ",
+      "browse": {
+        "root": "Alle Veranstaltungen",
+        "creator_title": "Wer hat die Veranstaltung angelegt?",
+        "creator_hint": "Wähle eine Organisation oder den Eigentümer, um deren Veranstaltungen zu sehen.",
+        "platform_owner": "Eigentümer der Plattform",
+        "platform_owner_hint": "Veranstaltungen, die zu keiner Organisation gehören",
+        "type_title": "Welchen Typs ist die Veranstaltung?",
+        "type_hint": "Wähle den Veranstaltungstyp, um die Veranstaltungen zu sehen.",
+        "figures_events": "Veranstaltungen: {count}",
+        "figures_active": "Laufend: {count}",
+        "figures_awaiting": "Ergebnisse einzutragen: {count}",
+        "back_to": "Zurück zu „{name}“"
+      },
+      "card": {
+        "public": "In der App öffentlich",
+        "dates_none": "Keine Termine festgelegt",
+        "players_range": "{range} Spieler pro Team",
+        "players_none": "Keine Begrenzung der Spieler pro Team",
+        "progress": "Fortschritt der Veranstaltung",
+        "matches_played": "{played} von {total} Spielen gespielt",
+        "no_matches_yet": "Noch keine Spiele",
+        "teams_count": "Teams: {count}",
+        "next_match": "Nächstes Spiel: {when}",
+        "band_finished": "Veranstaltung beendet",
+        "band_cancelled": "Veranstaltung abgesagt"
+      },
+      "actions": {
+        "teams": "Teams",
+        "matches": "Spiele",
+        "championship": "Meisterschaft",
+        "share_summary": "Zusammenfassung teilen"
+      },
+      "status": {
+        "upcoming": "Bevorstehend",
+        "active": "Aktiv",
+        "finished": "Beendet",
+        "cancelled": "Abgesagt"
+      },
+      "timeline": {
+        "starts": "Beginnt {when}",
+        "ends": "Endet {when}",
+        "ended": "Endete {when}",
+        "when_today": "heute",
+        "when_tomorrow": "morgen",
+        "when_yesterday": "gestern",
+        "when_in_days": "in {count} Tagen",
+        "when_days_ago": "vor {count} Tagen",
+        "when_in_months": "in {count} Monaten",
+        "when_months_ago": "vor {count} Monaten",
+        "when_in_years": "in {count} Jahren",
+        "when_years_ago": "vor {count} Jahren"
+      },
+      "form": {
+        "create_title": "Neue Veranstaltung",
+        "edit_title": "Veranstaltung bearbeiten",
+        "name": "Name",
+        "description": "Beschreibung",
+        "event_type": "Veranstaltungstyp",
+        "select_format": "Wähle einen Veranstaltungstyp",
+        "format_group_no_rules": "Ohne festgelegte Regeln",
+        "no_formats_hint": "Es gibt keine Veranstaltungstypen. Lege sie unter „Veranstaltungsformate“ an.",
+        "status": "Status",
+        "status_auto_hint": "Der Status (bevorstehend, aktiv oder beendet) wird aus den Terminen berechnet.",
+        "status_suggestion": "Nach den Terminen ist die Veranstaltung: {status}.",
+        "status_suggestion_apply": "Diesen Status verwenden",
+        "start_date": "Startdatum",
+        "end_date": "Enddatum",
+        "pick_date": "Wähle ein Datum",
+        "min_players": "Mindestzahl Spieler pro Team",
+        "max_players": "Höchstzahl Spieler pro Team",
+        "players_hint": "Optional. Leer lassen, wenn die Veranstaltung keine Grenzen setzt.",
+        "is_public": "Öffentliche Veranstaltung",
+        "is_public_hint": "Eine öffentliche Veranstaltung sieht jeder Spieler der App, mit Teams, Spielen und Tabellen, auch aus einer anderen Organisation. Ohne Haken sehen sie nur die Spieler deiner Organisation.",
+        "venues_title": "Wo gespielt wird",
+        "venues_hint": "Optional. Der automatische Kalender verteilt die Spiele auf die Plätze der angekreuzten Anlagen.",
+        "venue_courts": "Plätze: {count}",
+        "venue_no_courts": "Ohne Plätze",
+        "venues_none": "Es gibt noch keine Sportanlagen. Lege sie unter „Anlagen und Plätze“ an.",
+        "description_locked_hint": "Die Beschreibung kann nur beim Anlegen der Veranstaltung festgelegt werden.",
+        "field_rejected": "{field}: {reason}",
+        "validation": {
+          "end_before_start": "Darf nicht vor dem Startdatum liegen",
+          "max_below_min": "Darf nicht unter dem Minimum liegen",
+          "min_value": "Muss mindestens {min} sein",
+          "integer": "Muss eine ganze Zahl sein"
+        }
+      },
+      "delete": {
+        "warning": "Sie erscheint nicht mehr im Panel und in der App."
+      },
+      "errors": {
+        "format_locked": "Der Veranstaltungstyp kann nicht geändert werden, weil die Meisterschaft bereits Spiele erzeugt hat.",
+        "sport_complex_not_found": "Eine der gewählten Anlagen existiert nicht mehr. Entferne sie aus der Liste und speichere erneut.",
+        "team_inactive": "Das Team ist inaktiv und kann nicht angemeldet werden. Aktiviere es unter „Teams“.",
+        "not_the_creator": "Nur wer die Veranstaltung angelegt hat, oder ein Administrator, kann sie ändern."
+      },
+      "report": {
+        "field": "Feld",
+        "value": "Wert",
+        "event": "Veranstaltung",
+        "description": "Beschreibung",
+        "status": "Status",
+        "format": "Format",
+        "start_date": "Startdatum",
+        "end_date": "Enddatum",
+        "players_per_team": "Spieler pro Team",
+        "registered_teams": "Angemeldete Teams",
+        "matches": "Spiele",
+        "teams_title": "Angemeldete Teams",
+        "matches_title": "Spiele",
+        "col_date": "Datum und Uhrzeit",
+        "col_home": "Heim",
+        "col_score": "Ergebnis",
+        "col_away": "Gast",
+        "col_status": "Status",
+        "share_subject": "Zusammenfassung: {name}",
+        "share_error": "Die Zusammenfassung konnte nicht geteilt werden. Versuche es erneut."
+      },
+      "teams": {
+        "registered_title": "Angemeldete Teams: {count}",
+        "empty": "Diese Veranstaltung hat noch keine angemeldeten Teams.",
+        "need_more": "Melde mindestens {min} Teams an, um Spiele zu planen (es fehlen {missing}).",
+        "add_title": "Teams zur Veranstaltung hinzufügen",
+        "search_hint": "Team suchen",
+        "no_teams": "Es gibt noch keine Teams. Lege sie im Bereich „Teams“ an.",
+        "all_registered": "Alle Teams nehmen bereits an dieser Veranstaltung teil.",
+        "no_matches": "Kein Team passt zur Suche.",
+        "add_all": "Alle hinzufügen ({count})",
+        "only_inactive_left": "Es sind nur noch inaktive Teams übrig; aktiviere sie unter „Teams“, um sie anzumelden.",
+        "inactive_hint": "Inaktive Teams, die nicht angemeldet werden können: {count}",
+        "add": "Hinzufügen",
+        "remove": "Entfernen",
+        "remove_confirm_title": "Team entfernen?",
+        "remove_confirm": "Möchtest du „{team}“ wirklich aus der Veranstaltung entfernen?",
+        "remove_warning": "Bereits geplante Spiele in dieser Veranstaltung werden nicht gelöscht: Lösche sie unter „Spiele“, wenn sie nicht stattfinden.",
+        "added": "„{team}“ wurde zur Veranstaltung hinzugefügt.",
+        "removed": "„{team}“ wurde aus der Veranstaltung entfernt.",
+        "added_many": "Hinzugefügte Teams: {count}.",
+        "error_add": "Das Team konnte nicht hinzugefügt werden.",
+        "error_remove": "Das Team konnte nicht entfernt werden.",
+        "error_add_many": "Vor dem Fehler hinzugefügte Teams: {count}. {reason}"
+      },
+      "workspace": {
+        "next_step": "Nächster Schritt:",
+        "tab_count": "{name} ({count})",
+        "tab_count_pending": "{name} ({count} · {pending} einzutragen)"
+      },
+      "next_step": {
+        "register_teams_label": "Teams anmelden",
+        "register_teams_reason": "Es fehlen Teams: {teams} angemeldet, mindestens {min} werden benötigt.",
+        "generate_calendar_label": "Kalender erzeugen",
+        "generate_calendar_reason": "Es sind Teams angemeldet. Die Spiele müssen noch geplant werden.",
+        "record_results_label": "Ergebnisse eintragen",
+        "record_results_reason": "Spiele, die auf ihr Ergebnis warten: {count}",
+        "continue_championship_label": "Meisterschaft ansehen",
+        "continue_championship_reason": "Alle erzeugten Spiele wurden gespielt. Prüfe die Tabelle oder erzeuge die nächste Phase."
+      }
+    },
+    "event_formats": {
+      "search_hint": "Nach Name oder Beschreibung suchen…",
+      "empty_title": "Es sind noch keine Formate vorhanden.",
+      "empty_subtitle": "Erstelle eines, um festzulegen, wie deine Events gespielt werden: Liga, K.-o.-Runde, Gruppen …",
+      "no_rules": "Keine Regeln definiert",
+      "platform_format": "Von der Plattform",
+      "platform_locked": "Das ist ein Plattformformat: Nur der Betreiber kann es ändern.",
+      "form": {
+        "create_title": "Neues Format",
+        "edit_title": "Format bearbeiten",
+        "without_rules_notice": "Dieses Format wurde erstellt, bevor es Regeln gab. Wähle die Struktur und prüfe die Regeln, um es zu vervollständigen.",
+        "round_trip_hint": "Jedes Team-Paar spielt zweimal, einmal zu Hause und einmal auswärts.",
+        "knockout_round_trip_hint": "Jede Paarung wird in zwei Spielen (Hin- und Rückspiel) statt in einem entschieden.",
+        "tiebreakers_hint": "Sind zwei Teams punktgleich, entscheidet das erste Kriterium, das sie trennt, in dieser Reihenfolge.",
+        "tiebreakers_empty": "Keine Kriterien: Punktgleichheit wird nicht aufgelöst.",
+        "swiss_rounds_hint": "Wie viele Runden jedes Team spielt; alle spielen gleich viele.",
+        "playoff_teams_hint": "Die besten Teams der Tabelle kommen in die K.-o.-Runden; üblich sind 2, 4, 8 oder 16.",
+        "grand_final_reset_hint": "Gewinnt das Team aus dem Verliererbaum das Finale, wird ein zweites Finale gespielt, da es noch nicht zweimal verloren hat.",
+        "add_tiebreaker": "Kriterium hinzufügen",
+        "fields": {
+          "name": "Name",
+          "description": "Beschreibung",
+          "structure": "Struktur",
+          "round_trip": "Hin- und Rückspiel",
+          "points_for_win": "Punkte pro Sieg",
+          "points_for_draw": "Punkte pro Unentschieden",
+          "points_for_loss": "Punkte pro Niederlage",
+          "tiebreakers": "Tie-Break-Kriterien",
+          "group_count": "Anzahl der Gruppen",
+          "teams_advancing_per_group": "Weiter pro Gruppe",
+          "knockout_round_trip": "K.-o.-Runden mit Hin- und Rückspiel",
+          "third_place_match": "Spiel um Platz drei",
+          "swiss_rounds": "Anzahl der Runden",
+          "playoff_teams": "Teams in den Playoffs",
+          "grand_final_reset": "Revanche im Finale"
+        },
+        "sections": {
+          "groups": "Gruppen",
+          "points_table": "Tabelle",
+          "points_table_in_groups": "Tabelle jeder Gruppe",
+          "knockout": "K.-o.-Runden",
+          "swiss": "Schweizer System"
+        }
+      },
+      "structures": {
+        "round_robin": "Liga (jeder gegen jeden)",
+        "swiss": "Schweizer System",
+        "knockout": "K.-o.-System",
+        "double_elimination": "Doppel-K.-o.",
+        "groups_knockout": "Gruppen + K.-o.-Runde",
+        "league_knockout": "Liga + Playoffs",
+        "swiss_knockout": "Schweizer System + Playoffs"
+      },
+      "structure_hints": {
+        "round_robin": "Alle Teams spielen gegeneinander und die Tabelle entscheidet über den Meister.",
+        "swiss": "Eine feste Anzahl von Runden; in jeder treffen Teams mit ähnlichen Punkten aufeinander, ohne sich zu wiederholen.",
+        "knockout": "Wer verliert, scheidet aus; die Sieger kommen Runde für Runde bis zum Finale weiter.",
+        "double_elimination": "Ein Team scheidet nach zwei Niederlagen aus: Der Verlierer wechselt in den Verliererbaum und kann noch das Finale erreichen.",
+        "groups_knockout": "Zuerst wird in Gruppen mit Tabelle gespielt, danach kommen die Besten in die K.-o.-Runden.",
+        "league_knockout": "Zuerst wird eine Liga mit Tabelle gespielt, danach kommen die besten Teams in K.-o.-Playoffs.",
+        "swiss_knockout": "Zuerst werden die Runden des Schweizer Systems gespielt, danach kommen die besten Teams in K.-o.-Playoffs."
+      },
+      "tiebreakers": {
+        "goal_difference": "Tordifferenz",
+        "goals_for": "Erzielte Tore",
+        "wins": "Gewonnene Spiele",
+        "head_to_head": "Direkter Vergleich",
+        "opponents_points": "Punkte der Gegner (Buchholz)"
+      },
+      "tiebreaker_actions": {
+        "move_earlier": "{name} in der Priorität nach oben",
+        "move_later": "{name} in der Priorität nach unten",
+        "remove": "{name} entfernen"
+      },
+      "summary": {
+        "groups": "Gruppen: {count} · Weiter pro Gruppe: {advancing}",
+        "round_trip": "Hin- und Rückspiel",
+        "single_leg": "Nur Hinspiel",
+        "points": "Sieg {win} · Unentschieden {draw} · Niederlage {loss}",
+        "knockout_round_trip": "K.-o.-Runden mit Hin- und Rückspiel",
+        "knockout_single_leg": "K.-o.-Runden mit einem Spiel",
+        "third_place": "Mit Spiel um Platz drei",
+        "swiss_rounds": "Schweizer Runden: {count}",
+        "playoff_teams": "Teams in den Playoffs: {count}",
+        "grand_final_reset": "Mit Revanche im Finale"
+      },
+      "delete_warning": "Es steht beim Erstellen oder Bearbeiten von Veranstaltungen nicht mehr zur Verfügung. Es kann nur gelöscht werden, wenn keine Veranstaltung es verwendet.",
+      "errors": {
+        "name_exists": "Es gibt bereits ein anderes Format mit diesem Namen.",
+        "in_use": "Das Format kann nicht gelöscht werden, da Veranstaltungen es verwenden. Ändern Sie zuerst das Format dieser Veranstaltungen.",
+        "rule_required": "Eine Regel, die dieses Format braucht, fehlt.",
+        "points_order": "Es muss Sieg ≥ Unentschieden ≥ Niederlage gelten, und Sieg > Niederlage.",
+        "tiebreakers_duplicated": "Ein Kriterium darf nicht doppelt vorkommen.",
+        "number_range": "Muss zwischen {min} und {max} liegen."
+      }
+    },
+    "holidays": {
+      "search_hint": "Nach Name suchen…",
+      "hint": "An diesen Tagen setzt der automatische Spielplan keine Spiele an. Tragen Sie die Feiertage und alle weiteren Tage oder Zeiträume ein, an denen Sie nicht spielen möchten (zum Beispiel Ferien).",
+      "filters": {
+        "all": "Alle",
+        "upcoming": "Bevorstehend",
+        "past": "Vergangen",
+        "recurring": "Jährlich wiederkehrend"
+      },
+      "empty_title": "Noch keine Ruhetage oder Feiertage",
+      "empty_subtitle": "Es sind noch keine Ruhetage oder Feiertage vorhanden. Tragen Sie die Tage ein, an denen nicht gespielt werden soll.",
+      "repeats_yearly": "Jedes Jahr",
+      "repeats_once": "Einmalig",
+      "past": "Vergangen",
+      "days_count": "Tage: {count}",
+      "form": {
+        "create_title": "Neuer Ruhetag/Feiertag",
+        "edit_title": "Ruhetag/Feiertag bearbeiten",
+        "name_placeholder": "Z. B. Weihnachten oder Winterferien",
+        "recurring_hint": "Er gilt jedes Jahr an denselben Tagen (zum Beispiel Weihnachten). Für eine einmalige Pause nicht ankreuzen.",
+        "end_date_hint": "Optional. Für einen einzelnen Tag leer lassen.",
+        "clear_end_date": "Enddatum entfernen",
+        "fields": {
+          "name": "Name",
+          "date": "Startdatum",
+          "end_date": "Enddatum",
+          "recurring": "Wiederholt sich jedes Jahr"
+        }
+      },
+      "delete_warning": "An diesen Tagen können wieder Spiele angesetzt werden. Bereits angesetzte Spiele werden nicht verschoben: Erstellen Sie den Spielplan der Veranstaltung erneut, um sie umzusetzen.",
+      "errors": {
+        "date_exists": "Überschneidet sich mit Tagen, die bereits als Ruhetag oder Feiertag eingetragen sind.",
+        "end_before_start": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+        "range_too_long": "Das Enddatum darf höchstens ein Jahr nach dem Startdatum liegen."
+      }
+    },
+    "organizations": {
+      "subtitle": "Die Kunden der Plattform (eine Liga, ein Stadion, eine Sportanlage). Jede Organisation sieht und verwaltet nur ihre eigenen Daten.",
+      "search_hint": "Nach Name oder Beschreibung suchen…",
+      "status": {
+        "active": "Aktiv",
+        "suspended": "Gesperrt"
+      },
+      "no_status": "Kein Status",
+      "created_on": "Erstellt: {date}",
+      "empty_title": "Noch keine Organisationen",
+      "empty_subtitle": "Erstelle die erste, um einen Kunden anzulegen; danach legst du seinen Administrator unter „Benutzer“ an.",
+      "created_next_step": "Organisation „{name}“ erstellt. Als Nächstes legen Sie ihren Administrator an.",
+      "form": {
+        "create_title": "Neue Organisation",
+        "edit_title": "Organisation bearbeiten",
+        "status_hint": "Eine gesperrte Organisation kann sich nicht im Panel anmelden; ihre Daten bleiben unberührt.",
+        "fields": {
+          "name": "Name",
+          "description": "Beschreibung",
+          "status": "Status"
+        }
+      },
+      "delete_warning": "Sie kann nur gelöscht werden, wenn sie keine aktiven Benutzer, Veranstaltungen oder Teams hat. Um nur ihren Zugang zu unterbinden, setzen Sie sie auf „Gesperrt“.",
+      "errors": {
+        "name_exists": "Es gibt bereits eine andere Organisation mit diesem Namen.",
+        "invalid_status": "Der Status ist ungültig.",
+        "in_use": "Die Organisation kann nicht gelöscht werden, da sie noch Benutzer, Veranstaltungen oder Teams hat. Löschen Sie diese zuerst oder setzen Sie die Organisation auf „Gesperrt“, um ihren Zugang zu unterbinden."
+      }
+    }
   }
 }

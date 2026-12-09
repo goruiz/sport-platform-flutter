@@ -19,6 +19,10 @@ class ChampionshipModel {
 
   /// Cuántos equipos de cada tabla (grupo, liga o suizo) pasan a la eliminatoria; null si no hay.
   final int? teamsAdvancingPerTable;
+
+  /// Cuántos equipos llegan a las rondas eliminatorias (la llave dibuja sus rondas a partir de esto); null si el formato
+  /// no tiene eliminatorias.
+  final int? knockoutTeamCount;
   final String? championTeamId;
   final NextStepModel? nextStep;
   final List<PhaseModel> phases;
@@ -33,6 +37,7 @@ class ChampionshipModel {
     this.scheduleConfigured = false,
     this.groupsDrawn = false,
     this.teamsAdvancingPerTable,
+    this.knockoutTeamCount,
     this.championTeamId,
     this.nextStep,
     this.phases = const [],
@@ -44,6 +49,24 @@ class ChampionshipModel {
   bool get hasChampionship => structure != null;
 
   bool get hasChampion => championTeamId != null;
+
+  /// El mismo campeonato con el calendario ya configurado: el backend lo dice con una configuración guardada, así que tras
+  /// guardarla no hace falta volver a pedirlo.
+  ChampionshipModel withScheduleConfigured() => ChampionshipModel(
+        eventId: eventId,
+        formatName: formatName,
+        structure: structure,
+        scheduleConfigured: true,
+        groupsDrawn: groupsDrawn,
+        teamsAdvancingPerTable: teamsAdvancingPerTable,
+        knockoutTeamCount: knockoutTeamCount,
+        championTeamId: championTeamId,
+        nextStep: nextStep,
+        phases: phases,
+        teams: teams,
+        tables: tables,
+        rounds: rounds,
+      );
 
   /// Las rondas de las etapas que eliminan equipos, que son las que se dibujan como llave.
   List<ChampionshipRoundModel> get eliminationRounds =>
@@ -67,6 +90,7 @@ class ChampionshipModel {
       scheduleConfigured: reader.flag('scheduleConfigured'),
       groupsDrawn: reader.flag('groupsDrawn'),
       teamsAdvancingPerTable: reader.optionalInt('teamsAdvancingPerTable'),
+      knockoutTeamCount: reader.optionalInt('knockoutTeamCount'),
       championTeamId: reader.optionalString('championTeamId'),
       nextStep: json['nextStep'] is Map<String, dynamic>
           ? NextStepModel.fromJson(json['nextStep'] as Map<String, dynamic>)
@@ -99,25 +123,43 @@ class PhaseModel {
 
 class NextStepModel {
   final ChampionshipAction? action;
+
+  /// La etapa y la ronda que se generarían (rondas suizas y eliminatorias); null si no aplica.
+  final ChampionshipPhase? phase;
+  final int? roundNumber;
   final int pendingMatches;
   final int registeredTeams;
   final int requiredTeams;
 
+  /// El sistema suizo necesita un número par de equipos.
+  final bool evenTeamsRequired;
+
+  /// Los partidos cuyo cruce terminó empatado: el administrador dice qué equipo avanza en cada uno.
+  final List<String> matchesToResolve;
+
   const NextStepModel({
     required this.action,
+    this.phase,
+    this.roundNumber,
     this.pendingMatches = 0,
     this.registeredTeams = 0,
     this.requiredTeams = 0,
+    this.evenTeamsRequired = false,
+    this.matchesToResolve = const [],
   });
 
   factory NextStepModel.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'siguiente paso');
     return NextStepModel(
       action: ChampionshipAction.fromApi(reader.optionalString('action')),
+      phase: ChampionshipPhase.fromApi(reader.optionalString('phase')),
+      roundNumber: reader.optionalInt('roundNumber'),
       // Una cuenta que no llega es que no hay nada que contar: cero.
       pendingMatches: reader.optionalInt('pendingMatches') ?? 0,
       registeredTeams: reader.optionalInt('registeredTeams') ?? 0,
       requiredTeams: reader.optionalInt('requiredTeams') ?? 0,
+      evenTeamsRequired: reader.flag('evenTeamsRequired'),
+      matchesToResolve: [for (final id in json['matchesToResolve'] as List<dynamic>? ?? const []) id.toString()],
     );
   }
 }
@@ -184,6 +226,9 @@ class ChampionshipTableEntryModel {
   final int goalDifference;
   final int points;
 
+  /// Los puntos de los rivales enfrentados (Buchholz): desempata la clasificación del sistema suizo.
+  final int opponentsPoints;
+
   const ChampionshipTableEntryModel({
     required this.position,
     required this.teamId,
@@ -196,6 +241,7 @@ class ChampionshipTableEntryModel {
     required this.goalsAgainst,
     required this.goalDifference,
     required this.points,
+    this.opponentsPoints = 0,
   });
 
   factory ChampionshipTableEntryModel.fromJson(Map<String, dynamic> json) {
@@ -212,6 +258,7 @@ class ChampionshipTableEntryModel {
       goalsAgainst: reader.requiredInt('goalsAgainst'),
       goalDifference: reader.requiredInt('goalDifference'),
       points: reader.requiredInt('points'),
+      opponentsPoints: reader.optionalInt('opponentsPoints') ?? 0,
     );
   }
 }
@@ -320,6 +367,12 @@ class LegModel {
   final int? legNumber;
   final DateTime? matchDate;
 
+  /// El equipo que el administrador dijo que avanza cuando el cruce terminó empatado; null si no hizo falta.
+  final String? advancingTeamId;
+
+  /// El estado del partido como lo manda el backend (`MatchStatus`); null si no lo manda.
+  final String? status;
+
   const LegModel({
     required this.matchId,
     this.homeTeamId,
@@ -330,9 +383,14 @@ class LegModel {
     this.awayPenaltyScore,
     this.legNumber,
     this.matchDate,
+    this.advancingTeamId,
+    this.status,
   });
 
   bool get hasPenaltyShootout => homePenaltyScore != null && awayPenaltyScore != null;
+
+  /// El partido ya tiene marcador.
+  bool get hasResult => homeScore != null && awayScore != null;
 
   factory LegModel.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'partido del cruce');
@@ -346,6 +404,8 @@ class LegModel {
       awayPenaltyScore: reader.optionalInt('awayPenaltyScore'),
       legNumber: reader.optionalInt('legNumber'),
       matchDate: reader.optionalDateTime('matchDate'),
+      advancingTeamId: reader.optionalString('advancingTeamId'),
+      status: reader.optionalString('status'),
     );
   }
 }

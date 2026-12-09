@@ -1,0 +1,37 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:sport_platform/core/utils/app_logger.dart';
+import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
+import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+
+/// El texto de un rechazo cuando la pantalla no tiene uno propio: sin conexión, sin permiso o el genérico [fallbackKey].
+String describeFailure(AdminFailure failure, {required String fallbackKey}) {
+  if (failure.isUnreachable) return LocaleKeys.admin_common_no_connection.tr();
+  if (failure.isForbidden) return LocaleKeys.admin_common_forbidden.tr();
+  return fallbackKey.tr();
+}
+
+/// Ejecuta una acción de gestión (guardar, borrar, cambiar un estado) y avisa del resultado con un aviso breve: [successMessage]
+/// si sale bien y, si el backend la rechaza, [errorMessage] (el motivo propio de la pantalla) o el genérico. Devuelve true si
+/// salió bien, para que la pantalla vuelva a leer o cierre la hoja.
+Future<bool> runAdminAction(
+  BuildContext context,
+  Future<void> Function() action, {
+  required String successMessage,
+  String Function(AdminFailure failure)? errorMessage,
+  String errorFallbackKey = LocaleKeys.admin_common_save_error,
+}) async {
+  try {
+    await action();
+    if (context.mounted) AppSnackbar.success(context, successMessage);
+    return true;
+  } catch (error, stackTrace) {
+    AppLogger.error('runAdminAction', error, stackTrace);
+    final failure = AdminFailure.of(error);
+    if (context.mounted) {
+      AppSnackbar.error(context, errorMessage?.call(failure) ?? describeFailure(failure, fallbackKey: errorFallbackKey));
+    }
+    return false;
+  }
+}

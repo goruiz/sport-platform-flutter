@@ -893,5 +893,1568 @@
     "draw": "Drew",
     "loss": "Lost",
     "last_five": "Last 5"
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Admin dashboard",
+      "subtitle": "A quick view of your organization’s activity and resources.",
+      "updated_at": "Updated {}",
+      "load_error": "The dashboard could not be loaded. Check your connection and try again.",
+      "refresh_error": "Could not refresh. Showing the latest available data.",
+      "overview": "Overview",
+      "active_events": "Active events",
+      "upcoming_events": "Upcoming: {}",
+      "teams": "Active teams",
+      "active_of_total": "Of {} teams total",
+      "matches_today": "Matches today",
+      "matches_total": "Total: {}",
+      "pending_results": "Results pending",
+      "pending_results_hint": "Finished matches without a score",
+      "courts": "Courts",
+      "complexes": "{} complexes",
+      "users": "Accounts",
+      "accounts_hint": "Registered users",
+      "holidays": "Upcoming breaks",
+      "holidays_hint": "Configured days off",
+      "audit": "Recorded changes",
+      "audit_hint": "Audit activity",
+      "optional_unavailable": "Data unavailable",
+      "goals": "Goals",
+      "today_schedule": "Today’s matches",
+      "no_matches_today": "No matches are scheduled for today.",
+      "more_matches": "{} more matches",
+      "home_team": "Home",
+      "away_team": "Away",
+      "calendar": "Breaks and holidays",
+      "no_holidays": "No upcoming days off.",
+      "match_rules": "Match rules",
+      "inherited_rules": "This organization uses the platform defaults.",
+      "substitutions": "Allowed substitutions",
+      "match_wait": "Wait before entering a result",
+      "minutes_value": "{} min",
+      "draws_allowed": "Draws allowed",
+      "penalties": "Penalty shootout",
+      "extra_time": "Extra time",
+      "dispute_window": "Result dispute window",
+      "hours_value": "{} h",
+      "yes": "Yes",
+      "no": "No",
+      "recent_activity": "Recent activity",
+      "no_activity": "There is no recent activity.",
+      "audit_total": "Changes in audit log: {}",
+      "unknown_actor": "Unknown user",
+      "management": "Admin shortcuts",
+      "events_detail": "Upcoming: {} · Finished: {}",
+      "matches_today_detail": "Not started: {} · Total: {}"
+    },
+    "home": {
+      "role_owner": "Platform owner",
+      "role_admin": "Administrator",
+      "section_loose": "Shortcuts",
+      "change_password": "Change password",
+      "language": "Language",
+      "log_out": "Log out",
+      "menu_label": "Account options"
+    },
+    "common": {
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "close": "Close",
+      "back": "Back",
+      "search": "Search",
+      "clear_filters": "Clear filters",
+      "retry": "Retry",
+      "name": "Name",
+      "description": "Description",
+      "status": "Status",
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "none": "None",
+      "optional": "Optional",
+      "actions": "Actions",
+      "required_field": "This field is required",
+      "load_error": "The information could not be loaded.",
+      "save_error": "Could not save. Please try again.",
+      "delete_error": "Could not delete. Please try again.",
+      "no_connection": "No connection to the server.",
+      "forbidden": "You are not allowed to do this.",
+      "saved": "Changes saved",
+      "created": "Created successfully",
+      "deleted": "Deleted successfully",
+      "confirm_delete_title": "Delete?",
+      "confirm_delete_message": "“{name}” will be deleted.",
+      "no_results": "No results",
+      "no_results_hint": "Try another search or remove the filters.",
+      "showing_range": "Showing {from}–{to} of {total}",
+      "previous_page": "Previous",
+      "next_page": "Next",
+      "rows_per_page": "Rows per page",
+      "of_platform_owner": "Platform owner (no organization)",
+      "unnamed_organization": "Unnamed organization",
+      "count": "{count}"
+    },
+    "categories": {
+      "search_hint": "Search category",
+      "empty_title": "No categories yet",
+      "empty_subtitle": "Create the first one to group your teams (youth, veterans…).",
+      "requirements_none": "No requirements",
+      "age_between": "{min}–{max} years",
+      "age_from": "From {min} years",
+      "age_until": "Up to {max} years",
+      "gender_any": "Everyone",
+      "gender_male": "Male",
+      "gender_female": "Female",
+      "teams_count": "Teams: {count}",
+      "view_teams": "View teams",
+      "teams_empty": "No team plays in this category yet.",
+      "form": {
+        "create_title": "New category",
+        "edit_title": "Edit category",
+        "gender": "Gender",
+        "min_age": "Minimum age",
+        "max_age": "Maximum age",
+        "age_hint": "Empty = no limit"
+      },
+      "errors": {
+        "name_exists": "A category with that name already exists.",
+        "in_use": "It cannot be deleted: a team or an event is using it.",
+        "invalid_gender": "The gender is not valid.",
+        "age_out_of_range": "The age must be between 0 and 120.",
+        "max_below_min": "The maximum age cannot be below the minimum."
+      }
+    },
+    "users": {
+      "search_hint": "Search by name, username or email",
+      "no_name": "No name",
+      "no_organization": "Platform",
+      "suspended": "Suspended",
+      "sections": {
+        "owners": {
+          "label": "Owners",
+          "description": "Platform owner accounts: they see and manage every organization.",
+          "create": "New owner",
+          "empty": "There are no owners yet.",
+          "no_matches": "No owner matches “{term}”."
+        },
+        "admins": {
+          "label": "Administrators",
+          "description": "Accounts with access to platform management.",
+          "create": "New administrator",
+          "empty": "There are no administrators yet.",
+          "no_matches": "No administrator matches “{term}”."
+        },
+        "app_users": {
+          "label": "App users",
+          "description": "Accounts of the people who use the app.",
+          "create": "New user",
+          "empty": "There are no app users yet.",
+          "no_matches": "No app user matches “{term}”."
+        }
+      },
+      "actions": {
+        "statistics": "Statistics",
+        "suspend": "Suspend",
+        "reactivate": "Reactivate"
+      },
+      "form": {
+        "create_title": "New user",
+        "edit_title": "Edit user",
+        "temporary_password_notice": "A temporary password will be sent to the user's email so they can sign in.",
+        "first_name": "First name",
+        "middle_name": "Middle name",
+        "last_name": "Last name",
+        "second_last_name": "Second last name",
+        "username": "Username",
+        "email": "Email",
+        "organization": "Organization",
+        "no_organization_option": "None (platform account)",
+        "organization_hint": "An organization's administrator only sees and manages that organization's data.",
+        "organization_change_hint": "Once changed, the account sees and manages only the new organization's data. If it has a session open, it will notice when it signs in again.",
+        "organization_required_warning": "An administrator without an organization can't sign in. Choose the organization they belong to.",
+        "roles_title": "Roles",
+        "roles_empty": "There are no roles available.",
+        "roles_required": "Choose at least one role.",
+        "roles_load_error": "The roles could not be loaded. Close this and try again.",
+        "email_invalid": "The email does not have a valid format.",
+        "too_long": "It cannot be longer than {max} characters.",
+        "already_exists": "A user with that email or username already exists.",
+        "save_failed": "The user could not be saved. Please try again."
+      },
+      "delete": {
+        "warning": "This action is permanent: the account is removed completely and cannot be recovered."
+      },
+      "messages": {
+        "created": "User created. A temporary password was sent to {email}.",
+        "roles_partial": "The account was saved, but {count} role change(s) could not be applied. Open it again to review them."
+      },
+      "errors": {
+        "load": "The list of users could not be loaded.",
+        "delete": "The user could not be deleted."
+      },
+      "statistics": {
+        "title": "Statistics of {name}",
+        "team": "Team: {team}",
+        "matches_played": "Matches played",
+        "goals": "Goals",
+        "assists": "Assists",
+        "yellow_cards": "Yellow cards",
+        "red_cards": "Red cards",
+        "fouls": "Fouls",
+        "hint": "Added up over every event they have played in.",
+        "no_activity": "They have no matches, goals, cards or fouls recorded yet.",
+        "not_a_player": "This account is not yet a player of a team you can see, so it has no statistics.",
+        "load_error": "The statistics could not be loaded."
+      },
+      "suspension": {
+        "title": "Suspend account",
+        "confirm": "Are you sure you want to suspend the account of {user}?",
+        "warning": "They will not be able to sign in and any session they have open right now will be closed. Their data, roles and team are not touched, and you can reactivate the account whenever you want.",
+        "confirm_button": "Suspend",
+        "suspended_message": "The account of {user} was suspended.",
+        "reactivated_message": "The account of {user} was reactivated.",
+        "suspend_error": "The account could not be suspended.",
+        "reactivate_error": "The account could not be reactivated.",
+        "cannot_suspend_yourself": "You cannot suspend your own account: another administrator has to do it.",
+        "platform_owner_protected": "Only the platform owner can suspend the account of another owner."
+      }
+    },
+    "sport_complexes": {
+      "search_hint": "Search by complex, address or court…",
+      "new_complex": "New complex",
+      "add_court": "Add court",
+      "view_on_map": "View on map",
+      "open_map_error": "Could not open the map.",
+      "no_address": "No address registered",
+      "no_location": "No location",
+      "empty_title": "No sport complexes yet",
+      "empty_subtitle": "Create your first complex, mark it on the map and then add its courts.",
+      "empty_action": "Create complex",
+      "browse": {
+        "root": "All sport complexes",
+        "administrator_title": "Whose sport complexes are they?",
+        "administrator_hint": "Pick an administrator, or the platform owner, to see their sport complexes.",
+        "place_title": "Pick a complex",
+        "place_hint": "Open a complex to see and manage its courts.",
+        "no_complex": "Courts without a complex",
+        "no_complex_hint": "Registered before complexes existed",
+        "complexes_count": "Complexes: {count}",
+        "courts_count": "Courts: {count}"
+      },
+      "form": {
+        "create_title": "New sport complex",
+        "edit_title": "Edit sport complex",
+        "address": "Address or reference",
+        "address_placeholder": "Main street and cross street, neighborhood, city",
+        "address_hint": "It fills in by itself when you mark the point on the map; you can correct it.",
+        "map_point": "Location on the map",
+        "point_required": "Mark the location of the complex on the map."
+      },
+      "errors": {
+        "in_use": "A complex that still has courts can't be deleted. Delete its courts first.",
+        "name_exists": "A complex with that name already exists.",
+        "coordinates_incomplete": "The location needs both latitude and longitude.",
+        "court_name_exists": "A court with that name already exists in this complex.",
+        "max_length": "It cannot be longer than {max} characters."
+      },
+      "delete": {
+        "complex_warning": "It will no longer be offered when creating courts and its name will be free for another complex. Only an administrator can recover it from the database.",
+        "has_courts": "The complex {name} can't be deleted while it has courts (now: {count}). Delete them first from its list of courts.",
+        "court_warning": "It will no longer be available when scheduling matches. Matches already scheduled in it are not changed.",
+        "blocked_title": "It can’t be deleted"
+      },
+      "messages": {
+        "complex_created": "Complex “{name}” created.",
+        "complex_updated": "Complex “{name}” updated.",
+        "complex_deleted": "Complex “{name}” deleted.",
+        "court_created": "Court “{name}” added."
+      },
+      "courts": {
+        "heading": "Courts",
+        "hint": "The courts of this complex. A court name only needs to be unique within its complex.",
+        "hint_without_complex": "These courts don't belong to any complex. Edit each one to assign it to a complex.",
+        "empty": "This complex has no courts yet. Add the first one.",
+        "no_matches": "No court matches the search.",
+        "create_title": "New court in {name}",
+        "edit_title": "Edit court of {name}",
+        "edit_title_without_complex": "Edit court without a complex",
+        "form_hint": "You can add several in a row: the form is left ready for the next one.",
+        "add": "Add",
+        "name_placeholder": "E.g.: Court 1",
+        "location_placeholder": "E.g.: North side, next to the entrance",
+        "location": "Location in the complex",
+        "complex": "Complex",
+        "keep_without_complex": "Leave it without a complex",
+        "assign_hint": "Once assigned, the court stays in that complex.",
+        "agenda": "Schedule",
+        "count": "Courts: {count}",
+        "complex_without_courts": "No courts"
+      },
+      "agenda": {
+        "title": "Schedule of {name}",
+        "complex": "Complex: {name}",
+        "tab_availability": "Availability",
+        "tab_matches": "Scheduled matches",
+        "day_previous": "Previous day",
+        "day_next": "Next day",
+        "day_pick": "Choose the day",
+        "today": "Today",
+        "opening_hours": "Opening hours: {hours}.",
+        "opening_hours_hint": "They are the same for every court; what is taken comes from the scheduled matches.",
+        "summary_free": "Free stretches: {count} ({duration} in total)",
+        "summary_matches": "Matches: {count}",
+        "free": "Free",
+        "availability_empty": "There are no hours for this day.",
+        "teams_unknown": "Teams not available",
+        "duration_minutes": "{minutes} min",
+        "duration_hours": "{hours} h",
+        "duration_hours_minutes": "{hours} h {minutes} min",
+        "matches_hint": "Matches of this court that start from now on, in any status.",
+        "matches_empty": "This court has no matches scheduled from now on.",
+        "ends_at": "Ends at {time}",
+        "error_availability": "The availability of the court could not be loaded.",
+        "error_matches": "The matches of the court could not be loaded.",
+        "page_title": "Schedule"
+      },
+      "map_picker": {
+        "search_hint": "Search for an address or place, or paste coordinates (lat, lng)",
+        "search": "Search",
+        "map_label": "Map to choose the location",
+        "coordinates": "Coordinates: {coordinates}",
+        "open_external": "Open in OpenStreetMap",
+        "hint_empty": "Search for the address or click the map to place the marker. You can then drag it to fine-tune the exact position.",
+        "hint_adjust": "Drag the marker or click another point to fine-tune the exact position.",
+        "no_results": "That place wasn't found. Try another address or mark the point directly on the map.",
+        "search_failed": "The search isn't available right now. Mark the point directly on the map or try again in a few seconds.",
+        "searching": "Searching…"
+      }
+    },
+    "audit": {
+      "refresh": "Refresh",
+      "search_hint": "Search by record, place, type or author",
+      "hint": "Who created, changed or deleted each record, and when. Of a record that still exists only its last change is kept, and changes made by the platform itself (seeded data or accounts that register on their own) are not listed.",
+      "scope_all": "You see the changes of every organization.",
+      "scope_own": "You see the changes of your organization.",
+      "empty": "There are no changes with a known author yet.",
+      "empty_filtered": "No change matches the filters.",
+      "filters": {
+        "administrator": "Administrator",
+        "all_administrators": "All administrators",
+        "platform_administrator": "The owner's (no organization)",
+        "type": "Record type",
+        "all_types": "All types",
+        "action": "Action",
+        "all_actions": "All actions",
+        "from": "From",
+        "to": "To",
+        "range_inverted": "The “To” date can't be before “From”."
+      },
+      "row": {
+        "by": "By {name}",
+        "actor_deleted": "Deleted account",
+        "no_label": "No name",
+        "organization": "Organization: {name}",
+        "no_organization": "Platform"
+      },
+      "elapsed": {
+        "just_now": "just now",
+        "minutes": "{count} min ago",
+        "hours": "{count} h ago",
+        "days": "{count} d ago"
+      },
+      "actions": {
+        "created": "Created",
+        "updated": "Changed",
+        "deleted": "Deleted"
+      },
+      "entity_types": {
+        "event": "Event",
+        "team_event": "Enrolled team",
+        "team": "Team",
+        "team_member": "Team player",
+        "match": "Match",
+        "match_event": "Goal, card, foul or substitution",
+        "category": "Category",
+        "court": "Court",
+        "sport_complex": "Complex",
+        "holiday": "Break or holiday",
+        "event_format": "Event format",
+        "user": "User",
+        "organization": "Organization"
+      },
+      "kinds": {
+        "goal": "Goal",
+        "assist": "Assist",
+        "yellow_card": "Yellow card",
+        "red_card": "Red card",
+        "foul": "Foul",
+        "substitution": "Substitution"
+      },
+      "errors": {
+        "load": "The audit could not be loaded.",
+        "invalid_entity_type": "The chosen record type doesn't exist.",
+        "invalid_action": "The chosen action doesn't exist.",
+        "invalid_date": "One of the dates is not valid.",
+        "date_range_inverted": "The “To” date can't be before “From”.",
+        "invalid_organization": "The chosen administrator does not exist."
+      }
+    },
+    "settings": {
+      "subtitle": "The rules matches are played and validated by.",
+      "scope": {
+        "platform_defaults": "You are editing the platform's default values: every organization without rules of its own uses them.",
+        "organization_own": "These are your organization's rules.",
+        "organization_inherited": "Your organization uses the platform's rules. When you save, it will have its own."
+      },
+      "sections": {
+        "matches": "Matches",
+        "results": "Results",
+        "disputes": "Disputes"
+      },
+      "rules": {
+        "match_wait_minutes": {
+          "label": "Waiting time before the match",
+          "hint": "Minutes added to the slot of every match: the court stays reserved that much longer, the calendar leaves that margin and the result can only be recorded once it has passed. An existing calendar is updated when it is regenerated."
+        },
+        "max_substitutions": {
+          "label": "Substitutions per team",
+          "hint": "How many substitutions each team may make in a match. The platform refuses one more; 0 means no substitutions are allowed."
+        },
+        "draws_allowed": {
+          "label": "Draws are allowed",
+          "hint": "If you turn it off, a match that is not a knockout cannot end level, unless a penalty shoot-out settles it."
+        },
+        "penalties_enabled": {
+          "label": "Settle by penalties",
+          "hint": "Lets you record the penalty shoot-out of a match that ended level."
+        },
+        "extra_time_minutes": {
+          "label": "Extra time",
+          "hint": "Minutes added to the slot of an elimination that decides a tie (a single match or the second leg), in case there is extra time: the court stays reserved and the result can only be recorded once it has passed. 0 means there is none."
+        },
+        "dispute_window_hours": {
+          "label": "Time to dispute a result",
+          "hint": "Hours, from when the score is recorded, during which a team may dispute it."
+        }
+      },
+      "units": {
+        "minutes": "min",
+        "hours": "h",
+        "substitutions": "substitutions"
+      },
+      "effect": {
+        "enforced": "Enforced",
+        "enforced_hint": "The platform applies it: it refuses what breaks it or adjusts the calendar.",
+        "informative": "Informative",
+        "informative_hint": "It is saved and the teams are told; it does not change the calendar or refuse anything."
+      },
+      "limits_hint": "Between {min} and {max}.",
+      "actions": {
+        "save": "Save changes",
+        "discard": "Discard changes"
+      },
+      "unsaved": "You have unsaved changes.",
+      "messages": {
+        "saved": "Settings saved."
+      },
+      "errors": {
+        "client_title": "Some data is missing or incorrect. Check these fields:",
+        "load": "The settings could not be loaded.",
+        "save": "The settings could not be saved."
+      },
+      "validation": {
+        "required": "is required",
+        "invalid": "is not valid",
+        "integer": "must be a whole number",
+        "min_value": "must be at least {min}",
+        "max_value": "cannot be greater than {max}",
+        "out_of_range": "is outside the allowed range"
+      }
+    },
+    "disputes": {
+      "subtitle": "The results a team disputes: accept the dispute and correct the score, or reject it and explain why.",
+      "actions": {
+        "resolve": "Resolve"
+      },
+      "errors": {
+        "load": "The disputes could not be loaded.",
+        "resolve": "The dispute could not be resolved.",
+        "not_open": "This dispute has already been resolved."
+      },
+      "filters": {
+        "all": "All",
+        "search_placeholder": "Search by team, match, event or reason",
+        "status_label": "Dispute status"
+      },
+      "form": {
+        "fields": {
+          "corrected_score": "Corrected score",
+          "note": "Note",
+          "penalties": "Penalties"
+        }
+      },
+      "messages": {
+        "resolved": "Dispute resolved: {status}."
+      },
+      "resolve": {
+        "title": "Resolve dispute",
+        "decision": "Decision",
+        "accept": "Accept the dispute",
+        "accept_hint": "You can correct the score. A corrected score leaves the result unvalidated.",
+        "reject": "Reject the dispute",
+        "reject_hint": "The score stays as it is. Explain why in the note.",
+        "raised_by": "Dispute by {team}, opened by {name} on {date}.",
+        "use_proposed": "Use the proposed score",
+        "score_box_label": "Corrected score of {team}",
+        "score_hint": "Leave it empty to accept the dispute without changing the score.",
+        "penalties_box_label": "Penalties of {team}",
+        "penalties_hint": "Only if the corrected score is level and penalties are enabled.",
+        "submit_accept": "Accept dispute",
+        "submit_reject": "Reject dispute"
+      },
+      "status": {
+        "open": "Open",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "table": {
+        "empty": "There are no disputes yet.",
+        "empty_status": "There are no disputes with this status.",
+        "no_matches": "No dispute matches “{term}”.",
+        "penalties": "Penalties: {score}",
+        "proposes": "Proposes: {score}",
+        "resolved_by": "Resolved by {name} on {date}",
+        "unknown_team": "Unknown team",
+        "versus": "vs"
+      },
+      "validation": {
+        "required": "is required",
+        "invalid": "is not valid",
+        "integer": "must be a whole number",
+        "min_value": "must be at least {min}",
+        "max_length": "cannot be longer than {max} characters",
+        "note_required": "is required to reject the dispute",
+        "score_incomplete": "must have the score of both teams",
+        "invalid_score": "cannot be negative",
+        "result_before_match_end": "can only be changed once the match is over",
+        "draw_not_allowed": "cannot end level: the rules do not allow draws",
+        "penalties_not_enabled": "cannot be recorded: penalties are not enabled",
+        "penalties_incomplete": "must have the result of both teams",
+        "invalid_penalty_score": "cannot be negative",
+        "penalties_require_level_result": "are only recorded when the score ends level",
+        "penalties_must_decide": "must have a winner"
+      }
+    },
+    "championship": {
+      "champion": "Champion: {team}",
+      "champion_unknown": "Unknown team",
+      "tabs": {
+        "tables": "Standings",
+        "bracket": "Bracket",
+        "rounds": "Matchdays"
+      },
+      "status": {
+        "pending": "Pending",
+        "ready": "Ready",
+        "in_progress": "In progress",
+        "finished": "Finished"
+      },
+      "actions": {
+        "configure_calendar": "Set up calendar",
+        "draw_groups": "Draw groups",
+        "redraw_groups": "Draw again",
+        "generate_league_calendar": "Generate league calendar",
+        "generate_groups_calendar": "Generate group matches",
+        "generate_round": "Generate round {round}",
+        "setup_and_generate": "Set up and generate matches",
+        "view_matches": "View matches"
+      },
+      "next": {
+        "no_format": "This event has no event type with rules. Edit the event and choose one to generate its championship.",
+        "not_enough_teams": "Not enough teams: this event type needs at least {required} and {registered} are registered. Register them from “Teams”.",
+        "needs_even_teams": "The Swiss system needs an even number of teams and {registered} are registered. Add or remove a team from “Teams”.",
+        "generate_calendar_league": "Ready to generate the whole league calendar.",
+        "generate_calendar_groups": "You can draw the groups first (optional: otherwise they are drawn when generating) and then generate the group stage matches.",
+        "generate_round": "Ready to generate round {round}.",
+        "waiting_results": "Matches still without a result: {count}. Record them from “Matches”.",
+        "needs_tiebreak": "Level ties to resolve: {count}. Choose in the bracket which team advances in each one.",
+        "finished": "The championship is over.",
+        "calendar_required": "Before generating matches the calendar must be set up: play days, first match time, duration and break."
+      },
+      "tables": {
+        "title_league": "Standings",
+        "title_group": "Group {group}",
+        "title_swiss": "Swiss system ranking",
+        "advancing_count": "Top {count} advance",
+        "position": "#",
+        "team": "Team",
+        "played": "P",
+        "played_title": "Matches played",
+        "won": "W",
+        "won_title": "Won",
+        "drawn": "D",
+        "drawn_title": "Drawn",
+        "lost": "L",
+        "lost_title": "Lost",
+        "goals_for": "GF",
+        "goals_for_title": "Goals for",
+        "goals_against": "GA",
+        "goals_against_title": "Goals against",
+        "goal_difference": "GD",
+        "goal_difference_title": "Goal difference",
+        "opponents_points": "Buch.",
+        "opponents_points_title": "Opponents’ points (Buchholz)",
+        "points": "Pts",
+        "empty": "There are no teams in this table yet.",
+        "none": "There are no standings yet: they appear once the matches are generated."
+      },
+      "rounds": {
+        "league_unnumbered": "League matches",
+        "league_matchday": "Matchday {round}",
+        "group_matchday": "Group {group} · Matchday {round}",
+        "swiss_round": "Swiss round {round}",
+        "round": "Round {round}",
+        "select": "Round or matchday",
+        "home": "Home",
+        "result": "Result",
+        "away": "Away",
+        "date": "Date and time",
+        "status": "Status",
+        "none": "No matches have been generated yet.",
+        "versus": "vs"
+      },
+      "messages": {
+        "generated": "Matches generated.",
+        "groups_drawn": "Groups drawn.",
+        "advancing_team_set": "Advancing team recorded.",
+        "calendar_saved": "Calendar set up."
+      },
+      "errors": {
+        "load": "The championship could not be loaded.",
+        "generate": "The matches could not be generated.",
+        "draw_groups": "The groups could not be drawn.",
+        "set_advancing_team": "The advancing team could not be recorded."
+      },
+      "refusals": {
+        "no_format": "The event has no event type with rules.",
+        "not_enough_teams": "There are not enough registered teams for this event type.",
+        "generate_calendar": "The calendar could not be generated.",
+        "generate_round": "The round could not be generated.",
+        "waiting_results": "Some matches still have no result: record every result before generating the next round.",
+        "needs_tiebreak": "Some ties ended level: choose which team advances in each before continuing.",
+        "finished": "The championship is already over.",
+        "schedule_config_required": "Set up the calendar first (play days, time, duration and break).",
+        "groups_not_drawn": "The groups must be drawn first.",
+        "groups_already_generated": "The group matches already exist, so the groups can no longer be drawn again.",
+        "format_has_no_groups": "This event's type has no group stage.",
+        "not_an_elimination_match": "The advancing team can only be chosen in an elimination match.",
+        "tie_not_level": "The tie is not level: the score decides which team advances.",
+        "team_not_in_tie": "That team is not in this tie.",
+        "not_the_deciding_match": "It has to be chosen on the last match of the tie (the return leg).",
+        "event_complexes_without_courts": "The complexes of this event have no courts yet. Add them in «Sport complexes and courts» to be able to generate the calendar."
+      },
+      "bracket": {
+        "final": "Final",
+        "semifinals": "Semi-finals",
+        "quarterfinals": "Quarter-finals",
+        "round_of_16": "Round of 16",
+        "round_of": "Round of {teams}",
+        "third_place": "Third place",
+        "winners": "Winners bracket",
+        "losers": "Losers bracket",
+        "grand_final": "Grand final",
+        "to_be_defined": "To be decided",
+        "bye": "Advances directly to the next round",
+        "leg": "Match {leg}",
+        "choose_advancing": "Level on aggregate: which team advances?",
+        "not_started": "The bracket will appear once the ties are generated.",
+        "penalties_result": "({score} on penalties)"
+      },
+      "match_stage": {
+        "league_matchday": "Matchday {round}",
+        "group_matchday": "Group {group} · Matchday {round}",
+        "swiss_round": "Swiss round {round}",
+        "knockout": "Knockout · Round {round}",
+        "knockout_leg": "Knockout · Round {round} · Match {leg}",
+        "third_place": "Third place",
+        "third_place_leg": "Third place · Match {leg}",
+        "winners": "Winners · Round {round}",
+        "winners_leg": "Winners · Round {round} · Match {leg}",
+        "losers": "Losers · Round {round}",
+        "losers_leg": "Losers · Round {round} · Match {leg}",
+        "grand_final": "Grand final",
+        "grand_final_leg": "Grand final · Match {leg}"
+      }
+    },
+    "schedule": {
+      "title": "Automatic calendar",
+      "hint": "The system schedules every pairing (round-robin), one round per play day, never the same team twice on a day, and skips holidays and days off.",
+      "hint_config_only": "Sets how the championship's matches are scheduled: play days, first match time, duration, break and court. Holidays and days off are skipped.",
+      "week_days": {
+        "monday": "Monday",
+        "tuesday": "Tuesday",
+        "wednesday": "Wednesday",
+        "thursday": "Thursday",
+        "friday": "Friday",
+        "saturday": "Saturday",
+        "sunday": "Sunday"
+      },
+      "fields": {
+        "play_days": "Play days",
+        "start_time": "Time of the first match",
+        "match_duration": "Match duration (min)",
+        "break_between_matches": "Break between matches (min)",
+        "court": "Court",
+        "blocked_dates": "Days off for this event only"
+      },
+      "no_court": "No court",
+      "complexes": {
+        "info": "Matches are spread automatically over the {count} courts of {complexes}: they are played at the same time, each on its own court, and never clash with those of other events.",
+        "no_courts": "The complexes of this event have no courts yet. Add them in «Sport complexes and courts» to be able to generate the calendar.",
+        "none_hint": "Want the courts to be shared out automatically? Edit the event and pick the complexes where it is played."
+      },
+      "blocked_dates_hint": "On top of the registered holidays, this event will have no matches on these days.",
+      "summary": "Matches to schedule: {count} (among {teams} teams).",
+      "summary_none": "Every pairing between the registered teams has already been played: there are no new matches to schedule.",
+      "holidays_info": "Holidays and days off that will be skipped: {count}.",
+      "holidays_none": "There are no holidays registered, so matches could fall on one. Register them in “Days off/Holidays” before generating.",
+      "replace_warning": "The pending matches ({count}) will be replaced by a new calendar. Matches already played, in progress or cancelled are kept.",
+      "actions": {
+        "generate": "Generate calendar",
+        "regenerate": "Regenerate calendar",
+        "add_blocked_date": "Add",
+        "remove_blocked_date": "Remove {date}",
+        "save": "Save calendar",
+        "save_and_generate": "Save and generate matches"
+      },
+      "validation": {
+        "play_days_required": "Choose at least one play day",
+        "min_value": "Must be at least {min}",
+        "integer": "Must be a whole number"
+      },
+      "messages": {
+        "generated": "Calendar generated. Matches scheduled: {count}, from {from} to {to}.",
+        "nothing_to_schedule": "There were no matches to schedule: every pairing has already been played.",
+        "beyond_event_end": "The last match falls on {last}, after the end of the event ({end}). Extend the event's end date or add more play days."
+      },
+      "errors": {
+        "generate": "The calendar could not be generated.",
+        "cannot_fit": "Not every match could be placed with those play days and times. Choose more play days, an earlier start time or shorter matches.",
+        "complexes_without_courts": "The complexes of this event have no courts yet. Add them in «Sport complexes and courts» to be able to generate the calendar.",
+        "load": "The calendar settings could not be loaded.",
+        "save": "The calendar could not be saved.",
+        "field_invalid": "The value is not valid."
+      },
+      "pick_time": "Pick a time",
+      "blocked_none": "No days off of its own."
+    },
+    "competition": {
+      "scope_owner": "The whole system, by administrator",
+      "scope_administrator": "Your organization’s data",
+      "updated_at": "Updated at {time}",
+      "refresh": "Refresh",
+      "unnamed_event": "Unnamed event",
+      "unknown_team": "Unknown team",
+      "all_events": "All events",
+      "event_picker_title": "Filter by event",
+      "filter_all": "All",
+      "load_error": "The information could not be loaded. Check your connection and try again.",
+      "progress": {
+        "to_play": "To play",
+        "in_progress": "In progress",
+        "awaiting_result": "Awaiting result",
+        "played": "Played",
+        "on_hold": "On hold",
+        "cancelled": "Cancelled"
+      },
+      "matches": {
+        "search_hint": "Search by team or event",
+        "empty_title": "No matches yet",
+        "empty_hint": "Matches show up here once an event’s calendar is generated or they are created by hand.",
+        "empty_hint_owner": "Each administrator’s matches will show up here, split by administrator.",
+        "group_summary": "Matches: {count}"
+      },
+      "rankings": {
+        "event_picker_title": "Choose an event",
+        "owned_by": "Organization: {name}",
+        "group": "Group {name}",
+        "empty_title": "No events yet",
+        "empty_hint": "Once an event has matches, you will see its standings here.",
+        "empty_hint_owner": "Once an administrator has an event with matches, you will see its standings here.",
+        "load_error": "The standings of this event could not be loaded.",
+        "tab_standings": "Standings",
+        "tab_goals": "Top scorers",
+        "tab_assists": "Assists",
+        "tab_cards": "Cards",
+        "standings_empty_title": "No standings yet",
+        "standings_empty_hint": "This event has no matches played yet, or its format has no standings table.",
+        "leaders_empty_title": "No data yet",
+        "leaders_empty_hint": "They will show up once goals, assists and cards are recorded in the matches."
+      },
+      "reports": {
+        "view_events": "Events",
+        "view_teams": "Teams",
+        "view_users": "Users",
+        "group_summary": "Events: {events} · Matches: {matches}",
+        "empty_title": "There is no data to report yet",
+        "empty_hint": "Reports are built from the events, teams and matches you create.",
+        "empty_hint_owner": "Reports are built from the events, teams and matches of each administrator.",
+        "tile_organizations": "Organizations",
+        "tile_organizations_hint": "Customers with events",
+        "tile_events": "Events",
+        "tile_events_hint": "Active: {count}",
+        "tile_teams": "Registered teams",
+        "tile_teams_hint": "Adding up all events",
+        "tile_matches": "Matches played",
+        "tile_matches_hint": "Played out of those scheduled",
+        "tile_awaiting": "Results to record",
+        "tile_awaiting_hint": "Finished matches with no score",
+        "tile_goals": "Goals",
+        "tile_goals_hint": "Average per match: {average}",
+        "event_teams": "Teams",
+        "event_matches": "Matches",
+        "event_played": "Played",
+        "event_awaiting": "No result",
+        "event_goals": "Goals",
+        "event_average": "Avg.",
+        "total_events": "Total · events: {count}",
+        "teams_load_error": "The teams report could not be loaded.",
+        "teams_empty_title": "There are no teams yet",
+        "teams_empty_hint": "Once you register teams and their matches with a result, you will see here what each one has done.",
+        "teams_empty_hint_owner": "Once the administrators register teams and their matches with a result, you will see here what each one has done.",
+        "teams_search_hint": "Search a team",
+        "teams_group_summary": "Teams: {count}",
+        "teams_total": "Total · teams: {count}",
+        "col_events": "Ev.",
+        "col_events_title": "Events the team is enrolled in",
+        "col_played": "MP",
+        "col_played_title": "Matches played (with a result)",
+        "col_wins": "W",
+        "col_wins_title": "Wins",
+        "col_draws": "D",
+        "col_draws_title": "Draws",
+        "col_losses": "L",
+        "col_losses_title": "Losses",
+        "col_goals_for": "GF",
+        "col_goals_for_title": "Goals for",
+        "col_goals_against": "GA",
+        "col_goals_against_title": "Goals against",
+        "col_goal_difference": "GD",
+        "col_goal_difference_title": "Goal difference",
+        "col_yellow_cards": "YC",
+        "col_yellow_cards_title": "Yellow cards",
+        "col_red_cards": "RC",
+        "col_red_cards_title": "Red cards",
+        "col_fouls": "Fls",
+        "col_fouls_title": "Fouls",
+        "users_load_error": "The users report could not be loaded.",
+        "users_accounts": "Accounts",
+        "users_accounts_hint": "Administrators: {admins} · App users: {appUsers}",
+        "users_accounts_hint_owner": "Owners: {owners} · Administrators: {admins} · App users: {appUsers}",
+        "users_verified": "Verified emails",
+        "users_verified_hint": "Verified: {verified} · Unverified: {unverified}",
+        "users_with_team": "Players with a team",
+        "users_with_team_hint": "Players who play for at least one team",
+        "users_without_team": "Players without a team",
+        "users_without_team_hint": "Registered players who are not on any team",
+        "users_count_with_suspended": "{count} (suspended: {suspended})",
+        "users_suspended": "Suspended accounts",
+        "users_suspended_hint": "Blocked: they cannot sign in, but nothing is deleted. Still counted in «Accounts».",
+        "users_chart_title": "Accounts created per month",
+        "users_chart_summary": "New accounts in the period: {count}",
+        "users_chart_bar": "{month}: {count}",
+        "users_organizations_title": "Accounts per organization",
+        "users_organizations_summary": "From the one with the most accounts to the one with the fewest",
+        "users_organizations_empty": "There are no accounts yet."
+      }
+    },
+    "teams": {
+      "search_hint": "Search by name or category",
+      "category_picker": "Category",
+      "category_all": "All categories",
+      "empty_title": "No teams yet",
+      "empty_subtitle": "Create the first one to enroll it in your events and invite its players.",
+      "no_category": "No category",
+      "no_status": "No status",
+      "delete_warning": "It will no longer appear in the panel or the app, and its name will be free for another team. Its event registrations and players are not changed. Only an administrator can recover it from the database.",
+      "actions": {
+        "players": "Players",
+        "stats": "Statistics",
+        "join_code": "Code"
+      },
+      "form": {
+        "create_title": "New team",
+        "edit_title": "Edit team",
+        "logo": "Logo",
+        "logo_hint": "Address of an image (https://…). Leave it empty if the team has no logo; when editing, clearing it removes the logo.",
+        "category": "Category",
+        "no_category_option": "No category",
+        "no_categories_hint": "There are no categories yet.",
+        "status": "Status"
+      },
+      "errors": {
+        "name_exists": "Another team already has that name.",
+        "category_not_found": "The category does not exist or was deleted.",
+        "invalid_status": "It is not a valid status.",
+        "team_inactive": "The team is inactive and receives no new enrollments, invitations or players. Activate it with “Edit” to use it again.",
+        "invalid_url": "It must be a web address starting with http:// or https://."
+      },
+      "eligibility": {
+        "gender_not_allowed": "The player's gender is not the one this team's category asks for.",
+        "gender_required": "The player has not given their gender yet and this team's category asks for it.",
+        "birth_date_required": "The player has not given their birth date yet and this team's category asks for an age.",
+        "too_young": "The player is younger than the minimum age of this team's category.",
+        "too_old": "The player is older than the maximum age of this team's category.",
+        "unknown": "The player does not meet what this team's category asks for."
+      },
+      "players": {
+        "title": "Players of {name}",
+        "empty_title": "This team has no players yet",
+        "empty_subtitle": "Invite the first one by email: they join the team once they accept the invitation.",
+        "load_error": "The players could not be loaded.",
+        "how_it_works": "How it works",
+        "badge_captain": "Captain",
+        "badge_team_admin": "Team administrator",
+        "badge_not_eligible": "Does not meet the category",
+        "actions": {
+          "designate_captain": "Make captain",
+          "remove_captain": "Remove captaincy",
+          "designate_team_admin": "Make team administrator",
+          "remove_team_admin": "Remove administration",
+          "activate": "Activate",
+          "deactivate": "Deactivate",
+          "remove": "Remove from team"
+        },
+        "hints": {
+          "captain": "Each team has a single captain: designating another one replaces the previous one. Players see the badge in the app.",
+          "team_admin": "A team administrator can see and change, from the app, the code to join their team, but is not an administrator of the platform. A team can have several.",
+          "status": "The status belongs to the player, not to the team: if they play for several teams, it changes in all of them. An inactive player stays on the roster."
+        },
+        "errors": {
+          "captain": "The captain could not be changed. Please try again.",
+          "team_admin": "The team administrator could not be changed. Try again.",
+          "status": "The player’s status could not be changed. Please try again.",
+          "remove": "The player could not be removed from the team. Please try again."
+        },
+        "messages": {
+          "updated": "Roster updated.",
+          "removed": "{player} left “{team}”."
+        },
+        "remove": {
+          "title": "Remove from team",
+          "confirm": "Remove {player} from “{team}”?",
+          "warning": "They will no longer be part of the team; what they already recorded in matches is kept. To come back they will have to accept an invitation or use the team code.",
+          "warning_captain": "They are the captain: the team will be left without one. They will no longer be part of the team; what they already recorded in matches is kept. To come back they will have to accept an invitation or use the team code.",
+          "confirm_button": "Remove from team"
+        },
+        "add": {
+          "title": "Add player",
+          "hint": "Enter the email the player registered with in the app. We will email them an invitation and they join the team only if they accept it. If they are not registered yet, you can invite them to register.",
+          "email_label": "Player email",
+          "email_placeholder": "player@email.com",
+          "email_invalid": "Enter a valid email.",
+          "search": "Search",
+          "invite": "Send invitation",
+          "not_found": "No player is registered with the email {email}.",
+          "not_found_hint": "You can send an invitation to register in the app; they will join this team once they do.",
+          "team_inactive": "The team is inactive and receives no new players. Activate it with “Edit” in the teams list to be able to invite.",
+          "invited_player": "Invitation sent to “{name}”. They will join “{team}” once they accept it in the app.",
+          "invited": "Invitation sent to {email}.",
+          "errors": {
+            "search": "The player could not be looked up.",
+            "invite": "The invitation could not be sent."
+          },
+          "membership": {
+            "in_this_team": "Already belongs to this team.",
+            "in_another_team": "Currently in “{team}”; if they accept the invitation, they will leave that team and join this one.",
+            "in_another_organization_team": "Already registered and playing for a team of another organization; if they accept the invitation, they will stay in that team and also play for this one.",
+            "in_other_organization_named": "Currently plays for “{teams}”, of another organization; if they accept the invitation, they will stay in that team and also play for this one.",
+            "without_team": "Has no team yet."
+          }
+        }
+      },
+      "join_code": {
+        "title": "Code of “{name}”",
+        "hint": "Share this code with your players: they type it in the app (Teams → “Join with a code”) and join the team without waiting for an invitation.",
+        "none": "This team does not accept codes yet. Generate one so players can join from the app.",
+        "copy": "Copy code",
+        "copied": "Code copied.",
+        "generate": "Generate code",
+        "regenerate": "Generate a new one",
+        "disable": "Disable",
+        "replace_warning": "If you generate a new one or disable it, the previous code stops working. Whoever already joined stays in the team.",
+        "load_error": "The team code could not be loaded.",
+        "change_error": "The code could not be changed. Only an administrator or whoever created the team can do it.",
+        "team_inactive": "The team is inactive: a new code cannot be generated. You can still turn off the one it has. Activate the team with “Edit” to admit players again."
+      },
+      "stats": {
+        "title": "Statistics of {name}",
+        "tabs": {
+          "summary": "Summary",
+          "matches": "Matches",
+          "players": "Players"
+        },
+        "errors": {
+          "load": "The team statistics could not be loaded.",
+          "matches": "The match history could not be loaded.",
+          "players": "The player ranking could not be loaded."
+        },
+        "figures": {
+          "events_enrolled": "Events enrolled",
+          "matches_played": "Matches played",
+          "wins": "Wins",
+          "draws": "Draws",
+          "losses": "Losses",
+          "goals_for": "Goals for",
+          "goals_against": "Goals against",
+          "goal_difference": "Goal difference",
+          "yellow_cards": "Yellow cards",
+          "red_cards": "Red cards",
+          "fouls": "Fouls"
+        },
+        "summary": {
+          "no_activity": "This team has no matches with a result yet: its figures will start counting when the first one is recorded.",
+          "hint": "Counts the matches with a result of every event. Cards and fouls come from the timeline recorded in each match."
+        },
+        "matches": {
+          "empty": "This team has no matches yet.",
+          "unknown_opponent": "Unknown opponent",
+          "no_event": "No event",
+          "side": {
+            "home": "Home",
+            "away": "Away"
+          },
+          "result": {
+            "win": "Win",
+            "draw": "Draw",
+            "loss": "Loss"
+          },
+          "status": {
+            "scheduled": "Scheduled",
+            "in_progress": "In progress",
+            "finished": "Finished",
+            "completed": "Completed",
+            "cancelled": "Cancelled",
+            "postponed": "Postponed",
+            "suspended": "Suspended",
+            "rescheduled": "Rescheduled"
+          }
+        },
+        "metrics": {
+          "matches_played": "Matches",
+          "goals": "Goals",
+          "assists": "Assists",
+          "yellow_cards": "Yellow",
+          "red_cards": "Red",
+          "fouls": "Fouls"
+        },
+        "players": {
+          "sort_by": "Sort by",
+          "compare_hint": "Tick up to {max} players to compare them side by side.",
+          "compare_player": "Compare {name}",
+          "pick_another": "Tick another player to start the comparison.",
+          "comparison_title": "Comparison",
+          "clear_comparison": "Clear comparison",
+          "comparison_hint": "In green, the best figure of each row: the highest for goals, assists and matches; the lowest for cards and fouls.",
+          "empty": "This team has no players or recorded events yet.",
+          "left_team": "No longer on the team",
+          "unknown_player": "Unnamed player",
+          "matches_hint": "A player's matches are the ones their team played with a result (the platform does not record when they joined). For someone who left the team, only the matches where they have goals, assists, cards or fouls count."
+        }
+      }
+    },
+    "roles": {
+      "subtitle": "The roles the accounts of the platform can have. Here they are created and renamed, and the permissions of each one are written; which menu options each role sees is decided in “Menu by role”.",
+      "search_hint": "Search by name or description…",
+      "create": "New role",
+      "protected_hint": "It is a role of the platform: the platform needs it and it cannot be deleted.",
+      "created_on": "Created: {date}",
+      "empty": {
+        "title": "There are no roles yet.",
+        "subtitle": "Create the first role so you can give it to an account."
+      },
+      "kinds": {
+        "platform_owner": "Owner",
+        "administrator": "Customers’ administrator"
+      },
+      "messages": {
+        "created": "Role “{name}” created. It does not see any menu option yet: choose which ones in “Menu by role”.",
+        "updated": "Role “{name}” updated.",
+        "deleted": "Role “{name}” deleted."
+      },
+      "errors": {
+        "load": "The roles could not be loaded.",
+        "delete": "The role could not be deleted.",
+        "permissions_unavailable": "The permissions could not be loaded: the roles are shown without their number of permissions and their permissions cannot be edited for now.",
+        "name_exists": "A role with that name already exists."
+      },
+      "form": {
+        "create_title": "New role",
+        "edit_title": "Edit role",
+        "name_hint": "A new role does not see any menu option until you give it some in “Menu by role”. The name can be changed whenever you want: the platform does not rely on it."
+      },
+      "delete": {
+        "warning": "Before deleting it, change the role of the accounts that have it: deleting it does not take it away from anyone and those accounts could be left with an empty menu."
+      },
+      "permissions": {
+        "action": "Permissions",
+        "count": "Permissions: {count}",
+        "title": "Permissions of {name}",
+        "hint": "Permissions are names that describe what the role can do. For now they do not change by themselves what an account sees or can use: that is decided in “Menu by role”.",
+        "add": {
+          "label": "New permission",
+          "placeholder": "For example: Record results",
+          "button": "Add"
+        },
+        "validation": {
+          "too_long": "The permission cannot be longer than {max} characters.",
+          "duplicate": "This role already has a permission with that name."
+        },
+        "empty": "This role has no permissions yet.",
+        "rename": {
+          "label": "New name of the permission"
+        },
+        "actions": {
+          "rename": "Rename",
+          "delete": "Remove",
+          "save": "Save"
+        },
+        "delete": {
+          "confirm": "Remove the permission “{name}” from this role?",
+          "warning": "It is removed from the role’s list; the accounts that have the role do not change."
+        },
+        "errors": {
+          "add": "The permission could not be added. Please try again.",
+          "rename": "The permission could not be renamed. Please try again.",
+          "delete": "The permission could not be removed. Please try again."
+        },
+        "close": "Close"
+      },
+      "menu_editor": {
+        "always_visible": "The platform owner always sees this option.",
+        "not_available": "This option is only available to the platform owner.",
+        "group_nothing_to_switch": "This group has no options that can be changed."
+      }
+    },
+    "event": {
+      "matches": {
+        "groups": {
+          "all": "All",
+          "to_record": "Awaiting result",
+          "to_play": "To play",
+          "played": "Played",
+          "postponed": "Postponed",
+          "cancelled": "Cancelled"
+        },
+        "errors": {
+          "result_before_match_end": "A result can only be recorded after the match ends.",
+          "match_already_started": "The details of a match that has started cannot be changed.",
+          "draw_not_allowed": "This organization does not allow draws.",
+          "penalties_not_enabled": "This organization does not allow tied matches to be decided by penalties.",
+          "penalties_incomplete": "Enter the penalty scores for both teams.",
+          "invalid_penalty_score": "The penalty score is invalid.",
+          "penalties_require_level_result": "Penalty scores can only be recorded when the match is tied.",
+          "penalties_must_decide": "The penalties must determine a winner.",
+          "not_the_creator": "Only the event creator or an administrator can change this.",
+          "load": "Could not load the matches."
+        },
+        "events": {
+          "player_questions": {
+            "goal": "Who scored the goal?",
+            "assist": "Who made the assist?",
+            "yellow_card": "Who received the yellow card?",
+            "red_card": "Who received the red card?",
+            "foul": "Who committed the foul?",
+            "substitution_in": "Who is coming on?"
+          },
+          "submit": {
+            "goal": "Record goal",
+            "assist": "Record assist",
+            "yellow_card": "Record yellow card",
+            "red_card": "Record red card",
+            "foul": "Record foul",
+            "substitution": "Record substitution"
+          },
+          "errors": {
+            "invalid_event_type": "The match event type is invalid.",
+            "team_not_in_match": "This team is not playing in the match.",
+            "player_not_in_team": "This player is not on the selected team.",
+            "replaced_player_required": "Select the player leaving the match.",
+            "replaced_player_same": "The incoming and outgoing players must be different.",
+            "substitution_limit": "The team has reached the substitution limit.",
+            "category_gender_not_allowed": "The player's gender does not meet the category requirements.",
+            "category_gender_required": "The player's profile must include their gender for this category.",
+            "category_birth_date_required": "The player's profile must include their birth date for this category.",
+            "category_too_young": "The player is below the minimum age for this category.",
+            "category_too_old": "The player exceeds the maximum age for this category.",
+            "load": "Could not load the match events.",
+            "players": "Could not load the team roster."
+          }
+        },
+        "actions": {
+          "edit": "Edit",
+          "change_status": "Change status",
+          "events": "Match events",
+          "postpone": "Postpone",
+          "suspend": "Suspend",
+          "reschedule": "Reschedule",
+          "delete": "Delete"
+        },
+        "stage": {
+          "league_matchday": "Matchday {round}",
+          "group_matchday": "Group {group} · Matchday {round}",
+          "swiss_round": "Swiss round {round}",
+          "knockout": "Knockout · Round {round}",
+          "knockout_leg": "Knockout · Round {round} · Leg {leg}",
+          "third_place": "Third-place match",
+          "third_place_leg": "Third-place match · Leg {leg}",
+          "winners": "Winners bracket · Round {round}",
+          "winners_leg": "Winners bracket · Round {round} · Leg {leg}",
+          "losers": "Losers bracket · Round {round}",
+          "losers_leg": "Losers bracket · Round {round} · Leg {leg}",
+          "grand_final": "Grand final",
+          "grand_final_leg": "Grand final · Leg {leg}"
+        }
+      }
+    },
+    "role": {
+      "menus": {
+        "errors": {
+          "owner_only_menu": "This option is reserved for the platform owner.",
+          "owner_menu_required": "The platform owner's menu must keep this option."
+        }
+      }
+    },
+    "events": {
+      "search_hint": "Search by name, description or type",
+      "empty_title": "You have no events yet",
+      "empty_subtitle": "Create the first one to register teams, schedule matches and keep the standings.",
+      "empty_action": "Create my first event",
+      "unnamed": "Unnamed",
+      "no_status": "No status",
+      "no_type": "No type",
+      "browse": {
+        "root": "All events",
+        "creator_title": "Who created the event?",
+        "creator_hint": "Pick an organization, or the owner, to see their events.",
+        "platform_owner": "Platform owner",
+        "platform_owner_hint": "Events that don't belong to any organization",
+        "type_title": "What type of event is it?",
+        "type_hint": "Pick the event type to see its events.",
+        "figures_events": "Events: {count}",
+        "figures_active": "Running: {count}",
+        "figures_awaiting": "Results to record: {count}",
+        "back_to": "Back to “{name}”"
+      },
+      "card": {
+        "public": "Public in the app",
+        "dates_none": "No dates set",
+        "players_range": "{range} players per team",
+        "players_none": "No limit of players per team",
+        "progress": "Event progress",
+        "matches_played": "{played} of {total} matches played",
+        "no_matches_yet": "No matches yet",
+        "teams_count": "Teams: {count}",
+        "next_match": "Next match: {when}",
+        "band_finished": "Event finished",
+        "band_cancelled": "Event cancelled"
+      },
+      "actions": {
+        "teams": "Teams",
+        "matches": "Matches",
+        "championship": "Championship",
+        "share_summary": "Share summary"
+      },
+      "status": {
+        "upcoming": "Upcoming",
+        "active": "Active",
+        "finished": "Finished",
+        "cancelled": "Cancelled"
+      },
+      "timeline": {
+        "starts": "Starts {when}",
+        "ends": "Ends {when}",
+        "ended": "Ended {when}",
+        "when_today": "today",
+        "when_tomorrow": "tomorrow",
+        "when_yesterday": "yesterday",
+        "when_in_days": "in {count} days",
+        "when_days_ago": "{count} days ago",
+        "when_in_months": "in {count} months",
+        "when_months_ago": "{count} months ago",
+        "when_in_years": "in {count} years",
+        "when_years_ago": "{count} years ago"
+      },
+      "form": {
+        "create_title": "New event",
+        "edit_title": "Edit event",
+        "name": "Name",
+        "description": "Description",
+        "event_type": "Event type",
+        "select_format": "Pick an event type",
+        "format_group_no_rules": "No rules defined",
+        "no_formats_hint": "There are no event types available. Create them in “Event formats”.",
+        "status": "Status",
+        "status_auto_hint": "The status (upcoming, active or finished) is worked out from the dates.",
+        "status_suggestion": "According to the dates, the event is: {status}.",
+        "status_suggestion_apply": "Use this status",
+        "start_date": "Start date",
+        "end_date": "End date",
+        "pick_date": "Pick a date",
+        "min_players": "Minimum players per team",
+        "max_players": "Maximum players per team",
+        "players_hint": "Optional. Leave empty if the event sets no limits.",
+        "is_public": "Public event",
+        "is_public_hint": "Any player in the app sees a public event, with its teams, matches and tables, even from another organization. If you don't tick it, only the players of your organization see it.",
+        "venues_title": "Where it is played",
+        "venues_hint": "Optional. The automatic calendar spreads the matches over the courts of the complexes you tick.",
+        "venue_courts": "Courts: {count}",
+        "venue_no_courts": "No courts",
+        "venues_none": "There are no sports complexes yet. Create them in “Complexes and courts”.",
+        "description_locked_hint": "The description can only be set when the event is created.",
+        "field_rejected": "{field}: {reason}",
+        "validation": {
+          "end_before_start": "It can't be before the start date",
+          "max_below_min": "It can't be lower than the minimum",
+          "min_value": "It must be at least {min}",
+          "integer": "It must be a whole number"
+        }
+      },
+      "delete": {
+        "warning": "It will stop appearing in the panel and in the app."
+      },
+      "errors": {
+        "format_locked": "The event type can't be changed because its championship already has generated matches.",
+        "sport_complex_not_found": "One of the chosen complexes no longer exists. Remove it from the list and save again.",
+        "team_inactive": "The team is inactive and can't be registered. Activate it from “Teams”.",
+        "not_the_creator": "Only whoever created the event, or an administrator, can change it."
+      },
+      "report": {
+        "field": "Field",
+        "value": "Value",
+        "event": "Event",
+        "description": "Description",
+        "status": "Status",
+        "format": "Format",
+        "start_date": "Start date",
+        "end_date": "End date",
+        "players_per_team": "Players per team",
+        "registered_teams": "Registered teams",
+        "matches": "Matches",
+        "teams_title": "Registered teams",
+        "matches_title": "Matches",
+        "col_date": "Date and time",
+        "col_home": "Home",
+        "col_score": "Score",
+        "col_away": "Away",
+        "col_status": "Status",
+        "share_subject": "Summary: {name}",
+        "share_error": "The summary couldn't be shared. Try again."
+      },
+      "teams": {
+        "registered_title": "Registered teams: {count}",
+        "empty": "This event has no registered teams yet.",
+        "need_more": "Register at least {min} teams to schedule matches ({missing} missing).",
+        "add_title": "Add teams to the event",
+        "search_hint": "Search team",
+        "no_teams": "There are no teams yet. Create them in the “Teams” section.",
+        "all_registered": "All teams already take part in this event.",
+        "no_matches": "No team matches the search.",
+        "add_all": "Add all ({count})",
+        "only_inactive_left": "Only inactive teams are left; activate them from “Teams” to register them.",
+        "inactive_hint": "Inactive teams that can't be registered: {count}",
+        "add": "Add",
+        "remove": "Remove",
+        "remove_confirm_title": "Remove team?",
+        "remove_confirm": "Are you sure you want to remove “{team}” from the event?",
+        "remove_warning": "Matches it already has scheduled in this event are not deleted: delete them from “Matches” if they won't be played.",
+        "added": "“{team}” was added to the event.",
+        "removed": "“{team}” was removed from the event.",
+        "added_many": "Teams added: {count}.",
+        "error_add": "The team couldn't be added.",
+        "error_remove": "The team couldn't be removed.",
+        "error_add_many": "Teams added before the error: {count}. {reason}"
+      },
+      "workspace": {
+        "next_step": "Next step:",
+        "tab_count": "{name} ({count})",
+        "tab_count_pending": "{name} ({count} · {pending} to record)"
+      },
+      "next_step": {
+        "register_teams_label": "Register teams",
+        "register_teams_reason": "Teams are missing: {teams} registered and at least {min} are needed.",
+        "generate_calendar_label": "Generate calendar",
+        "generate_calendar_reason": "There are registered teams. The matches still need to be scheduled.",
+        "record_results_label": "Record results",
+        "record_results_reason": "Matches waiting for their result: {count}",
+        "continue_championship_label": "View championship",
+        "continue_championship_reason": "All generated matches have been played. Check the table or generate the next phase."
+      }
+    },
+    "event_formats": {
+      "search_hint": "Search by name or description…",
+      "empty_title": "There are no formats yet.",
+      "empty_subtitle": "Create one to define how your events are played: league, knockout, groups…",
+      "no_rules": "No rules defined",
+      "platform_format": "Platform",
+      "platform_locked": "It is a platform format: only the owner can change it.",
+      "form": {
+        "create_title": "New format",
+        "edit_title": "Edit format",
+        "without_rules_notice": "This format was created before rules existed. Choose its structure and review the rules to complete it.",
+        "round_trip_hint": "Each pair of teams plays twice, once at home and once away.",
+        "knockout_round_trip_hint": "Each tie is decided over two matches (home and away) instead of one.",
+        "tiebreakers_hint": "If two teams are level on points, the first criterion that separates them decides, in this order.",
+        "tiebreakers_empty": "No criteria: ties on points are not broken.",
+        "swiss_rounds_hint": "How many rounds each team plays; everyone plays the same number.",
+        "playoff_teams_hint": "The best teams in the table go to the knockout rounds; 2, 4, 8 or 16 is usual.",
+        "grand_final_reset_hint": "If the team coming from the losers’ bracket wins the final, a second final is played, because it has not lost twice yet.",
+        "add_tiebreaker": "Add criterion",
+        "fields": {
+          "name": "Name",
+          "description": "Description",
+          "structure": "Structure",
+          "round_trip": "Home and away",
+          "points_for_win": "Points for a win",
+          "points_for_draw": "Points for a draw",
+          "points_for_loss": "Points for a loss",
+          "tiebreakers": "Tie-breakers",
+          "group_count": "Number of groups",
+          "teams_advancing_per_group": "Advancing per group",
+          "knockout_round_trip": "Knockout rounds home and away",
+          "third_place_match": "Third-place match",
+          "swiss_rounds": "Number of rounds",
+          "playoff_teams": "Teams that reach the playoffs",
+          "grand_final_reset": "Final rematch"
+        },
+        "sections": {
+          "groups": "Groups",
+          "points_table": "Standings table",
+          "points_table_in_groups": "Standings table of each group",
+          "knockout": "Knockout rounds",
+          "swiss": "Swiss system"
+        }
+      },
+      "structures": {
+        "round_robin": "League (round robin)",
+        "swiss": "Swiss system",
+        "knockout": "Knockout",
+        "double_elimination": "Double elimination",
+        "groups_knockout": "Groups + knockout",
+        "league_knockout": "League + playoffs",
+        "swiss_knockout": "Swiss system + playoffs"
+      },
+      "structure_hints": {
+        "round_robin": "Every team plays every other team and the standings table decides the champion.",
+        "swiss": "A fixed number of rounds; in each one teams with similar points meet, never twice.",
+        "knockout": "The loser is eliminated; winners move on round by round until the final.",
+        "double_elimination": "A team is out after two defeats: the loser drops to a losers’ bracket and can still reach the final.",
+        "groups_knockout": "Teams first play in groups with a standings table, then the best move on to knockout rounds.",
+        "league_knockout": "A league with a standings table comes first, then the best teams move on to knockout playoffs.",
+        "swiss_knockout": "The Swiss rounds come first, then the best teams move on to knockout playoffs."
+      },
+      "tiebreakers": {
+        "goal_difference": "Goal difference",
+        "goals_for": "Goals scored",
+        "wins": "Matches won",
+        "head_to_head": "Head to head",
+        "opponents_points": "Opponents’ points (Buchholz)"
+      },
+      "tiebreaker_actions": {
+        "move_earlier": "Move {name} up in priority",
+        "move_later": "Move {name} down in priority",
+        "remove": "Remove {name}"
+      },
+      "summary": {
+        "groups": "Groups: {count} · Advancing per group: {advancing}",
+        "round_trip": "Home and away",
+        "single_leg": "Single leg",
+        "points": "Win {win} · Draw {draw} · Loss {loss}",
+        "knockout_round_trip": "Knockout rounds home and away",
+        "knockout_single_leg": "Knockout rounds in a single match",
+        "third_place": "With third-place match",
+        "swiss_rounds": "Swiss rounds: {count}",
+        "playoff_teams": "Teams in the playoffs: {count}",
+        "grand_final_reset": "With a rematch in the final"
+      },
+      "delete_warning": "It will no longer be available when creating or editing events. It can only be deleted if no event uses it.",
+      "errors": {
+        "name_exists": "Another format with that name already exists.",
+        "in_use": "The format can't be deleted because some events use it. Change the format of those events first.",
+        "rule_required": "A rule this format needs is missing.",
+        "points_order": "It must satisfy win ≥ draw ≥ loss, and win > loss.",
+        "tiebreakers_duplicated": "It cannot repeat tiebreaker criteria.",
+        "number_range": "It must be between {min} and {max}."
+      }
+    },
+    "holidays": {
+      "search_hint": "Search by name…",
+      "hint": "The automatic calendar schedules no matches on these days. Add the holidays and any other day or range of days on which you do not want to play (for example, a break).",
+      "filters": {
+        "all": "All",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "recurring": "Repeat every year"
+      },
+      "empty_title": "No breaks or holidays yet",
+      "empty_subtitle": "There are no days off or holidays yet. Add the days on which no matches should be played.",
+      "repeats_yearly": "Every year",
+      "repeats_once": "Once",
+      "past": "Past",
+      "days_count": "Days: {count}",
+      "form": {
+        "create_title": "New day off/holiday",
+        "edit_title": "Edit day off/holiday",
+        "name_placeholder": "E.g. Christmas or Winter break",
+        "recurring_hint": "It applies on the same dates every year (for example, Christmas). Leave it unchecked for a one-off break.",
+        "end_date_hint": "Optional. Leave it empty for a single day.",
+        "clear_end_date": "Remove the end date",
+        "fields": {
+          "name": "Name",
+          "date": "Start date",
+          "end_date": "End date",
+          "recurring": "Repeats every year"
+        }
+      },
+      "delete_warning": "Matches can be scheduled on those days again. Matches that are already scheduled are not moved: generate the event's calendar again to relocate them.",
+      "errors": {
+        "date_exists": "It overlaps days that are already registered as a break or holiday.",
+        "end_before_start": "The end date cannot be before the start date.",
+        "range_too_long": "The end date cannot be more than a year after the start date."
+      }
+    },
+    "organizations": {
+      "subtitle": "The platform's customers (a league, a stadium, a sports complex). Each organization only sees and manages its own data.",
+      "search_hint": "Search by name or description…",
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "no_status": "No status",
+      "created_on": "Created: {date}",
+      "empty_title": "No organizations yet",
+      "empty_subtitle": "Create the first one to add a client; then create its administrator from “Users”.",
+      "created_next_step": "Organization “{name}” created. The next step is to create its administrator.",
+      "form": {
+        "create_title": "New organization",
+        "edit_title": "Edit organization",
+        "status_hint": "A suspended organization can't sign in to the panel; none of its data is touched.",
+        "fields": {
+          "name": "Name",
+          "description": "Description",
+          "status": "Status"
+        }
+      },
+      "delete_warning": "It can only be deleted if it has no active users, events or teams. To cut off its access without deleting it, suspend it instead.",
+      "errors": {
+        "name_exists": "Another organization with that name already exists.",
+        "invalid_status": "The status is not valid.",
+        "in_use": "The organization can't be deleted because it still has users, events or teams. Delete them first, or suspend the organization to cut off its access."
+      }
+    }
   }
 }

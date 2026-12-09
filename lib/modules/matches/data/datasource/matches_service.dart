@@ -33,4 +33,34 @@ class MatchesService {
     matches.sort((a, b) => a.matchDate.compareTo(b.matchDate));
     return matches;
   }
+
+  // Lo que sigue lo usa el administrador (el jugador solo lee partidos). Cada operación responde con el partido ya
+  // cambiado, así quien llama actualiza su lista sin volver a leerla.
+
+  /// Crea un partido (nace programado, sin estado ni marcador).
+  Future<MatchModel> create(Map<String, dynamic> request) async {
+    final response = await _client.post(ApiEndpoints.matches, data: request);
+    return MatchModel.fromJson(ResponseParser.toMap(response.data));
+  }
+
+  /// Cambia un partido. El backend ignora lo que va en null: solo viaja lo que se quiere cambiar.
+  Future<MatchModel> update(String id, Map<String, dynamic> request) async {
+    final response = await _client.put(ApiEndpoints.matchById(id), data: request);
+    return MatchModel.fromJson(ResponseParser.toMap(response.data));
+  }
+
+  Future<MatchModel> postpone(String id) async =>
+      MatchModel.fromJson(ResponseParser.toMap((await _client.patch(ApiEndpoints.matchPostpone(id))).data));
+
+  Future<MatchModel> suspend(String id) async =>
+      MatchModel.fromJson(ResponseParser.toMap((await _client.patch(ApiEndpoints.matchSuspend(id))).data));
+
+  /// Da fecha nueva a un partido aplazado o suspendido y lo deja reprogramado.
+  Future<MatchModel> reschedule(String id, DateTime newDate) async {
+    final response = await _client.patch(ApiEndpoints.matchReschedule(id), data: {'newDate': DateFormatters.apiDateTime(newDate)});
+    return MatchModel.fromJson(ResponseParser.toMap(response.data));
+  }
+
+  /// Borrado lógico: el partido deja de listarse.
+  Future<void> delete(String id) => _client.delete(ApiEndpoints.matchById(id));
 }

@@ -14,6 +14,9 @@ class PlayerTeam {
   /// Si es el capitán de ESTE equipo (lo designa el administrador; hay uno por equipo).
   final bool isCaptain;
 
+  /// Si administra ESTE equipo (puede ver y cambiar su código; no es administrador de la plataforma). Puede haber varios.
+  final bool isTeamAdmin;
+
   /// Falso cuando el jugador no cumple lo que pide la categoría del equipo (género, edad): sigue en la plantilla pero no
   /// puede jugar. Lo calcula el backend (la edad cambia cada día), la app solo lo muestra.
   final bool eligibleForCategory;
@@ -26,6 +29,7 @@ class PlayerTeam {
     required this.teamName,
     this.organizationId,
     this.isCaptain = false,
+    this.isTeamAdmin = false,
     this.eligibleForCategory = true,
     this.categoryIneligibility,
   });
@@ -40,6 +44,7 @@ class PlayerTeam {
       teamName: reader.requiredString('teamName'),
       organizationId: reader.optionalString('organizationId'),
       isCaptain: reader.flag('isCaptain'),
+      isTeamAdmin: reader.flag('isTeamAdmin'),
       // Un backend anterior no lo manda: sin dato, el jugador puede jugar.
       eligibleForCategory: json['eligibleForCategory'] != false,
       categoryIneligibility: CategoryEligibilityIssue.fromCode(reader.optionalString('categoryIneligibility')),
@@ -51,6 +56,7 @@ class PlayerTeam {
         'teamName': teamName,
         if (organizationId != null) 'organizationId': organizationId,
         if (isCaptain) 'isCaptain': isCaptain,
+        if (isTeamAdmin) 'isTeamAdmin': isTeamAdmin,
         if (!eligibleForCategory) 'eligibleForCategory': false,
         if (categoryIneligibility != null) 'categoryIneligibility': categoryIneligibility!.code,
       };
@@ -77,6 +83,13 @@ class PlayerModel {
   /// El capitán del equipo de [teamId] (lo designa el administrador; hay uno por equipo).
   final bool isCaptain;
 
+  /// Si administra el equipo de [teamId] (no es lo mismo que ser administrador de la plataforma).
+  final bool isTeamAdmin;
+
+  /// Solo en la búsqueda por correo de un administrador: el jugador juega en un equipo de OTRA organización, que el
+  /// backend no le deja ver (por eso [teamId] y [teamName] vienen vacíos).
+  final bool inTeamOfAnotherOrganization;
+
   /// Todos los equipos en los que juega, el último al que entró primero. Vacío si el backend no los manda.
   final List<PlayerTeam> teams;
 
@@ -93,6 +106,8 @@ class PlayerModel {
     this.teamId,
     this.teamName,
     this.isCaptain = false,
+    this.isTeamAdmin = false,
+    this.inTeamOfAnotherOrganization = false,
     this.teams = const [],
   });
 
@@ -124,6 +139,8 @@ class PlayerModel {
       teamId: reader.optionalString('teamId'),
       teamName: reader.optionalString('teamName'),
       isCaptain: reader.flag('isCaptain'),
+      isTeamAdmin: reader.flag('isTeamAdmin'),
+      inTeamOfAnotherOrganization: reader.flag('inTeamOfAnotherOrganization'),
       teams: reader.list('teams', PlayerTeam.fromJson),
     );
   }
@@ -141,6 +158,8 @@ class PlayerModel {
         if (teamId != null) 'teamId': teamId,
         if (teamName != null) 'teamName': teamName,
         if (isCaptain) 'isCaptain': isCaptain,
+        if (isTeamAdmin) 'isTeamAdmin': isTeamAdmin,
+        if (inTeamOfAnotherOrganization) 'inTeamOfAnotherOrganization': inTeamOfAnotherOrganization,
         if (teams.isNotEmpty) 'teams': teams.map((team) => team.toJson()).toList(),
       };
 
@@ -157,6 +176,8 @@ class PlayerModel {
     String? teamId,
     String? teamName,
     bool? isCaptain,
+    bool? isTeamAdmin,
+    bool? inTeamOfAnotherOrganization,
     List<PlayerTeam>? teams,
   }) =>
       PlayerModel(
@@ -172,6 +193,8 @@ class PlayerModel {
         teamId: teamId ?? this.teamId,
         teamName: teamName ?? this.teamName,
         isCaptain: isCaptain ?? this.isCaptain,
+        isTeamAdmin: isTeamAdmin ?? this.isTeamAdmin,
+        inTeamOfAnotherOrganization: inTeamOfAnotherOrganization ?? this.inTeamOfAnotherOrganization,
         teams: teams ?? this.teams,
       );
 }
