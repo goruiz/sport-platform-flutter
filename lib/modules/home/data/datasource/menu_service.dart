@@ -8,9 +8,14 @@ class MenuResult {
   final List<MenuItemModel> navItems;
   final List<MenuItemModel> menuItems;
 
+  /// El menú completo, con las opciones de la barra inferior incluidas y sus grupos. Quien administra no usa la barra del
+  /// backend (esa es del jugador) y necesita todas sus pantallas.
+  final List<MenuItemModel> allItems;
+
   const MenuResult({
     required this.navItems,
     required this.menuItems,
+    this.allItems = const [],
   });
 }
 
@@ -47,7 +52,9 @@ class MenuService {
         .toList()
       ..sort((a, b) => a.order.compareTo(b.order));
 
-    return MenuResult(navItems: navItems, menuItems: menuItems);
+    final allItems = [...all]..sort((a, b) => a.order.compareTo(b.order));
+
+    return MenuResult(navItems: navItems, menuItems: menuItems, allItems: allItems);
   }
 
   static List<MenuItemModel> _flatten(List<MenuItemModel> items) => [

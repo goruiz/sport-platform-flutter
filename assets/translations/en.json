@@ -954,7 +954,9 @@
       "change_password": "Change password",
       "language": "Language",
       "log_out": "Log out",
-      "menu_label": "Account options"
+      "open_menu": "Open the menu",
+      "tab_home": "Home",
+      "tab_menu": "Menu"
     },
     "common": {
       "save": "Save",

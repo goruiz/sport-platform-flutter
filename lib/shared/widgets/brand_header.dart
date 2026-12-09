@@ -11,6 +11,7 @@ enum BrandHeaderVariant {
   home(AppSizes.heroBottomHome, AppSizes.heroOverlapHome),
   match(AppSizes.heroBottomMatch, AppSizes.heroOverlapMatch),
   compact(AppSizes.heroBottomCompact, 0),
+  bar(AppSizes.heroBottomBar, 0),
   panel(AppSizes.heroBottomPanel, AppSizes.heroOverlapPanel);
 
   /// El relleno de abajo.

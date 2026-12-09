@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/modules/menu_item_model.dart';
 import 'package:sport_platform/core/routes/app_route_factory.dart';
+import 'package:sport_platform/core/services/user_session.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
@@ -13,6 +14,7 @@ import 'package:sport_platform/modules/admin/home/data/admin_dashboard_service.d
 import 'package:sport_platform/modules/admin/home/domain/admin_dashboard_data.dart';
 import 'package:sport_platform/modules/admin/home/domain/admin_dashboard_summary.dart';
 import 'package:sport_platform/modules/admin/home/domain/admin_menu_sections.dart';
+import 'package:sport_platform/modules/admin/home/domain/admin_role_label.dart';
 import 'package:sport_platform/modules/admin/holidays/data/models/holiday_model.dart';
 import 'package:sport_platform/modules/admin/home/presentation/widgets/admin_menu_section.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
@@ -24,10 +26,15 @@ class AdminDashboardPage extends StatefulWidget {
   final List<MenuItemModel> menuItems;
   final AdminDashboardService? service;
 
+  /// Dentro del inicio del administrador: sin su propia barra (la pone el inicio, con el menú lateral) y con el saludo
+  /// arriba. Como pantalla suelta, abierta desde el menú, lleva su barra y no saluda.
+  final bool embedded;
+
   const AdminDashboardPage({
     super.key,
     this.menuItems = const [],
     this.service,
+    this.embedded = false,
   });
 
   @override
@@ -72,6 +79,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    if (widget.embedded) return _buildBody(context, palette);
     return Scaffold(
       appBar: AppBar(
         title: Text(LocaleKeys.admin_dashboard_title.tr()),
@@ -118,7 +126,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Intro(loadedAt: _loadedAt),
+                    _Intro(
+                      loadedAt: _loadedAt,
+                      showGreeting: widget.embedded,
+                      onRefresh: widget.embedded && !_isLoading ? _load : null,
+                    ),
                     if (_loadError != null) ...[
                       const SizedBox(height: AppSpacing.lg),
                       _RefreshError(onRetry: _load),
@@ -158,27 +170,68 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 }
 
 class _Intro extends StatelessWidget {
+  static const double _nameSize = 34;
+
   final DateTime loadedAt;
 
-  const _Intro({required this.loadedAt});
+  /// Quién es la persona y con qué rol gestiona, sobre el subtítulo (solo en el inicio).
+  final bool showGreeting;
+
+  /// Vuelve a leer los datos; null no muestra el botón (la pantalla suelta ya lo tiene en su barra).
+  final VoidCallback? onRefresh;
+
+  const _Intro({
+    required this.loadedAt,
+    this.showGreeting = false,
+    this.onRefresh,
+  });
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final user = UserSession.current;
     final localizedDate = DateFormat.yMMMMEEEEd(
       context.locale.toString(),
     ).format(loadedAt);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (showGreeting) ...[
+          Text(
+            adminRoleLabelKey(user).tr(),
+            style: AppTextStyles.bodyLarge.copyWith(color: palette.ink2),
+          ),
+          Text(
+            adminDisplayName(user),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.pageTitle.copyWith(
+              color: palette.ink,
+              fontSize: _nameSize,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
         Text(
           LocaleKeys.admin_dashboard_subtitle.tr(),
           style: AppTextStyles.bodyLarge.copyWith(color: palette.ink2),
         ),
         const SizedBox(height: AppSpacing.xs),
-        Text(
-          LocaleKeys.admin_dashboard_updated_at.tr(args: [localizedDate]),
-          style: AppTextStyles.caption.copyWith(color: palette.ink3),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                LocaleKeys.admin_dashboard_updated_at.tr(args: [localizedDate]),
+                style: AppTextStyles.caption.copyWith(color: palette.ink3),
+              ),
+            ),
+            if (onRefresh != null)
+              IconButton(
+                tooltip: LocaleKeys.common_retry.tr(),
+                onPressed: onRefresh,
+                icon: const Icon(Icons.refresh),
+              ),
+          ],
         ),
       ],
     );

@@ -117,6 +117,9 @@ class AppSizes {
   static const double heroBottomHome = 88;
   static const double heroBottomMatch = 48;
   static const double heroBottomCompact = 26;
+
+  /// La barra superior de una pantalla con menú lateral: solo el botón y el título, sin saludo debajo.
+  static const double heroBottomBar = 14;
   static const double heroBottomPanel = 64;
 
   /// Avatares de los líderes de un torneo: el del podio (el primero, más grande), el de las filas de la lista y la insignia con

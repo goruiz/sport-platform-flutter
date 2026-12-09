@@ -954,7 +954,9 @@
       "change_password": "Changer le mot de passe",
       "language": "Langue",
       "log_out": "Se déconnecter",
-      "menu_label": "Options du compte"
+      "open_menu": "Ouvrir le menu",
+      "tab_home": "Accueil",
+      "tab_menu": "Menu"
     },
     "common": {
       "save": "Enregistrer",

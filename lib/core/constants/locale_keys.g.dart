@@ -879,7 +879,9 @@ abstract class  LocaleKeys {
   static const admin_home_change_password = 'admin.home.change_password';
   static const admin_home_language = 'admin.home.language';
   static const admin_home_log_out = 'admin.home.log_out';
-  static const admin_home_menu_label = 'admin.home.menu_label';
+  static const admin_home_open_menu = 'admin.home.open_menu';
+  static const admin_home_tab_home = 'admin.home.tab_home';
+  static const admin_home_tab_menu = 'admin.home.tab_menu';
   static const admin_home = 'admin.home';
   static const admin_common_save = 'admin.common.save';
   static const admin_common_saving = 'admin.common.saving';

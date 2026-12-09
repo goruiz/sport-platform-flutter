@@ -34,6 +34,7 @@ class _HomePageState extends State<HomePage> {
 
   List<MenuItemModel> _navItems = [];
   List<MenuItemModel> _menuItems = [];
+  List<MenuItemModel> _allMenuItems = [];
   bool _isLoadingMenu = true;
   bool _menuError = false;
 
@@ -64,6 +65,7 @@ class _HomePageState extends State<HomePage> {
       setState(() {
         _navItems = result.navItems;
         _menuItems = result.menuItems;
+        _allMenuItems = result.allItems;
       });
     } catch (error, stackTrace) {
       AppLogger.error('_HomePageState._loadMenu', error, stackTrace);
@@ -84,6 +86,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildTabBody() {
+    if (_isAdministrator) return _buildAdminBody();
     if (_navItems.isEmpty && _isLoadingMenu) return const Center(child: CircularProgressIndicator());
     if (_navItems.isEmpty && _menuError) {
       return ErrorRetry(message: LocaleKeys.home_menu_error.tr(), onRetry: _loadMenu);
@@ -100,10 +103,15 @@ class _HomePageState extends State<HomePage> {
     return AppRouteFactory.tabForItem(_navItems[safeIndex]);
   }
 
+  /// Quien administra no usa las pestañas del backend (son del jugador): abre en su dashboard, con su propia barra y su menú
+  /// lateral con todas sus pantallas. El dashboard se ve aunque el menú cargue o falle.
+  Widget _buildAdminBody() {
+    final hasNoAccess = !_isLoadingMenu && !_menuError && _allMenuItems.isEmpty;
+    if (hasNoAccess) return HomeNoAccessState(onLogOut: () => confirmAndLogOut(context));
+    return AdminHomeTab(menuItems: _allMenuItems, isLoadingMenu: _isLoadingMenu, menuError: _menuError, onRetryMenu: _loadMenu);
+  }
+
   Widget _buildHomeTab() {
-    if (_isAdministrator) {
-      return AdminHomeTab(menuItems: _menuItems, isLoadingMenu: _isLoadingMenu, menuError: _menuError, onRetryMenu: _loadMenu);
-    }
     return HomeTab(
       menuItems: _menuItems,
       isLoadingMenu: _isLoadingMenu,
@@ -129,6 +137,7 @@ class _HomePageState extends State<HomePage> {
 
   /// Con menos de dos destinos no hay entre qué elegir y la barra no se dibuja.
   Widget _buildBottomBar() {
+    if (_isAdministrator) return const SizedBox.shrink();
     if (_navItems.length < 2) return const SizedBox.shrink();
     return AppBottomBar(
       selectedIndex: _currentIndex.clamp(0, _navItems.length - 1),
