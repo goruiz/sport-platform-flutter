@@ -18,7 +18,7 @@ Future<void> _pumpApp(WidgetTester tester) async {
         path: 'assets/translations',
         fallbackLocale: const Locale('es'),
         startLocale: const Locale('es'),
-        child: const SportsPlatform(),
+        child: const DeRebote(),
       ),
     );
     for (var attempt = 0; attempt < 50 && find.byType(Navigator).evaluate().isEmpty; attempt++) {

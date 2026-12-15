@@ -42,13 +42,13 @@ void main() async {
       fallbackLocale: LocaleStorage.defaultLocale,
       // El idioma que el usuario eligió la última vez (español si nunca eligió).
       startLocale: startLocale,
-      child: const SportsPlatform(),
+      child: const DeRebote(),
     ),
   );
 }
 
-class SportsPlatform extends StatelessWidget {
-  const SportsPlatform({super.key});
+class DeRebote extends StatelessWidget {
+  const DeRebote({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,5 @@
 ================================================================================
-  GUÍA DEL SISTEMA DE MENÚ — Plataforma Deportiva
+  GUÍA DEL SISTEMA DE MENÚ — De Rebote
 ================================================================================
 
 ARQUITECTURA GENERAL

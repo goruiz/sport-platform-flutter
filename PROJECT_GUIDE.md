@@ -40,7 +40,7 @@ Los módulos siguen, cuando están desarrollados, `data/` (datasources, modelos,
 
 ## 3. Arranque, composición y navegación
 
-1. `lib/main.dart` inicializa Flutter y `EasyLocalization`, llama a `setupServiceLocator()` y `registerModules()`, y monta `SportsPlatform`.
+1. `lib/main.dart` inicializa Flutter y `EasyLocalization`, llama a `setupServiceLocator()` y `registerModules()`, y monta `DeRebote`.
 2. `MaterialApp` usa `AppNavigator.key`, `AppTheme.sportsPlatform` y los delegates/locales de Easy Localization.
 3. `_AppRouter` comprueba `AuthStorage.hasToken()`. Si hay token, restaura `UserSession` y abre `HomePage`; de lo contrario muestra `LoginPage`. No comprueba localmente la expiración del JWT.
 4. `HomePage` solicita `GET /menu/for-current-user`. El backend filtra el árbol según los roles. `MenuService` clasifica elementos con `navOrder > 0` para la barra inferior y los restantes para acciones rápidas. El árbol puede incluir submenús.

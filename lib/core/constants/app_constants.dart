@@ -4,7 +4,7 @@
 /// Se leen con `.value`, que ya trae su tipo: `AppConstants.listPageSize.value` es un `int`. Como `.value` no es una
 /// constante de compilación, no sirve dentro de un `const` ni como valor por defecto de un parámetro.
 enum AppConstants<T extends Object> {
-  appName<String>('Sports Platform'),
+  appName<String>('De Rebote'),
   appVersion<String>('1.0.0'),
 
   // La política de contraseñas del backend (PasswordPolicy): si cambia allá, cambia aquí.
