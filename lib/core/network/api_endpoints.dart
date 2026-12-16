@@ -26,6 +26,17 @@ class ApiEndpoints {
   static String categoryById(String id) => '/categories/$id';
   static const String organizations = '/organizations';
 
+  // Planes y pagos de los organizadores («Mi plan») y del propietario («Pagos y planes»)
+  static const String billingMe = '/billing/me';
+  static const String billingMyPayments = '/billing/me/payments';
+  static const String billingPlans = '/billing/plans';
+  static String billingPlan(String planCode) => '/billing/plans/$planCode';
+  static const String billingOrganizations = '/billing/organizations';
+  static const String billingPayments = '/billing/payments';
+  static String billingAccessOverride(String organizationId) => '/billing/organizations/$organizationId/access-override';
+  static String billingManualPayments(String organizationId) => '/billing/organizations/$organizationId/manual-payments';
+  static String billingCoverageAdjustments(String organizationId) => '/billing/organizations/$organizationId/coverage-adjustments';
+
   // Teams
   static const String teams = '/teams';
   static String teamById(String id) => '/teams/$id';

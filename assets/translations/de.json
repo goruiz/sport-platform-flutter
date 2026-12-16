@@ -461,7 +461,11 @@
       "teams_description": "Dein Team und die anderen Teams des Wettbewerbs",
       "courts_description": "Wo die Spiele stattfinden",
       "sport_complexes": "Sportanlagen und Plätze",
-      "sport_complexes_description": "Wo die Veranstaltungen Ihres Teams stattfinden: ihre Anlagen und Plätze"
+      "sport_complexes_description": "Wo die Veranstaltungen Ihres Teams stattfinden: ihre Anlagen und Plätze",
+      "billing": "Zahlungen und Tarife",
+      "billing_description": "Tarife, Zahlungen und manuelle Änderungen jeder Organisation",
+      "my_plan": "Mein Tarif",
+      "my_plan_description": "Dein Tarif, die verbleibende Zeit und deine Zahlungen"
     },
     "leagues": {
       "title": "Ligen",
@@ -2468,6 +2472,261 @@
         "name_exists": "Es gibt bereits eine andere Organisation mit diesem Namen.",
         "invalid_status": "Der Status ist ungültig.",
         "in_use": "Die Organisation kann nicht gelöscht werden, da sie noch Benutzer, Veranstaltungen oder Teams hat. Löschen Sie diese zuerst oder setzen Sie die Organisation auf „Gesperrt“, um ihren Zugang zu unterbinden."
+      }
+    },
+    "billing": {
+      "plan": {
+        "free": "Kostenlos",
+        "pro": "Pro",
+        "basic": "Basis",
+        "league": "Liga"
+      },
+      "state": {
+        "trial": "Kostenlose Testphase",
+        "active": "Tarif aktiv",
+        "grace": "Kulanztage",
+        "free": "Kostenlos",
+        "forced_pro": "Pro (manuell)",
+        "forced_free": "Kostenlos (manuell)"
+      },
+      "errors": {
+        "no_organization": "Dein Konto gehört zu keiner Organisation.",
+        "note_required": "Schreibe eine Notiz mit dem Grund.",
+        "days_out_of_range": "Gib eine Anzahl Tage ungleich 0 ein (bis zu 365 in beide Richtungen).",
+        "invalid_override": "Diese manuelle Änderung ist nicht gültig.",
+        "invalid_status": "Dieser Status ist nicht gültig.",
+        "invalid_plan": "Dieser Tarif existiert nicht.",
+        "price_out_of_range": "Gib einen Preis größer als 0 ein.",
+        "period_out_of_range": "Gib zwischen 1 und 366 Tage ein.",
+        "invalid_currency": "Die Währung besteht aus 3 Buchstaben, zum Beispiel USD.",
+        "unknown_feature": "Dieses Limit existiert nicht.",
+        "limit_out_of_range": "Ein Limit muss eine Zahl zwischen 1 und 100000 sein.",
+        "feature_duplicated": "Ein Limit ist doppelt.",
+        "invalid_payment_method": "Diese Zahlungsart ist nicht gültig.",
+        "amount_out_of_range": "Gib einen Betrag größer als 0 ein.",
+        "until_out_of_range": "Wähle einen gültigen Tag: bei einer Verlängerung nach dem bereits abgedeckten (bei einem Tarifwechsel darf es derselbe sein) und höchstens zwei Jahre ab heute.",
+        "unknown_capability": "Dieser Tarifbestandteil existiert nicht.",
+        "unknown_term": "Dieser Zeitraum existiert nicht.",
+        "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt."
+      },
+      "payments": {
+        "organization": "Organisation",
+        "date": "Datum",
+        "amount": "Betrag",
+        "paid_on": "Bezahlt am",
+        "provider": "Methode",
+        "period": "Zeitraum",
+        "plan": "Tarif"
+      },
+      "subscriptions": {
+        "organization": "Organisation",
+        "plan": "Tarif",
+        "state": "Status",
+        "covered_until": "Tarif bis",
+        "last_payment": "Letzte Zahlung",
+        "actions": "Aktionen",
+        "manage": "Verwalten"
+      },
+      "manage": {
+        "title": "Tarif von {name} verwalten",
+        "note": "Notiz",
+        "note_placeholder": "Grund der Änderung",
+        "adjust_title": "Datum korrigieren (erweitert)",
+        "adjust_hint": "Falls du dich beim Datum geirrt hast: Eine positive Zahl addiert Tage Abdeckung, eine negative zieht sie ab (bis zu {max}). Die Notiz ist Pflicht.",
+        "days": "Tage",
+        "apply_adjustment": "Tage anwenden",
+        "close": "Schließen",
+        "errors": {
+          "adjust": "Die Tage konnten nicht angewendet werden.",
+          "payment": "Der Tarif konnte nicht aktiviert werden.",
+          "free": "Wechsel auf Kostenlos nicht möglich."
+        },
+        "payment_method": "Zahlungsart",
+        "payment_amount": "Erhaltener Betrag ({currency})",
+        "payment_note": "Notiz (optional)",
+        "payment_note_placeholder": "Belegnummer, wer das Bargeld übergeben hat…",
+        "current_title": "Aktueller Tarif",
+        "override_note": "Notiz: {note}",
+        "forced_pro_notice": "Dieser kostenpflichtige Tarif wurde von Hand ohne Enddatum gesetzt und endet daher nicht von selbst. Aktiviere ihn mit einem Datum, damit er von selbst endet.",
+        "choose_plan": "Welchen Tarif bekommt sie?",
+        "until": "Tarif bis (letzter Tag)",
+        "shortcuts_label": "Zum Datum addieren:",
+        "shortcut": "+{period}",
+        "shortcut_with_price": "{label} · {price}",
+        "courtesy_hint": "Kostenlos: ohne Betrag.",
+        "courtesy_note": "Grund der Kulanz (Pflicht)",
+        "courtesy_note_placeholder": "Warum der Tarif kostenlos gewährt wird…",
+        "preview": "Sie hat den Tarif bis zum {date} ({when}). Danach fällt sie von selbst auf Kostenlos zurück; nichts wird gelöscht.",
+        "preview_grace": "Sie hat den Tarif bis zum {date} ({when}). Danach hat sie {grace} Kulanz und fällt von selbst auf Kostenlos zurück; nichts wird gelöscht.",
+        "free_hint": "Sie wechselt ab heute auf Kostenlos und bleibt dort, bis du einen Tarif mit einem Datum aktivierst. Nichts wird gelöscht: Sie kann nur nicht mehr anlegen, als der Tarif Kostenlos erlaubt.",
+        "apply_free": "Jetzt auf Kostenlos wechseln",
+        "history_title": "Letzte Zahlungen dieser Organisation",
+        "history_all": "Alle anzeigen",
+        "history_empty": "Noch keine Zahlungen.",
+        "plan_hint": "Wähle den letzten Tag des Tarifs {plan}. Am Tag danach fällt sie von selbst auf Kostenlos zurück, ohne dass etwas gelöscht wird. Es wird im Zahlungsverlauf festgehalten, auch bei einer Kulanz.",
+        "apply_plan": "{plan} aktivieren"
+      },
+      "confirm": {
+        "activate": {
+          "message": "Den Tarif {plan} für {organization} bis zum {date} aktivieren?",
+          "detail": "Eine Zahlung von {amount} ({method}) wird im Verlauf erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
+          "detail_courtesy": "Es wird als Kulanz ohne Kosten erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
+          "confirm": "Ja, Tarif aktivieren"
+        },
+        "free": {
+          "message": "{organization} jetzt auf den kostenlosen Tarif umstellen?",
+          "detail": "Sie verliert ihren bezahlten Tarif ab heute und bleibt bei Kostenlos, bis du einen mit einem Datum aktivierst. Nichts wird gelöscht: Sie kann nur nicht mehr erstellen, als Kostenlos erlaubt.",
+          "confirm": "Ja, auf Kostenlos umstellen"
+        },
+        "adjust": {
+          "message_add": "{days} Abdeckung zu {organization} hinzufügen?",
+          "message_remove": "{days} Abdeckung von {organization} entfernen?",
+          "detail": "Das ist eine manuelle Korrektur: Sie wird mit deiner Notiz erfasst.",
+          "confirm": "Ja, anwenden"
+        },
+        "plan_edit": {
+          "message": "Die Änderungen am Tarif {plan} speichern?",
+          "detail": "Was du änderst, gilt sofort für alle Organisationen. Bereits getätigte Zahlungen behalten ihren Betrag.",
+          "confirm": "Ja, Änderungen speichern"
+        }
+      },
+      "my_plan": {
+        "title": "Mein Tarif",
+        "subtitle": "Dein Tarif, die verbleibende Zeit und deine Zahlungen",
+        "current_plan": "Aktueller Tarif",
+        "grace_notice": "Dein Tarif ist abgelaufen. Du behältst ihn bis zum {date}; zahle, um nicht auf Kostenlos zurückzufallen.",
+        "covered_until": "Abgedeckt bis",
+        "days_left": "Verbleibende Tage",
+        "unlimited": "Unbegrenzt",
+        "renewal_hint": "Wenn du vor Ablauf zahlst, werden die Tage zu den verbleibenden addiert.",
+        "forced_hint": "Dein Tarif wurde vom Plattformadministrator festgelegt, du musst nichts zahlen.",
+        "payments_title": "Meine Zahlungen",
+        "payments_empty": "Du hast noch keine Zahlungen.",
+        "errors": {
+          "load": "Dein Tarif konnte nicht gelesen werden."
+        },
+        "trial_notice": "Du bist in deiner kostenlosen Testphase: Alles ist bis zum {date} enthalten. Danach wechselst du in den kostenlosen Tarif, es sei denn, du zahlst einen Tarif.",
+        "how_to_pay_title": "So wechselst du den Tarif oder verlängerst",
+        "how_to_pay": "Die Zahlung erfolgt direkt beim Administrator der Plattform, per Überweisung oder bar; der Preis jedes Tarifs steht unten. Sobald er sie erhalten hat, aktiviert er deinen Tarif und du siehst hier deine Tage."
+      },
+      "overview": {
+        "title": "Zahlungen und Tarife",
+        "subtitle": "Der Tarif jeder Organisation, bis wann sie ihn hat, und alle Zahlungen; du entscheidest, wann er aktiviert wird",
+        "refresh": "Aktualisieren",
+        "organizations_title": "Organisationen",
+        "search_label": "Organisation suchen",
+        "search_placeholder": "Organisation suchen…",
+        "plan_filter_label": "Nach Tarif filtern",
+        "all_plans": "Alle",
+        "organizations_empty": "Keine passenden Organisationen.",
+        "payments_title": "Zahlungen",
+        "payments_empty": "Keine Zahlungen anzuzeigen.",
+        "errors": {
+          "load": "Die Organisationen konnten nicht gelesen werden.",
+          "load_plans": "Die Tarife konnten nicht gelesen werden."
+        },
+        "plans_title": "Tarife",
+        "plans_hint": "Was Organisatoren unter «Mein Tarif» sehen. Was du hier änderst, gilt sofort für alle Organisationen.",
+        "expiring_soon": "Läuft bald ab",
+        "expiring_soon_hint": "Bezahlter Tarif, der in {days} Tagen oder weniger endet oder bereits abgelaufen ist und in Kulanztagen liegt",
+        "payment_organization_label": "Zahlungen nach Organisation filtern",
+        "all_payment_organizations": "Alle Organisationen",
+        "refresh_failed": "Aktualisieren war nicht möglich."
+      },
+      "plans": {
+        "title": "Was jeder Tarif enthält",
+        "free_price": "Kostenlos",
+        "per_period": "für {period}",
+        "current": "Dein Tarif",
+        "unlimited": "Unbegrenzt",
+        "rules": "Jede neue Organisation startet mit {trial} kostenloser Testphase mit allem inklusive. Läuft dein Tarif ab, hast du {grace} Kulanz, bevor du in den kostenlosen Tarif wechselst. Nichts wird gelöscht: Du kannst nur nicht mehr erstellen, als der kostenlose Tarif erlaubt.",
+        "rules_no_trial": "Jede neue Organisation startet im kostenlosen Tarif. Läuft dein bezahlter Tarif ab, hast du {grace} Kulanz, bevor du zum kostenlosen Tarif zurückkehrst. Nichts wird gelöscht: Du kannst nur nicht mehr erstellen, als der kostenlose Tarif erlaubt.",
+        "edit": "Tarif bearbeiten",
+        "included": "Enthalten",
+        "not_included": "Nicht enthalten",
+        "term_line": "{term} ({duration}): {price}",
+        "term_line_saving": "{term} ({duration}): {price} · {percent} % sparen",
+        "section_terms": "Preise nach Laufzeit",
+        "section_limits": "Limits",
+        "section_includes": "Enthält"
+      },
+      "terms": {
+        "quarterly": "Vierteljährlich",
+        "semiannual": "Halbjährlich",
+        "annual": "Jährlich",
+        "duration": "{months} Monate"
+      },
+      "plan_features": {
+        "max_active_events": "Aktive Events",
+        "max_teams_per_event": "Teams pro Event",
+        "max_sport_complexes": "Sportanlagen",
+        "max_administrators": "Administratoren"
+      },
+      "plan_edit": {
+        "title": "Tarif {plan} bearbeiten",
+        "texts_title": "Was angezeigt wird",
+        "texts_hint": "Wenn du Name oder Beschreibung leer lässt, werden die Standardtexte angezeigt.",
+        "name": "Name",
+        "description": "Beschreibung",
+        "price_title": "Preis",
+        "price": "Preis pro Zahlung",
+        "currency": "Währung (3 Buchstaben)",
+        "period_days": "Tage, die eine Zahlung abdeckt",
+        "terms_title": "Preis nach Zeitraum",
+        "terms_hint": "Biete einen Sonderpreis für alle, die mehrere Monate auf einmal zahlen. Lässt du einen Zeitraum leer, gibt es kein Angebot: Er kostet den üblichen Preis mal seine Monate.",
+        "term_price": "{term} ({duration})",
+        "term_equivalent": "Entspricht {monthly} pro Monat",
+        "term_equivalent_saving": "Entspricht {monthly} pro Monat · {percent} % sparen",
+        "limits_title": "Limits",
+        "limits_hint": "Hake die Limits dieses Tarifs an und gib ihren Wert ein. Ein Limit ohne Haken ist unbegrenzt.",
+        "save": "Tarif speichern",
+        "errors": {
+          "save": "Der Tarif konnte nicht gespeichert werden."
+        },
+        "capabilities_title": "Was enthalten ist",
+        "capabilities_hint": "Hake an, was dieser Tarif enthält. Was ohne Haken bleibt, steht den Organisationen mit diesem Tarif nicht zur Verfügung.",
+        "limit_value": "Wert"
+      },
+      "payment_method": {
+        "manual_transfer": "Überweisung",
+        "manual_cash": "Bargeld",
+        "simulated": "Simuliert",
+        "payphone": "Payphone",
+        "manual_courtesy": "Kulanz (kostenlos)"
+      },
+      "expiry": {
+        "ends": "Endet {when}",
+        "grace": "Endete {when} · in Kulanztagen",
+        "ended": "Endete {when}",
+        "no_end_date": "Ohne Enddatum (manuell)",
+        "none": "Kein Datum zu verfolgen"
+      },
+      "plan_capabilities": {
+        "advanced_formats": "Alle Event-Formate",
+        "advanced_formats_hint": "Gruppen, Schweizer System, doppelte Eliminierung und Playoffs. Ohne dies nur Liga und K.-o.-System.",
+        "export_reports": "PDF- und Excel-Berichte",
+        "export_reports_hint": "Die Berichte eines Events als PDF und als Excel herunterladen."
+      },
+      "usage": {
+        "title": "Nutzung deines Tarifs",
+        "hint": "Was du hast, im Vergleich zu dem, was dein Tarif abdeckt. Wenn du ein Limit überschreitest, bleiben die ältesten Elemente erhalten und der Rest wird gesperrt.",
+        "used_of": "{used} von {limit}",
+        "unlimited": "{used} (unbegrenzt)",
+        "locked": "{count} gesperrt",
+        "within_plan": "Im Tarif"
+      },
+      "duration": {
+        "day_one": "{count} Tag",
+        "day_other": "{count} Tage",
+        "month_one": "{count} Monat",
+        "month_other": "{count} Monate"
+      },
+      "relative": {
+        "today": "heute",
+        "tomorrow": "morgen",
+        "yesterday": "gestern",
+        "in_days": "in {count} Tagen",
+        "days_ago": "vor {count} Tagen"
       }
     }
   },

@@ -60,6 +60,14 @@ class JsonReader {
     return value.whereType<Map<String, dynamic>>().map(parse).whereType<T>().toList();
   }
 
+  /// Una lista de textos (por ejemplo, los códigos de lo que incluye un plan). Si falta se toma como vacía.
+  List<String> stringList(String field) {
+    final value = _json[field];
+    if (value == null) return const [];
+    if (value is! List) throw _problem(field, 'no es una lista');
+    return value.map((item) => item.toString()).toList();
+  }
+
   /// Un objeto anidado, o null si falta.
   JsonReader? optionalObject(String field, {String? resource}) {
     final value = _json[field];

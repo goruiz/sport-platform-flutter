@@ -24,4 +24,6 @@ class ModuleUrls {
   static const audit         = '/audit';
   static const settings      = '/settings';
   static const disputes      = '/disputes';
+  static const billing       = '/billing';
+  static const myPlan        = '/my-plan';
 }

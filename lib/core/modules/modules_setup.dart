@@ -2,6 +2,8 @@ import 'package:sport_platform/core/modules/module_registry.dart';
 import 'package:sport_platform/core/modules/module_urls.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
 import 'package:sport_platform/modules/admin/audit/presentation/pages/admin_audit_page.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/pages/billing_page.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/pages/my_plan_page.dart';
 import 'package:sport_platform/modules/admin/categories/presentation/pages/categories_page.dart';
 import 'package:sport_platform/modules/admin/competition/presentation/pages/admin_matches_page.dart';
 import 'package:sport_platform/modules/admin/competition/presentation/pages/admin_rankings_page.dart';
@@ -128,6 +130,14 @@ void registerModules() {
   ModuleRegistry.registerPlatformOwner(
     ModuleUrls.menus,
     (item) => MenusPage(item: item),
+  );
+  ModuleRegistry.registerPlatformOwner(
+    ModuleUrls.billing,
+    (item) => BillingPage(item: item),
+  );
+  ModuleRegistry.registerAdmin(
+    ModuleUrls.myPlan,
+    (item) => MyPlanPage(item: item),
   );
   ModuleRegistry.registerPlatformOwner(
     ModuleUrls.roleMenus,

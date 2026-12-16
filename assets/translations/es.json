@@ -461,7 +461,11 @@
       "teams_description": "Tu equipo y los demás equipos de la competición",
       "courts_description": "Dónde se juegan los partidos",
       "sport_complexes": "Complejos y canchas",
-      "sport_complexes_description": "Dónde se juegan los eventos de tu equipo: sus complejos y canchas"
+      "sport_complexes_description": "Dónde se juegan los eventos de tu equipo: sus complejos y canchas",
+      "billing": "Pagos y planes",
+      "billing_description": "Planes, pagos y cambios manuales de cada organización",
+      "my_plan": "Mi plan",
+      "my_plan_description": "Tu plan, cuánto te queda y tus pagos"
     },
     "leagues": {
       "title": "Ligas",
@@ -2468,6 +2472,261 @@
         "name_exists": "Ya existe otra organización con ese nombre.",
         "invalid_status": "El estado no es válido.",
         "in_use": "No se puede eliminar la organización porque todavía tiene usuarios, eventos o equipos. Elimínalos primero, o suspende la organización para cortarle el acceso."
+      }
+    },
+    "billing": {
+      "plan": {
+        "free": "Gratis",
+        "pro": "Pro",
+        "basic": "Básico",
+        "league": "Liga"
+      },
+      "state": {
+        "trial": "Prueba gratis",
+        "active": "Plan activo",
+        "grace": "Días de gracia",
+        "free": "Gratis",
+        "forced_pro": "Pro (manual)",
+        "forced_free": "Gratis (manual)"
+      },
+      "errors": {
+        "no_organization": "Tu cuenta no pertenece a una organización.",
+        "note_required": "Escribe una nota con el motivo.",
+        "days_out_of_range": "Escribe un número de días distinto de 0 (hasta 365 en más o en menos).",
+        "invalid_override": "Ese cambio manual no es válido.",
+        "invalid_status": "Ese estado no es válido.",
+        "invalid_plan": "Ese plan no existe.",
+        "price_out_of_range": "Escribe un precio mayor que 0.",
+        "period_out_of_range": "Escribe entre 1 y 366 días.",
+        "invalid_currency": "La moneda son 3 letras, por ejemplo USD.",
+        "unknown_feature": "Ese límite no existe.",
+        "limit_out_of_range": "Un límite debe ser un número entre 1 y 100000.",
+        "feature_duplicated": "Un límite está repetido.",
+        "invalid_payment_method": "Esa forma de pago no es válida.",
+        "amount_out_of_range": "Escribe un monto mayor que 0.",
+        "until_out_of_range": "Elige un día válido: al renovar, posterior al que ya tiene cubierto (al cambiar de plan puede ser el mismo) y no más de dos años desde hoy.",
+        "unknown_capability": "Ese elemento del plan no existe.",
+        "unknown_term": "Ese período no existe.",
+        "term_duplicated": "Un período está repetido."
+      },
+      "payments": {
+        "organization": "Organización",
+        "date": "Fecha",
+        "amount": "Monto",
+        "paid_on": "Pagado el",
+        "provider": "Medio",
+        "period": "Período",
+        "plan": "Plan"
+      },
+      "subscriptions": {
+        "organization": "Organización",
+        "plan": "Plan",
+        "state": "Estado",
+        "covered_until": "Plan hasta",
+        "last_payment": "Último pago",
+        "actions": "Acciones",
+        "manage": "Gestionar"
+      },
+      "manage": {
+        "title": "Gestionar plan de {name}",
+        "note": "Nota",
+        "note_placeholder": "Motivo del cambio",
+        "adjust_title": "Corregir la fecha (avanzado)",
+        "adjust_hint": "Si te equivocaste en la fecha: un número positivo suma días de cobertura y uno negativo los quita (hasta {max}). La nota es obligatoria.",
+        "days": "Días",
+        "apply_adjustment": "Aplicar días",
+        "close": "Cerrar",
+        "errors": {
+          "adjust": "No se pudieron aplicar los días.",
+          "payment": "No se pudo activar el plan.",
+          "free": "No se pudo pasar a Gratis."
+        },
+        "payment_method": "Forma de pago",
+        "payment_amount": "Monto recibido ({currency})",
+        "payment_note": "Nota (opcional)",
+        "payment_note_placeholder": "Nº de comprobante, quién entregó el efectivo…",
+        "current_title": "Plan actual",
+        "override_note": "Nota: {note}",
+        "forced_pro_notice": "Este plan de pago se activó a mano sin fecha de fin, por eso no vence solo. Actívalo con una fecha para que termine solo.",
+        "choose_plan": "¿Qué plan tendrá?",
+        "until": "Plan hasta (último día)",
+        "shortcuts_label": "Sumar a la fecha:",
+        "shortcut": "+{period}",
+        "shortcut_with_price": "{label} · {price}",
+        "courtesy_hint": "Sin cobro: no lleva monto.",
+        "courtesy_note": "Motivo de la cortesía (obligatorio)",
+        "courtesy_note_placeholder": "Por qué se le da el plan sin cobro…",
+        "preview": "Tendrá el plan hasta el {date} ({when}). Después vuelve a Gratis solo; no se borra nada.",
+        "preview_grace": "Tendrá el plan hasta el {date} ({when}). Luego tiene {grace} de gracia y vuelve a Gratis solo; no se borra nada.",
+        "free_hint": "Pasa a Gratis desde hoy y se queda así hasta que actives un plan con una fecha. No se borra nada: solo no podrá crear más de lo que permite el plan Gratis.",
+        "apply_free": "Pasar a Gratis ahora",
+        "history_title": "Últimos pagos de esta organización",
+        "history_all": "Ver todos",
+        "history_empty": "Todavía no tiene pagos.",
+        "plan_hint": "Elige hasta qué día tendrá el plan {plan}. Ese día es el último: al siguiente vuelve a Gratis solo, sin borrar nada. Queda registrado en el historial de pagos, también si es una cortesía.",
+        "apply_plan": "Activar {plan}"
+      },
+      "confirm": {
+        "activate": {
+          "message": "¿Activar el plan {plan} para {organization} hasta el {date}?",
+          "detail": "Se registrará un pago de {amount} ({method}) en el historial. El {date} es su último día: al siguiente vuelve a Gratis solo.",
+          "detail_courtesy": "Se registrará como una cortesía, sin cobro. El {date} es su último día: al siguiente vuelve a Gratis solo.",
+          "confirm": "Sí, activar plan"
+        },
+        "free": {
+          "message": "¿Pasar a {organization} al plan Gratis ahora?",
+          "detail": "Pierde su plan de pago desde hoy y sigue en Gratis hasta que le actives uno con una fecha. No se borra nada: solo no podrá crear más de lo que permite Gratis.",
+          "confirm": "Sí, pasar a Gratis"
+        },
+        "adjust": {
+          "message_add": "¿Sumar {days} de cobertura a {organization}?",
+          "message_remove": "¿Quitar {days} de cobertura a {organization}?",
+          "detail": "Es una corrección manual: queda registrada con tu nota.",
+          "confirm": "Sí, aplicar"
+        },
+        "plan_edit": {
+          "message": "¿Guardar los cambios del plan {plan}?",
+          "detail": "Lo que cambies rige para todas las organizaciones desde ya. Los pagos ya hechos conservan su monto.",
+          "confirm": "Sí, guardar cambios"
+        }
+      },
+      "my_plan": {
+        "title": "Mi plan",
+        "subtitle": "Tu plan, cuánto te queda y tus pagos",
+        "current_plan": "Plan actual",
+        "grace_notice": "Tu plan venció. Sigues con él hasta el {date}; paga para no volver a Gratis.",
+        "covered_until": "Cubierto hasta",
+        "days_left": "Días restantes",
+        "unlimited": "Sin límite",
+        "renewal_hint": "Si pagas antes de que venza, los días se suman a los que te quedan.",
+        "forced_hint": "Tu plan lo definió el administrador de la plataforma, por eso no hace falta pagar.",
+        "payments_title": "Mis pagos",
+        "payments_empty": "Todavía no tienes pagos.",
+        "errors": {
+          "load": "No se pudo leer tu plan."
+        },
+        "trial_notice": "Estás en tu prueba gratis: tienes todo incluido hasta el {date}. Después pasas al plan Gratis, a menos que pagues un plan.",
+        "how_to_pay_title": "Cómo cambiar de plan o renovar",
+        "how_to_pay": "El pago se hace directamente con el administrador de la plataforma, por transferencia o en efectivo; el precio de cada plan está abajo. Cuando lo reciba, activará tu plan y verás aquí tus días."
+      },
+      "overview": {
+        "title": "Pagos y planes",
+        "subtitle": "El plan de cada organización, hasta cuándo lo tiene y todos sus pagos; tú decides cuándo se activa",
+        "refresh": "Actualizar",
+        "organizations_title": "Organizaciones",
+        "search_label": "Buscar organización",
+        "search_placeholder": "Buscar organización…",
+        "plan_filter_label": "Filtrar por plan",
+        "all_plans": "Todas",
+        "organizations_empty": "No hay organizaciones que coincidan.",
+        "payments_title": "Pagos",
+        "payments_empty": "No hay pagos que mostrar.",
+        "errors": {
+          "load": "No se pudieron leer las organizaciones.",
+          "load_plans": "No se pudieron leer los planes."
+        },
+        "plans_title": "Planes",
+        "plans_hint": "Lo que ven los organizadores en «Mi plan». Lo que cambies aquí rige para todas las organizaciones desde ya.",
+        "expiring_soon": "Por vencer",
+        "expiring_soon_hint": "Plan de pago que termina en {days} días o menos, o que ya venció y está en días de gracia",
+        "payment_organization_label": "Filtrar pagos por organización",
+        "all_payment_organizations": "Todas las organizaciones",
+        "refresh_failed": "No se pudo actualizar."
+      },
+      "plans": {
+        "title": "Qué incluye cada plan",
+        "free_price": "Gratis",
+        "per_period": "por {period}",
+        "current": "Tu plan",
+        "unlimited": "Sin límite",
+        "rules": "Toda organización nueva empieza con {trial} de prueba gratis con todo incluido. Si tu plan vence, tienes {grace} de gracia antes de pasar a Gratis. No se borra nada: solo no podrás crear más de lo que permite el plan Gratis.",
+        "rules_no_trial": "Toda organización nueva empieza en el plan Gratis. Si tu plan de pago vence, tienes {grace} de gracia antes de volver a Gratis. No se borra nada: solo no podrás crear más de lo que permite el plan Gratis.",
+        "edit": "Editar plan",
+        "included": "Incluido",
+        "not_included": "No incluido",
+        "term_line": "{term} ({duration}): {price}",
+        "term_line_saving": "{term} ({duration}): {price} · ahorras {percent} %",
+        "section_terms": "Precios por período",
+        "section_limits": "Límites",
+        "section_includes": "Incluye"
+      },
+      "terms": {
+        "quarterly": "Trimestral",
+        "semiannual": "Semestral",
+        "annual": "Anual",
+        "duration": "{months} meses"
+      },
+      "plan_features": {
+        "max_active_events": "Eventos activos",
+        "max_teams_per_event": "Equipos por evento",
+        "max_sport_complexes": "Complejos deportivos",
+        "max_administrators": "Administradores"
+      },
+      "plan_edit": {
+        "title": "Editar plan {plan}",
+        "texts_title": "Lo que se muestra",
+        "texts_hint": "Si dejas el nombre o la descripción vacíos, se muestran los textos por defecto.",
+        "name": "Nombre",
+        "description": "Descripción",
+        "price_title": "Precio",
+        "price": "Precio por pago",
+        "currency": "Moneda (3 letras)",
+        "period_days": "Días que cubre un pago",
+        "terms_title": "Precio por período",
+        "terms_hint": "Ofrece un precio especial a quien paga varios meses de una vez. Si dejas un período vacío, no hay oferta: costará el precio habitual por sus meses.",
+        "term_price": "{term} ({duration})",
+        "term_equivalent": "Equivale a {monthly} al mes",
+        "term_equivalent_saving": "Equivale a {monthly} al mes · ahorras {percent} %",
+        "limits_title": "Límites",
+        "limits_hint": "Marca los límites que tiene este plan y escribe su valor. Un límite sin marcar es ilimitado.",
+        "save": "Guardar plan",
+        "errors": {
+          "save": "No se pudo guardar el plan."
+        },
+        "capabilities_title": "Qué incluye",
+        "capabilities_hint": "Marca lo que incluye este plan. Lo que dejes sin marcar no estará disponible para las organizaciones que lo tengan.",
+        "limit_value": "Valor"
+      },
+      "payment_method": {
+        "manual_transfer": "Transferencia",
+        "manual_cash": "Efectivo",
+        "simulated": "Simulado",
+        "payphone": "Payphone",
+        "manual_courtesy": "Cortesía (sin cobro)"
+      },
+      "expiry": {
+        "ends": "Vence {when}",
+        "grace": "Venció {when} · en días de gracia",
+        "ended": "Venció {when}",
+        "no_end_date": "Sin fecha de fin (manual)",
+        "none": "Sin fecha que seguir"
+      },
+      "plan_capabilities": {
+        "advanced_formats": "Todos los formatos de evento",
+        "advanced_formats_hint": "Grupos, sistema suizo, doble eliminación y playoffs. Sin esto, solo liga y eliminación directa.",
+        "export_reports": "Reportes en PDF y Excel",
+        "export_reports_hint": "Descargar los reportes de un evento en PDF y en Excel."
+      },
+      "usage": {
+        "title": "Uso de tu plan",
+        "hint": "Lo que tienes frente a lo que tu plan cubre. Si superas un límite, se conservan los elementos más antiguos y el resto queda bloqueado.",
+        "used_of": "{used} de {limit}",
+        "unlimited": "{used} (sin límite)",
+        "locked": "{count} bloqueados",
+        "within_plan": "Dentro del plan"
+      },
+      "duration": {
+        "day_one": "{count} día",
+        "day_other": "{count} días",
+        "month_one": "{count} mes",
+        "month_other": "{count} meses"
+      },
+      "relative": {
+        "today": "hoy",
+        "tomorrow": "mañana",
+        "yesterday": "ayer",
+        "in_days": "dentro de {count} días",
+        "days_ago": "hace {count} días"
       }
     }
   },

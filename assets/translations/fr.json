@@ -461,7 +461,11 @@
       "teams_description": "Votre équipe et les autres équipes de la compétition",
       "courts_description": "Où se jouent les matchs",
       "sport_complexes": "Complexes et terrains",
-      "sport_complexes_description": "Où se jouent les événements de votre équipe : ses complexes et ses terrains"
+      "sport_complexes_description": "Où se jouent les événements de votre équipe : ses complexes et ses terrains",
+      "billing": "Paiements et forfaits",
+      "billing_description": "Forfaits, paiements et modifications manuelles de chaque organisation",
+      "my_plan": "Mon forfait",
+      "my_plan_description": "Votre forfait, le temps restant et vos paiements"
     },
     "leagues": {
       "title": "Ligues",
@@ -2468,6 +2472,261 @@
         "name_exists": "Une autre organisation porte déjà ce nom.",
         "invalid_status": "Le statut n’est pas valide.",
         "in_use": "Impossible de supprimer l'organisation car elle a encore des utilisateurs, des événements ou des équipes. Supprimez-les d'abord, ou suspendez l'organisation pour lui couper l'accès."
+      }
+    },
+    "billing": {
+      "plan": {
+        "free": "Gratuit",
+        "pro": "Pro",
+        "basic": "Basique",
+        "league": "Ligue"
+      },
+      "state": {
+        "trial": "Essai gratuit",
+        "active": "Forfait actif",
+        "grace": "Jours de grâce",
+        "free": "Gratuit",
+        "forced_pro": "Pro (manuel)",
+        "forced_free": "Gratuit (manuel)"
+      },
+      "errors": {
+        "no_organization": "Votre compte n'appartient à aucune organisation.",
+        "note_required": "Écrivez une note avec le motif.",
+        "days_out_of_range": "Saisissez un nombre de jours différent de 0 (jusqu'à 365 dans un sens ou l'autre).",
+        "invalid_override": "Cette modification manuelle n'est pas valide.",
+        "invalid_status": "Ce statut n'est pas valide.",
+        "invalid_plan": "Ce forfait n'existe pas.",
+        "price_out_of_range": "Saisissez un prix supérieur à 0.",
+        "period_out_of_range": "Saisissez entre 1 et 366 jours.",
+        "invalid_currency": "La devise est composée de 3 lettres, par exemple USD.",
+        "unknown_feature": "Cette limite n'existe pas.",
+        "limit_out_of_range": "Une limite doit être un nombre entre 1 et 100000.",
+        "feature_duplicated": "Une limite est en double.",
+        "invalid_payment_method": "Ce mode de paiement n'est pas valide.",
+        "amount_out_of_range": "Saisissez un montant supérieur à 0.",
+        "until_out_of_range": "Choisissez un jour valide : pour un renouvellement, postérieur à celui déjà couvert (pour un changement de forfait, il peut être le même) et pas plus de deux ans à partir d'aujourd'hui.",
+        "unknown_capability": "Cet élément du forfait n'existe pas.",
+        "unknown_term": "Cette période n'existe pas.",
+        "term_duplicated": "Une période est répétée."
+      },
+      "payments": {
+        "organization": "Organisation",
+        "date": "Date",
+        "amount": "Montant",
+        "paid_on": "Payé le",
+        "provider": "Moyen",
+        "period": "Période",
+        "plan": "Forfait"
+      },
+      "subscriptions": {
+        "organization": "Organisation",
+        "plan": "Forfait",
+        "state": "Statut",
+        "covered_until": "Forfait jusqu'au",
+        "last_payment": "Dernier paiement",
+        "actions": "Actions",
+        "manage": "Gérer"
+      },
+      "manage": {
+        "title": "Gérer le forfait de {name}",
+        "note": "Note",
+        "note_placeholder": "Motif de la modification",
+        "adjust_title": "Corriger la date (avancé)",
+        "adjust_hint": "Si vous vous êtes trompé de date : un nombre positif ajoute des jours de couverture et un négatif les retire (jusqu'à {max}). La note est obligatoire.",
+        "days": "Jours",
+        "apply_adjustment": "Appliquer les jours",
+        "close": "Fermer",
+        "errors": {
+          "adjust": "Les jours n'ont pas pu être appliqués.",
+          "payment": "Impossible d'activer le forfait.",
+          "free": "Impossible de passer à Gratuit."
+        },
+        "payment_method": "Mode de paiement",
+        "payment_amount": "Montant reçu ({currency})",
+        "payment_note": "Note (facultatif)",
+        "payment_note_placeholder": "N° de reçu, qui a remis les espèces…",
+        "current_title": "Forfait actuel",
+        "override_note": "Note : {note}",
+        "forced_pro_notice": "Ce forfait payant a été défini à la main sans date de fin, donc il ne se termine pas tout seul. Activez-le avec une date pour qu'il se termine seul.",
+        "choose_plan": "Quel forfait aura-t-elle ?",
+        "until": "Forfait jusqu'au (dernier jour)",
+        "shortcuts_label": "Ajouter à la date :",
+        "shortcut": "+{period}",
+        "shortcut_with_price": "{label} · {price}",
+        "courtesy_hint": "Sans paiement : pas de montant.",
+        "courtesy_note": "Motif du geste commercial (obligatoire)",
+        "courtesy_note_placeholder": "Pourquoi le forfait est offert…",
+        "preview": "Elle aura le forfait jusqu'au {date} ({when}). Ensuite elle repasse à Gratuit toute seule ; rien n'est supprimé.",
+        "preview_grace": "Elle aura le forfait jusqu'au {date} ({when}). Ensuite elle a {grace} de grâce et repasse à Gratuit toute seule ; rien n'est supprimé.",
+        "free_hint": "Elle passe à Gratuit dès aujourd'hui et y reste jusqu'à ce que vous activiez un forfait avec une date. Rien n'est supprimé : elle ne pourra simplement pas créer plus que ce que permet le forfait Gratuit.",
+        "apply_free": "Passer à Gratuit maintenant",
+        "history_title": "Derniers paiements de cette organisation",
+        "history_all": "Tout voir",
+        "history_empty": "Aucun paiement pour l'instant.",
+        "plan_hint": "Choisissez le dernier jour du forfait {plan}. Le lendemain, elle repasse à Gratuit toute seule, sans rien supprimer. C'est enregistré dans l'historique des paiements, y compris pour un geste commercial.",
+        "apply_plan": "Activer {plan}"
+      },
+      "confirm": {
+        "activate": {
+          "message": "Activer le forfait {plan} pour {organization} jusqu'au {date} ?",
+          "detail": "Un paiement de {amount} ({method}) sera enregistré dans l'historique. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
+          "detail_courtesy": "Il sera enregistré comme un geste commercial, sans paiement. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
+          "confirm": "Oui, activer le forfait"
+        },
+        "free": {
+          "message": "Passer {organization} au forfait Gratuit maintenant ?",
+          "detail": "Elle perd son forfait payant dès aujourd'hui et reste en Gratuit jusqu'à ce que vous en activiez un avec une date. Rien n'est supprimé : elle ne pourra simplement pas créer plus que ce que permet Gratuit.",
+          "confirm": "Oui, passer à Gratuit"
+        },
+        "adjust": {
+          "message_add": "Ajouter {days} de couverture à {organization} ?",
+          "message_remove": "Retirer {days} de couverture à {organization} ?",
+          "detail": "C'est une correction manuelle : elle est enregistrée avec votre note.",
+          "confirm": "Oui, appliquer"
+        },
+        "plan_edit": {
+          "message": "Enregistrer les modifications du forfait {plan} ?",
+          "detail": "Ce que vous modifiez s'applique tout de suite à toutes les organisations. Les paiements déjà effectués conservent leur montant.",
+          "confirm": "Oui, enregistrer"
+        }
+      },
+      "my_plan": {
+        "title": "Mon forfait",
+        "subtitle": "Votre forfait, le temps restant et vos paiements",
+        "current_plan": "Forfait actuel",
+        "grace_notice": "Votre forfait a expiré. Vous le gardez jusqu'au {date} ; payez pour ne pas repasser à Gratuit.",
+        "covered_until": "Couvert jusqu'au",
+        "days_left": "Jours restants",
+        "unlimited": "Illimité",
+        "renewal_hint": "Si vous payez avant l'expiration, les jours s'ajoutent à ceux qu'il vous reste.",
+        "forced_hint": "Votre forfait a été défini par l'administrateur de la plateforme : rien à payer.",
+        "payments_title": "Mes paiements",
+        "payments_empty": "Vous n'avez pas encore de paiement.",
+        "errors": {
+          "load": "Votre forfait n'a pas pu être lu."
+        },
+        "trial_notice": "Vous êtes en essai gratuit : tout est inclus jusqu'au {date}. Ensuite, vous passez au forfait Gratuit, sauf si vous payez un forfait.",
+        "how_to_pay_title": "Comment changer de forfait ou renouveler",
+        "how_to_pay": "Le paiement se fait directement auprès de l'administrateur de la plateforme, par virement ou en espèces ; le prix de chaque forfait est ci-dessous. Dès qu'il le reçoit, il active votre forfait et vous voyez vos jours ici."
+      },
+      "overview": {
+        "title": "Paiements et forfaits",
+        "subtitle": "Le forfait de chaque organisation, jusqu'à quand elle l'a, et tous ses paiements ; c'est vous qui décidez de l'activation",
+        "refresh": "Actualiser",
+        "organizations_title": "Organisations",
+        "search_label": "Rechercher une organisation",
+        "search_placeholder": "Rechercher une organisation…",
+        "plan_filter_label": "Filtrer par forfait",
+        "all_plans": "Toutes",
+        "organizations_empty": "Aucune organisation ne correspond.",
+        "payments_title": "Paiements",
+        "payments_empty": "Aucun paiement à afficher.",
+        "errors": {
+          "load": "Les organisations n'ont pas pu être lues.",
+          "load_plans": "Les forfaits n'ont pas pu être lus."
+        },
+        "plans_title": "Forfaits",
+        "plans_hint": "Ce que les organisateurs voient dans «Mon forfait». Ce que vous modifiez ici s'applique immédiatement à toutes les organisations.",
+        "expiring_soon": "À renouveler",
+        "expiring_soon_hint": "Forfait payant qui se termine dans {days} jours ou moins, ou déjà expiré et en jours de grâce",
+        "payment_organization_label": "Filtrer les paiements par organisation",
+        "all_payment_organizations": "Toutes les organisations",
+        "refresh_failed": "Impossible d’actualiser."
+      },
+      "plans": {
+        "title": "Ce que comprend chaque forfait",
+        "free_price": "Gratuit",
+        "per_period": "pour {period}",
+        "current": "Votre forfait",
+        "unlimited": "Illimité",
+        "rules": "Toute nouvelle organisation commence par {trial} d'essai gratuit avec tout inclus. Si votre forfait expire, vous avez {grace} de grâce avant de passer à Gratuit. Rien n'est supprimé : vous ne pouvez simplement pas créer plus que ce que permet le forfait Gratuit.",
+        "rules_no_trial": "Toute nouvelle organisation commence avec le forfait Gratuit. Si votre forfait payant expire, vous avez {grace} de grâce avant de revenir à Gratuit. Rien n'est supprimé : vous ne pouvez simplement pas créer plus que ce que permet le forfait Gratuit.",
+        "edit": "Modifier le forfait",
+        "included": "Inclus",
+        "not_included": "Non inclus",
+        "term_line": "{term} ({duration}) : {price}",
+        "term_line_saving": "{term} ({duration}) : {price} · économisez {percent} %",
+        "section_terms": "Prix par durée",
+        "section_limits": "Limites",
+        "section_includes": "Inclut"
+      },
+      "terms": {
+        "quarterly": "Trimestriel",
+        "semiannual": "Semestriel",
+        "annual": "Annuel",
+        "duration": "{months} mois"
+      },
+      "plan_features": {
+        "max_active_events": "Événements actifs",
+        "max_teams_per_event": "Équipes par événement",
+        "max_sport_complexes": "Complexes sportifs",
+        "max_administrators": "Administrateurs"
+      },
+      "plan_edit": {
+        "title": "Modifier le forfait {plan}",
+        "texts_title": "Ce qui est affiché",
+        "texts_hint": "Si vous laissez le nom ou la description vides, les textes par défaut sont affichés.",
+        "name": "Nom",
+        "description": "Description",
+        "price_title": "Prix",
+        "price": "Prix par paiement",
+        "currency": "Devise (3 lettres)",
+        "period_days": "Jours couverts par un paiement",
+        "terms_title": "Prix par période",
+        "terms_hint": "Proposez un prix spécial à qui paie plusieurs mois d'un coup. Si vous laissez une période vide, il n'y a pas d'offre : elle coûte le prix habituel multiplié par ses mois.",
+        "term_price": "{term} ({duration})",
+        "term_equivalent": "Équivaut à {monthly} par mois",
+        "term_equivalent_saving": "Équivaut à {monthly} par mois · économisez {percent} %",
+        "limits_title": "Limites",
+        "limits_hint": "Cochez les limites de ce forfait et saisissez leur valeur. Une limite non cochée est illimitée.",
+        "save": "Enregistrer le forfait",
+        "errors": {
+          "save": "Le forfait n'a pas pu être enregistré."
+        },
+        "capabilities_title": "Ce qui est inclus",
+        "capabilities_hint": "Cochez ce que ce forfait inclut. Ce qui reste décoché ne sera pas disponible pour les organisations qui l'ont.",
+        "limit_value": "Valeur"
+      },
+      "payment_method": {
+        "manual_transfer": "Virement",
+        "manual_cash": "Espèces",
+        "simulated": "Simulé",
+        "payphone": "Payphone",
+        "manual_courtesy": "Offert (sans paiement)"
+      },
+      "expiry": {
+        "ends": "Expire {when}",
+        "grace": "A expiré {when} · en jours de grâce",
+        "ended": "A expiré {when}",
+        "no_end_date": "Sans date de fin (manuel)",
+        "none": "Aucune date à suivre"
+      },
+      "plan_capabilities": {
+        "advanced_formats": "Tous les formats d'événement",
+        "advanced_formats_hint": "Groupes, système suisse, double élimination et playoffs. Sans cela, seulement championnat et élimination directe.",
+        "export_reports": "Rapports PDF et Excel",
+        "export_reports_hint": "Télécharger les rapports d'un événement en PDF et en Excel."
+      },
+      "usage": {
+        "title": "Utilisation de votre forfait",
+        "hint": "Ce que vous avez par rapport à ce que couvre votre forfait. Si vous dépassez une limite, les éléments les plus anciens sont conservés et les autres sont bloqués.",
+        "used_of": "{used} sur {limit}",
+        "unlimited": "{used} (sans limite)",
+        "locked": "{count} bloqués",
+        "within_plan": "Dans le forfait"
+      },
+      "duration": {
+        "day_one": "{count} jour",
+        "day_other": "{count} jours",
+        "month_one": "{count} mois",
+        "month_other": "{count} mois"
+      },
+      "relative": {
+        "today": "aujourd’hui",
+        "tomorrow": "demain",
+        "yesterday": "hier",
+        "in_days": "dans {count} jours",
+        "days_ago": "il y a {count} jours"
       }
     }
   },

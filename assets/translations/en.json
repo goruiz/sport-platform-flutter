@@ -461,7 +461,11 @@
       "teams_description": "Your team and the competition’s other teams",
       "courts_description": "Where the matches are played",
       "sport_complexes": "Complexes and courts",
-      "sport_complexes_description": "Where your team’s events are played: their complexes and courts"
+      "sport_complexes_description": "Where your team’s events are played: their complexes and courts",
+      "billing": "Payments & plans",
+      "billing_description": "Plans, payments and manual changes for each organization",
+      "my_plan": "My plan",
+      "my_plan_description": "Your plan, what is left and your payments"
     },
     "leagues": {
       "title": "Leagues",
@@ -2468,6 +2472,261 @@
         "name_exists": "Another organization with that name already exists.",
         "invalid_status": "The status is not valid.",
         "in_use": "The organization can't be deleted because it still has users, events or teams. Delete them first, or suspend the organization to cut off its access."
+      }
+    },
+    "billing": {
+      "plan": {
+        "free": "Free",
+        "pro": "Pro",
+        "basic": "Basic",
+        "league": "League"
+      },
+      "state": {
+        "trial": "Free trial",
+        "active": "Plan active",
+        "grace": "Grace days",
+        "free": "Free",
+        "forced_pro": "Pro (manual)",
+        "forced_free": "Free (manual)"
+      },
+      "errors": {
+        "no_organization": "Your account does not belong to an organization.",
+        "note_required": "Write a note with the reason.",
+        "days_out_of_range": "Enter a number of days other than 0 (up to 365 either way).",
+        "invalid_override": "That manual change is not valid.",
+        "invalid_status": "That status is not valid.",
+        "invalid_plan": "That plan does not exist.",
+        "price_out_of_range": "Enter a price greater than 0.",
+        "period_out_of_range": "Enter between 1 and 366 days.",
+        "invalid_currency": "The currency is 3 letters, for example USD.",
+        "unknown_feature": "That limit does not exist.",
+        "limit_out_of_range": "A limit must be a number between 1 and 100000.",
+        "feature_duplicated": "A limit is repeated.",
+        "invalid_payment_method": "That way of paying is not valid.",
+        "amount_out_of_range": "Enter an amount greater than 0.",
+        "until_out_of_range": "Pick a valid day: when renewing, after the one already covered (when changing plan it may be the same) and no more than two years from today.",
+        "unknown_capability": "That plan item does not exist.",
+        "unknown_term": "That period does not exist.",
+        "term_duplicated": "A period is listed twice."
+      },
+      "payments": {
+        "organization": "Organization",
+        "date": "Date",
+        "amount": "Amount",
+        "paid_on": "Paid on",
+        "provider": "Method",
+        "period": "Period",
+        "plan": "Plan"
+      },
+      "subscriptions": {
+        "organization": "Organization",
+        "plan": "Plan",
+        "state": "Status",
+        "covered_until": "Plan until",
+        "last_payment": "Last payment",
+        "actions": "Actions",
+        "manage": "Manage"
+      },
+      "manage": {
+        "title": "Manage the plan of {name}",
+        "note": "Note",
+        "note_placeholder": "Reason for the change",
+        "adjust_title": "Correct the date (advanced)",
+        "adjust_hint": "If you got the date wrong: a positive number adds days of coverage and a negative one removes them (up to {max}). The note is required.",
+        "days": "Days",
+        "apply_adjustment": "Apply days",
+        "close": "Close",
+        "errors": {
+          "adjust": "The days could not be applied.",
+          "payment": "Could not activate the plan.",
+          "free": "Could not switch to Free."
+        },
+        "payment_method": "Way of paying",
+        "payment_amount": "Amount received ({currency})",
+        "payment_note": "Note (optional)",
+        "payment_note_placeholder": "Receipt number, who handed over the cash…",
+        "current_title": "Current plan",
+        "override_note": "Note: {note}",
+        "forced_pro_notice": "This paid plan was set by hand with no end date, so it does not end on its own. Activate it with a date so it ends by itself.",
+        "choose_plan": "Which plan will it have?",
+        "until": "Plan until (last day)",
+        "shortcuts_label": "Add to the date:",
+        "shortcut": "+{period}",
+        "shortcut_with_price": "{label} · {price}",
+        "courtesy_hint": "No charge: it has no amount.",
+        "courtesy_note": "Reason for the courtesy (required)",
+        "courtesy_note_placeholder": "Why the plan is given without charge…",
+        "preview": "It will have the plan until {date} ({when}). After that it goes back to Free by itself; nothing is deleted.",
+        "preview_grace": "It will have the plan until {date} ({when}). Then it gets {grace} of grace and goes back to Free by itself; nothing is deleted.",
+        "free_hint": "It goes to Free from today and stays there until you activate a plan with a date. Nothing is deleted: it just cannot create more than the Free plan allows.",
+        "apply_free": "Switch to Free now",
+        "history_title": "This organization's latest payments",
+        "history_all": "See all",
+        "history_empty": "No payments yet.",
+        "plan_hint": "Pick the last day of the {plan} plan. The day after, it goes back to Free by itself and nothing is deleted. It is recorded in the payment history, courtesies included.",
+        "apply_plan": "Activate {plan}"
+      },
+      "confirm": {
+        "activate": {
+          "message": "Activate the {plan} plan for {organization} until {date}?",
+          "detail": "A payment of {amount} ({method}) will be recorded in the history. {date} is its last day: the day after, it goes back to Free by itself.",
+          "detail_courtesy": "It will be recorded as a courtesy, with no charge. {date} is its last day: the day after, it goes back to Free by itself.",
+          "confirm": "Yes, activate plan"
+        },
+        "free": {
+          "message": "Move {organization} to the Free plan now?",
+          "detail": "It loses its paid plan from today and stays on Free until you activate one with a date. Nothing is deleted: it just cannot create more than Free allows.",
+          "confirm": "Yes, move to Free"
+        },
+        "adjust": {
+          "message_add": "Add {days} of coverage to {organization}?",
+          "message_remove": "Remove {days} of coverage from {organization}?",
+          "detail": "This is a manual correction: it is recorded with your note.",
+          "confirm": "Yes, apply"
+        },
+        "plan_edit": {
+          "message": "Save the changes to the {plan} plan?",
+          "detail": "What you change applies to every organization right away. Payments already made keep their amount.",
+          "confirm": "Yes, save changes"
+        }
+      },
+      "my_plan": {
+        "title": "My plan",
+        "subtitle": "Your plan, what is left and your payments",
+        "current_plan": "Current plan",
+        "grace_notice": "Your plan has expired. You keep it until {date}; pay to avoid going back to Free.",
+        "covered_until": "Covered until",
+        "days_left": "Days left",
+        "unlimited": "Unlimited",
+        "renewal_hint": "If you pay before it expires, the days are added to the ones you have left.",
+        "forced_hint": "Your plan was set by the platform administrator, so there is nothing to pay.",
+        "payments_title": "My payments",
+        "payments_empty": "You have no payments yet.",
+        "errors": {
+          "load": "Your plan could not be read."
+        },
+        "trial_notice": "You are on your free trial: everything is included until {date}. After that you move to the Free plan unless you pay for a plan.",
+        "how_to_pay_title": "How to change plan or renew",
+        "how_to_pay": "The payment is made directly with the platform administrator, by bank transfer or in cash; the price of each plan is below. Once they receive it, they will activate your plan and you will see your days here."
+      },
+      "overview": {
+        "title": "Payments & plans",
+        "subtitle": "Each organization's plan, until when it has it, and every payment; you decide when it is activated",
+        "refresh": "Refresh",
+        "organizations_title": "Organizations",
+        "search_label": "Search organization",
+        "search_placeholder": "Search organization…",
+        "plan_filter_label": "Filter by plan",
+        "all_plans": "All",
+        "organizations_empty": "No organizations match.",
+        "payments_title": "Payments",
+        "payments_empty": "No payments to show.",
+        "errors": {
+          "load": "The organizations could not be read.",
+          "load_plans": "The plans could not be read."
+        },
+        "plans_title": "Plans",
+        "plans_hint": "What organizers see in «My plan». What you change here applies to every organization right away.",
+        "expiring_soon": "Ending soon",
+        "expiring_soon_hint": "Paid plan ending in {days} days or less, or already ended and in grace days",
+        "payment_organization_label": "Filter payments by organization",
+        "all_payment_organizations": "All organizations",
+        "refresh_failed": "Could not refresh."
+      },
+      "plans": {
+        "title": "What each plan includes",
+        "free_price": "Free",
+        "per_period": "per {period}",
+        "current": "Your plan",
+        "unlimited": "Unlimited",
+        "rules": "Every new organization starts with a {trial} free trial with everything included. If your plan expires, you get {grace} of grace before moving to Free. Nothing is deleted: you just cannot create more than the Free plan allows.",
+        "rules_no_trial": "Every new organization starts on the Free plan. If your paid plan expires, you get {grace} of grace before going back to Free. Nothing is deleted: you just cannot create more than the Free plan allows.",
+        "edit": "Edit plan",
+        "included": "Included",
+        "not_included": "Not included",
+        "term_line": "{term} ({duration}): {price}",
+        "term_line_saving": "{term} ({duration}): {price} · save {percent}%",
+        "section_terms": "Prices by term",
+        "section_limits": "Limits",
+        "section_includes": "Includes"
+      },
+      "terms": {
+        "quarterly": "Quarterly",
+        "semiannual": "Semiannual",
+        "annual": "Annual",
+        "duration": "{months} months"
+      },
+      "plan_features": {
+        "max_active_events": "Active events",
+        "max_teams_per_event": "Teams per event",
+        "max_sport_complexes": "Sport complexes",
+        "max_administrators": "Administrators"
+      },
+      "plan_edit": {
+        "title": "Edit {plan} plan",
+        "texts_title": "What is shown",
+        "texts_hint": "If you leave the name or the description empty, the default texts are shown.",
+        "name": "Name",
+        "description": "Description",
+        "price_title": "Price",
+        "price": "Price per payment",
+        "currency": "Currency (3 letters)",
+        "period_days": "Days one payment covers",
+        "terms_title": "Price by period",
+        "terms_hint": "Offer a special price to whoever pays several months at once. If you leave a period empty there is no offer: it costs the usual price times its months.",
+        "term_price": "{term} ({duration})",
+        "term_equivalent": "Works out to {monthly} a month",
+        "term_equivalent_saving": "Works out to {monthly} a month · save {percent}%",
+        "limits_title": "Limits",
+        "limits_hint": "Tick the limits this plan has and enter their value. A limit left unticked is unlimited.",
+        "save": "Save plan",
+        "errors": {
+          "save": "The plan could not be saved."
+        },
+        "capabilities_title": "What it includes",
+        "capabilities_hint": "Tick what this plan includes. What you leave unticked will not be available to the organizations that have it.",
+        "limit_value": "Value"
+      },
+      "payment_method": {
+        "manual_transfer": "Bank transfer",
+        "manual_cash": "Cash",
+        "simulated": "Simulated",
+        "payphone": "Payphone",
+        "manual_courtesy": "Courtesy (no charge)"
+      },
+      "expiry": {
+        "ends": "Ends {when}",
+        "grace": "Ended {when} · in grace days",
+        "ended": "Ended {when}",
+        "no_end_date": "No end date (manual)",
+        "none": "No date to follow"
+      },
+      "plan_capabilities": {
+        "advanced_formats": "All event formats",
+        "advanced_formats_hint": "Groups, Swiss system, double elimination and playoffs. Without it, only league and knockout.",
+        "export_reports": "PDF and Excel reports",
+        "export_reports_hint": "Download the reports of an event as PDF and as Excel."
+      },
+      "usage": {
+        "title": "Your plan usage",
+        "hint": "What you have against what your plan covers. If you go over a limit, the oldest items are kept and the rest are locked.",
+        "used_of": "{used} of {limit}",
+        "unlimited": "{used} (no limit)",
+        "locked": "{count} locked",
+        "within_plan": "Within the plan"
+      },
+      "duration": {
+        "day_one": "{count} day",
+        "day_other": "{count} days",
+        "month_one": "{count} month",
+        "month_other": "{count} months"
+      },
+      "relative": {
+        "today": "today",
+        "tomorrow": "tomorrow",
+        "yesterday": "yesterday",
+        "in_days": "in {count} days",
+        "days_ago": "{count} days ago"
       }
     }
   },
