@@ -3,6 +3,7 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/domain/repositories/i_league_matches_repository.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/domain/repositories/i_league_teams_repository.dart';
+import 'package:sport_platform/modules/events/shared/domain/enums/event_access_error.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import '../../data/models/team_event_model.dart';
 
@@ -18,6 +19,7 @@ class LeagueDetailNotifier extends ChangeNotifier {
   bool _loadingMatches = true;
   String? _teamsError;
   String? _matchesError;
+  bool _isUnavailable = false;
 
   LeagueDetailNotifier({
     required ILeagueTeamsRepository teamsRepo,
@@ -36,6 +38,13 @@ class LeagueDetailNotifier extends ChangeNotifier {
   String? get teamsError => _teamsError;
   String? get matchesError => _matchesError;
 
+  /// El backend dijo que el evento no está disponible por ahora (su organización tiene un inconveniente).
+  bool get isUnavailable => _isUnavailable;
+
+  void _markUnavailableIfRefused(Object error) {
+    if (EventAccessError.fromException(error) == EventAccessError.eventUnavailable) _isUnavailable = true;
+  }
+
   Future<void> loadTeams() async {
     _loadingTeams = true;
     _teamsError = null;
@@ -44,6 +53,7 @@ class LeagueDetailNotifier extends ChangeNotifier {
       _teams = await _teamsRepo.getByEvent(eventId);
     } catch (error, stackTrace) {
       AppLogger.error('LeagueDetailNotifier.loadTeams', error, stackTrace);
+      _markUnavailableIfRefused(error);
       _teamsError = LocaleKeys.leagues_error_load_teams;
     } finally {
       _loadingTeams = false;
@@ -59,6 +69,7 @@ class LeagueDetailNotifier extends ChangeNotifier {
       _matches = await _matchesRepo.getByEvent(eventId);
     } catch (error, stackTrace) {
       AppLogger.error('LeagueDetailNotifier.loadMatches', error, stackTrace);
+      _markUnavailableIfRefused(error);
       _matchesError = LocaleKeys.leagues_error_load_matches;
     } finally {
       _loadingMatches = false;

@@ -1041,21 +1041,24 @@
           "description": "Konten der Plattformeigentümer: Sie sehen und verwalten alle Organisationen.",
           "create": "Neuer Eigentümer",
           "empty": "Es sind noch keine Eigentümer vorhanden.",
-          "no_matches": "Kein Eigentümer entspricht „{term}“."
+          "no_matches": "Kein Eigentümer entspricht „{term}“.",
+          "per_organization": "Eigentümer: {count}"
         },
         "admins": {
           "label": "Administratoren",
           "description": "Konten mit Zugriff auf die Plattformverwaltung.",
           "create": "Neuer Administrator",
           "empty": "Es sind noch keine Administratoren registriert.",
-          "no_matches": "Kein Administrator entspricht „{term}“."
+          "no_matches": "Kein Administrator entspricht „{term}“.",
+          "per_organization": "Administratoren: {count}"
         },
         "app_users": {
           "label": "App-Benutzer",
           "description": "Konten der Personen, die die App nutzen.",
           "create": "Neuer Benutzer",
           "empty": "Es sind noch keine App-Benutzer registriert.",
-          "no_matches": "Kein App-Benutzer entspricht „{term}“."
+          "no_matches": "Kein App-Benutzer entspricht „{term}“.",
+          "per_organization": "App-Nutzer: {count}"
         }
       },
       "actions": {
@@ -1123,6 +1126,15 @@
         "reactivate_error": "Das Konto konnte nicht freigegeben werden.",
         "cannot_suspend_yourself": "Sie können Ihr eigenes Konto nicht sperren: Das muss ein anderer Administrator tun.",
         "platform_owner_protected": "Nur der Plattformeigentümer kann das Konto eines anderen Eigentümers sperren."
+      },
+      "view_mode": {
+        "by_organization": "Nach Organisation",
+        "all": "Alle"
+      },
+      "browse": {
+        "root": "Alle Organisationen",
+        "back_to": "Zurück zu „{name}“",
+        "choose_hint": "Wähle eine Organisation oder den Eigentümer, um die Konten zu sehen."
       }
     },
     "sport_complexes": {
@@ -2458,5 +2470,10 @@
         "in_use": "Die Organisation kann nicht gelöscht werden, da sie noch Benutzer, Veranstaltungen oder Teams hat. Löschen Sie diese zuerst oder setzen Sie die Organisation auf „Gesperrt“, um ihren Zugang zu unterbinden."
       }
     }
+  },
+  "event_unavailable": {
+    "title": "Veranstaltung nicht verfügbar",
+    "badge": "Nicht verfügbar",
+    "EVENT_UNAVAILABLE": "Auf diese Veranstaltung kannst du vorübergehend nicht zugreifen, weil die verantwortliche Organisation ein Problem hat. Bitte versuche es später erneut."
   }
 }

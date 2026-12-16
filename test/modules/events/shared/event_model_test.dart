@@ -30,6 +30,13 @@ void main() {
       expect(event.hasChampionship, isTrue);
     });
 
+    test('un evento que el plan de su organización ya no cubre llega como no disponible', () {
+      final locked = {..._eventJson(), 'lockedByPlan': true};
+
+      expect(EventModel.fromJson(locked).isUnavailable, isTrue);
+      expect(EventModel.fromJson(_eventJson()).isUnavailable, isFalse);
+    });
+
     test('lee los complejos donde se juega el evento', () {
       final json = {
         ..._eventJson(),

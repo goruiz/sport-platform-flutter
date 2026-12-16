@@ -58,7 +58,8 @@ class _UserFormSheetState extends State<UserFormSheet> {
   late final _email = TextEditingController(text: widget.user?.email);
 
   /// Vacío = sin organización.
-  late String _organizationId = widget.user?.organizationId ?? '';
+  /// Una cuenta nueva arranca en la organización en la que está el propietario, si está dentro de una.
+  late String _organizationId = widget.user == null ? (widget.notifier.organizationForNewUser ?? '') : (widget.user!.organizationId ?? '');
   List<AssignableRoleModel> _roles = const [];
   List<RoleAssignmentModel> _currentAssignments = const [];
   Set<String> _selectedRoleIds = {};

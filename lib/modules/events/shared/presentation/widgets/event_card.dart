@@ -4,6 +4,7 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/core/theme/status_tone.dart';
 import 'package:sport_platform/core/utils/date_formatters.dart';
 import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
 import 'package:sport_platform/modules/events/shared/domain/event_progress.dart';
@@ -15,6 +16,9 @@ import 'package:sport_platform/shared/widgets/status_pill.dart';
 class EventCard extends StatelessWidget {
   static const double _iconTile = 44;
   static const double _iconTileRadius = 15;
+
+  /// Cuánto se apaga la tarjeta de un evento que por ahora no se puede ver.
+  static const double _unavailableOpacity = 0.55;
 
   final EventModel event;
   final IconData typeIcon;
@@ -32,7 +36,7 @@ class EventCard extends StatelessWidget {
     final clock = now ?? DateTime.now();
     final dates = DateFormatters.shortRange(event.startDate, event.endDate, context.locale.languageCode);
     final subtitle = event.format.isEmpty ? dates : '${event.format} · $dates';
-    return AppCard(
+    final card = AppCard(
       onTap: onTap,
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.page, vertical: AppSpacing.xs),
       child: Column(
@@ -62,13 +66,17 @@ class EventCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              StatusPill.forEvent(event.status),
+              if (event.isUnavailable)
+                StatusPill(label: LocaleKeys.event_unavailable_badge.tr(), tone: StatusTone.mute)
+              else
+                StatusPill.forEvent(event.status),
             ],
           ),
           ..._buildProgress(context, clock),
         ],
       ),
     );
+    return event.isUnavailable ? Opacity(opacity: _unavailableOpacity, child: card) : card;
   }
 
   /// Lo que dice del avance: la barra y su porcentaje si está en curso; si no, cuándo empieza o cuándo terminó (una barra

@@ -37,6 +37,9 @@ class EventModel {
   final String? eventFormatId;
   final String? eventFormatName;
 
+  /// La organización dueña del evento tiene un inconveniente: por ahora el jugador no puede entrar a él.
+  final bool isUnavailable;
+
   const EventModel({
     required this.id,
     required this.name,
@@ -56,6 +59,7 @@ class EventModel {
     this.isPublic = false,
     this.eventFormatId,
     this.eventFormatName,
+    this.isUnavailable = false,
   });
 
   /// La estructura de juego de su formato; null si no tiene reglas.
@@ -93,6 +97,7 @@ class EventModel {
       isPublic: reader.flag('isPublic'),
       eventFormatId: eventFormat?['id']?.toString(),
       eventFormatName: eventFormat?['name']?.toString(),
+      isUnavailable: reader.flag('lockedByPlan'),
     );
   }
 
@@ -123,6 +128,7 @@ class EventModel {
     bool? isPublic,
     String? eventFormatId,
     String? eventFormatName,
+    bool? isUnavailable,
   }) =>
       EventModel(
         id: id ?? this.id,
@@ -143,6 +149,7 @@ class EventModel {
         isPublic: isPublic ?? this.isPublic,
         eventFormatId: eventFormatId ?? this.eventFormatId,
         eventFormatName: eventFormatName ?? this.eventFormatName,
+        isUnavailable: isUnavailable ?? this.isUnavailable,
       );
 
   static String _apiDate(DateTime d) =>

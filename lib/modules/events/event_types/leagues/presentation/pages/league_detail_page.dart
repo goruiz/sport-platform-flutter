@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/di/service_locator.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/data/models/team_event_model.dart';
@@ -13,6 +14,7 @@ import 'package:sport_platform/modules/events/event_types/leagues/presentation/w
 import 'package:sport_platform/modules/events/event_types/leagues/presentation/widgets/league_summary_tab.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/presentation/widgets/standings_tab.dart';
 import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:sport_platform/modules/events/shared/domain/enums/event_access_error.dart';
 import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_tab.dart';
 import 'package:sport_platform/modules/matches/data/models/match_model.dart';
 import 'package:sport_platform/modules/matches/domain/match_list_view.dart';
@@ -20,6 +22,7 @@ import 'package:sport_platform/modules/matches/presentation/pages/match_detail_p
 import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
 import 'package:sport_platform/modules/rankings/presentation/widgets/event_leaders_tab.dart';
 import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:sport_platform/shared/widgets/empty_state.dart';
 import 'package:sport_platform/shared/widgets/underline_tabs.dart';
 
 /// El detalle de un torneo para el jugador, con la misma cabecera y pestañas sea cual sea su formato: Resumen, Partidos,
@@ -51,6 +54,9 @@ class _LeagueDetailPageState extends State<LeagueDetailPage> {
   String? _myPlayerId;
 
   EventModel get _event => widget.event;
+
+  /// El evento no se puede ver por ahora: la lista ya lo avisó o el backend acaba de negarlo.
+  bool get _isUnavailable => _event.isUnavailable || _notifier.isUnavailable;
 
   @override
   void initState() {
@@ -122,22 +128,33 @@ class _LeagueDetailPageState extends State<LeagueDetailPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             LeagueHeader(event: _event),
-            UnderlineTabs(
-              labels: [for (final tab in LeagueDetailTab.values) tab.translationKey.tr()],
-              selectedIndex: _tab.index,
-              onChanged: (index) => _selectTab(LeagueDetailTab.values[index]),
-            ),
-            Expanded(
-              child: IndexedStack(
-                index: _tab.index,
-                children: [for (final tab in LeagueDetailTab.values) _openedTabs.contains(tab) ? _buildTab(tab) : const SizedBox.shrink()],
+            if (_isUnavailable)
+              Expanded(child: _buildUnavailableNotice())
+            else ...[
+              UnderlineTabs(
+                labels: [for (final tab in LeagueDetailTab.values) tab.translationKey.tr()],
+                selectedIndex: _tab.index,
+                onChanged: (index) => _selectTab(LeagueDetailTab.values[index]),
               ),
-            ),
+              Expanded(
+                child: IndexedStack(
+                  index: _tab.index,
+                  children: [for (final tab in LeagueDetailTab.values) _openedTabs.contains(tab) ? _buildTab(tab) : const SizedBox.shrink()],
+                ),
+              ),
+            ],
           ],
         ),
       ),
     );
   }
+
+  /// Lo único que ve el jugador de un evento no disponible: sin pestañas ni datos, y sin hablar de planes o pagos.
+  Widget _buildUnavailableNotice() => EmptyState(
+        icon: Icons.lock_clock_outlined,
+        title: LocaleKeys.event_unavailable_title.tr(),
+        subtitle: EventAccessError.eventUnavailable.translationKey.tr(),
+      );
 
   Widget _buildTab(LeagueDetailTab tab) => switch (tab) {
         LeagueDetailTab.summary => _buildSummaryTab(),

@@ -1041,21 +1041,24 @@
           "description": "Cuentas del propietario de la plataforma: ven y gestionan todas las organizaciones.",
           "create": "Nuevo propietario",
           "empty": "Aún no hay propietarios registrados.",
-          "no_matches": "Ningún propietario coincide con «{term}»."
+          "no_matches": "Ningún propietario coincide con «{term}».",
+          "per_organization": "Propietarios: {count}"
         },
         "admins": {
           "label": "Administradores",
           "description": "Cuentas con acceso a la gestión de la plataforma.",
           "create": "Nuevo administrador",
           "empty": "Aún no hay administradores registrados.",
-          "no_matches": "Ningún administrador coincide con «{term}»."
+          "no_matches": "Ningún administrador coincide con «{term}».",
+          "per_organization": "Administradores: {count}"
         },
         "app_users": {
           "label": "Usuarios de la app",
           "description": "Cuentas de las personas que usan la aplicación.",
           "create": "Nuevo usuario",
           "empty": "Aún no hay usuarios de la app registrados.",
-          "no_matches": "Ningún usuario de la app coincide con «{term}»."
+          "no_matches": "Ningún usuario de la app coincide con «{term}».",
+          "per_organization": "Usuarios de la app: {count}"
         }
       },
       "actions": {
@@ -1123,6 +1126,15 @@
         "reactivate_error": "No se pudo reactivar la cuenta.",
         "cannot_suspend_yourself": "No puedes suspender tu propia cuenta: tiene que hacerlo otro administrador.",
         "platform_owner_protected": "Solo el propietario de la plataforma puede suspender la cuenta de otro propietario."
+      },
+      "view_mode": {
+        "by_organization": "Por organización",
+        "all": "Todas"
+      },
+      "browse": {
+        "root": "Todas las organizaciones",
+        "back_to": "Volver a «{name}»",
+        "choose_hint": "Elige una organización, o al propietario, para ver sus cuentas."
       }
     },
     "sport_complexes": {
@@ -2458,5 +2470,10 @@
         "in_use": "No se puede eliminar la organización porque todavía tiene usuarios, eventos o equipos. Elimínalos primero, o suspende la organización para cortarle el acceso."
       }
     }
+  },
+  "event_unavailable": {
+    "title": "Evento no disponible",
+    "badge": "No disponible",
+    "EVENT_UNAVAILABLE": "No puedes acceder a este evento temporalmente porque la organización propietaria tiene un inconveniente. Vuelve a intentarlo más tarde."
   }
 }

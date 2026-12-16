@@ -14,21 +14,26 @@ import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_p
 import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_screen.dart';
 import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_error_codes.dart';
+import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
 import 'package:sport_platform/modules/admin/users/presentation/providers/users_notifier.dart';
+import 'package:sport_platform/modules/admin/users/presentation/widgets/user_browse_bar.dart';
 import 'package:sport_platform/modules/admin/users/presentation/widgets/user_form_sheet.dart';
+import 'package:sport_platform/modules/admin/users/presentation/widgets/user_organization_card.dart';
 import 'package:sport_platform/modules/admin/users/presentation/widgets/user_row_card.dart';
 import 'package:sport_platform/modules/admin/users/presentation/widgets/user_statistics_sheet.dart';
 import 'package:sport_platform/shared/widgets/app_search_field.dart';
 import 'package:sport_platform/shared/widgets/app_snackbar.dart';
 import 'package:sport_platform/shared/widgets/confirmation_dialog.dart';
 import 'package:sport_platform/shared/widgets/header_icon_button.dart';
+import 'package:sport_platform/shared/widgets/scope_segmented.dart';
 import 'package:sport_platform/shared/widgets/underline_tabs.dart';
 
 /// Usuarios (`/users`): las cuentas en tres pestañas (propietarios, administradores y usuarios de la app) paginadas por el
 /// servidor, con búsqueda y conteo por pestaña; alta, edición, roles, suspensión, borrado y, en la pestaña de la app, las
-/// estadísticas del jugador.
+/// estadísticas del jugador. El propietario lee los administradores y los usuarios de la app separados por organización (una
+/// tarjeta por organización y, al entrar, sus cuentas) o todos juntos.
 class AdminUsersPage extends StatefulWidget {
   final MenuItemModel item;
 
@@ -139,9 +144,72 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
             child: Text(section.descriptionKey.tr(), style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
           ),
         ),
-        Expanded(child: _buildList()),
+        if (_notifier.canSplitByOrganization) _buildViewModeSwitch(),
+        if (_notifier.isBrowsingByOrganization) _buildBrowseBar(),
+        Expanded(child: _notifier.isChoosingOrganization ? _buildOrganizationChoices() : _buildList()),
         _buildPaginationBar(),
       ],
+    );
+  }
+
+  Widget _buildViewModeSwitch() => Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, AppSpacing.sm),
+        child: ScopeSegmented<UsersViewMode>(
+          options: [
+            ScopeOption(value: UsersViewMode.byOrganization, label: LocaleKeys.admin_users_view_mode_by_organization.tr()),
+            ScopeOption(value: UsersViewMode.all, label: LocaleKeys.admin_users_view_mode_all.tr()),
+          ],
+          selected: _notifier.viewMode,
+          onChanged: _notifier.selectViewMode,
+        ),
+      );
+
+  Widget _buildBrowseBar() {
+    final selection = _notifier.selectedOrganization;
+    final steps = buildUserBrowseSteps(
+      rootLabel: LocaleKeys.admin_users_browse_root.tr(),
+      selection: selection,
+      selectionLabel: selection == null ? '' : _labelOfSelection(selection),
+    );
+    return UserBrowseBar(steps: steps, onBack: () => _notifier.selectOrganization(null), onStepTap: _notifier.selectOrganization);
+  }
+
+  /// El nombre de la organización a la que entró el propietario, con las palabras fijas si no tiene o no se pudo leer.
+  String _labelOfSelection(UserOrganizationSelection selection) {
+    final id = selection.organizationId;
+    return userOrganizationChoiceLabel(UserOrganizationChoice(organizationId: id, name: id == null ? null : _notifier.organizationNames[id], accounts: 0));
+  }
+
+  /// El primer paso: una tarjeta por organización, con cuántas cuentas tiene la pestaña abierta.
+  Widget _buildOrganizationChoices() {
+    final choices = _notifier.organizationChoices;
+    return AdminAsyncBody(
+      isLoading: _notifier.isLoadingOrganizations,
+      errorMessage: _notifier.errorKey?.tr(),
+      onRetry: _notifier.reload,
+      isEmpty: choices.isEmpty,
+      emptyState: _buildEmptyState(),
+      child: RefreshIndicator(
+        onRefresh: _notifier.reload,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, AppSpacing.listBottom * 3),
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+              child: Text(LocaleKeys.admin_users_browse_choose_hint.tr(), style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
+            ),
+            for (final choice in choices)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: UserOrganizationCard(
+                  choice: choice,
+                  figureKey: _notifier.section.organizationCountKey,
+                  onTap: () => _notifier.selectOrganization(UserOrganizationSelection(choice.organizationId)),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -211,13 +279,16 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
     );
     return UserRowCard(
       user: user,
-      organizationLabel: _notifier.isPlatformOwner ? _organizationLabelOf(user) : null,
+      organizationLabel: _showsOrganizationOnRows ? _organizationLabelOf(user) : null,
       onEdit: () => _createOrEdit(user: user),
       onDelete: () => _delete(user),
       onStatistics: section.showsStatistics ? () => UserStatisticsSheet.show(context, user) : null,
       onChangeSuspension: canChangeSuspensionOfUser ? () => _changeSuspension(user) : null,
     );
   }
+
+  /// Dentro de una organización su nombre ya está en las migas, así que repetirlo en cada fila sobra.
+  bool get _showsOrganizationOnRows => _notifier.isPlatformOwner && !(_notifier.isBrowsingByOrganization && _notifier.selectedOrganization != null);
 
   /// La organización de la cuenta para el propietario: su nombre, «Organización sin nombre» si no se pudo leer o «Plataforma».
   String _organizationLabelOf(AdminUserModel user) {

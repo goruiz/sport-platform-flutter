@@ -144,6 +144,8 @@ class ApiEndpoints {
   static const String usersCounts = '/users/counts';
   /// La lista paginada de una pestaña de usuarios (el último tramo de la ruta es el `apiPath` de la sección).
   static String usersBySection(String section) => '/users/$section';
+  /// Cuántas cuentas de una pestaña tiene cada organización (solo el propietario); `admins` o `regular`.
+  static String usersOrganizationCounts(String section) => '/users/$section/organization-counts';
   static String userSuspension(String id) => '/users/$id/suspension';
   static const String usersRoles = '/users-roles';
   static String usersRolesByUser(String userId) => '/users-roles/by-user/$userId';

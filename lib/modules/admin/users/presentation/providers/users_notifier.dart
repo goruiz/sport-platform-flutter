@@ -10,6 +10,8 @@ import 'package:sport_platform/modules/admin/users/data/datasource/user_roles_se
 import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
 import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
 import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
 
@@ -70,6 +72,12 @@ class UsersNotifier extends ChangeNotifier {
   String _appliedSearch = '';
   Timer? _searchTimer;
 
+  /// El propietario lee los administradores y los usuarios de la app separados por organización y puede pasar a la lista entera.
+  UsersViewMode _viewMode = UsersViewMode.byOrganization;
+  UserOrganizationSelection? _selectedOrganization;
+  List<UserOrganizationCountModel>? _organizationCounts;
+  bool _isLoadingOrganizations = false;
+
   PageResult<AdminUserModel>? _page;
   UserCountsModel? _counts;
   List<AssignableRoleModel> _availableRoles = const [];
@@ -81,6 +89,7 @@ class UsersNotifier extends ChangeNotifier {
 
   int _pageRequestNumber = 0;
   int _countsRequestNumber = 0;
+  int _organizationsRequestNumber = 0;
   bool _isDisposed = false;
 
   UserSection get section => _section;
@@ -91,6 +100,24 @@ class UsersNotifier extends ChangeNotifier {
   List<AssignableRoleModel> get availableRoles => _availableRoles;
   Map<String, String> get organizationNames => _organizationNames;
   bool get isLoading => _isLoading;
+
+  UsersViewMode get viewMode => _viewMode;
+  UserOrganizationSelection? get selectedOrganization => _selectedOrganization;
+  bool get isLoadingOrganizations => _isLoadingOrganizations;
+
+  /// Solo el propietario ve varias organizaciones, y solo las pestañas de cuentas que pertenecen a una se pueden separar.
+  bool get canSplitByOrganization => isPlatformOwner && _section.splitsByOrganization;
+  bool get isBrowsingByOrganization => canSplitByOrganization && _viewMode == UsersViewMode.byOrganization;
+
+  /// El primer paso: las tarjetas de las organizaciones, antes de entrar en una. Mientras tanto no se lee ninguna página.
+  bool get isChoosingOrganization => isBrowsingByOrganization && _selectedOrganization == null;
+
+  /// Las tarjetas del primer paso, para la búsqueda aplicada.
+  List<UserOrganizationChoice> get organizationChoices =>
+      buildOrganizationChoices(counts: _organizationCounts ?? const [], organizationNames: _organizationNames, isSearching: _appliedSearch.isNotEmpty);
+
+  /// La organización en la que arranca una cuenta nueva: aquella en la que está el propietario, si está dentro de una.
+  String? get organizationForNewUser => isBrowsingByOrganization ? _selectedOrganization?.organizationId : null;
 
   /// La clave del texto de por qué falló la lectura de la página; null si no falló.
   String? get errorKey => _errorKey;
@@ -111,21 +138,46 @@ class UsersNotifier extends ChangeNotifier {
   Future<void> load() async {
     unawaited(_loadLookups());
     unawaited(_loadCounts());
+    unawaited(_loadOrganizationCounts());
     await _loadPage();
   }
 
   /// Vuelve a leer la página **en la que se está** y los conteos (tras guardar o borrar una cuenta).
   Future<void> reload() async {
     unawaited(_loadCounts());
+    unawaited(_loadOrganizationCounts());
     await _loadPage();
   }
 
   void selectSection(UserSection newSection) {
     if (newSection == _section) return;
     _section = newSection;
-    // Se vacía para no enseñar por un instante las filas de la pestaña anterior.
+    _startOverFromTheOrganizations();
+  }
+
+  void selectViewMode(UsersViewMode mode) {
+    if (mode == _viewMode) return;
+    _viewMode = mode;
+    _startOverFromTheOrganizations();
+  }
+
+  /// Entra en una organización (o en las cuentas del propietario); null vuelve a las tarjetas.
+  void selectOrganization(UserOrganizationSelection? selection) {
+    if (selection == _selectedOrganization) return;
+    _selectedOrganization = selection;
     _page = null;
     _pageIndex = 0;
+    unawaited(_loadPage());
+  }
+
+  /// Una pestaña o una vista que arranca desde las tarjetas: la organización y la página abiertas eran de la anterior.
+  void _startOverFromTheOrganizations() {
+    // Se vacía para no enseñar por un instante las filas ni las tarjetas de la pestaña anterior.
+    _page = null;
+    _organizationCounts = null;
+    _selectedOrganization = null;
+    _pageIndex = 0;
+    unawaited(_loadOrganizationCounts());
     unawaited(_loadPage());
   }
 
@@ -148,16 +200,29 @@ class UsersNotifier extends ChangeNotifier {
     _appliedSearch = term;
     _pageIndex = 0;
     unawaited(_loadCounts());
+    unawaited(_loadOrganizationCounts());
     unawaited(_loadPage());
   }
 
   Future<void> _loadPage() async {
     final requestNumber = ++_pageRequestNumber;
-    _isLoading = true;
     _errorKey = null;
+    if (isChoosingOrganization) {
+      // Elegir una organización no lee ninguna página; subir el número también descarta la que estuviera en camino.
+      _isLoading = false;
+      _notify();
+      return;
+    }
+    _isLoading = true;
     _notify();
     try {
-      final page = await _users.getPage(_section, page: _pageIndex, size: UserLimits.pageSize, search: _appliedSearch);
+      final page = await _users.getPage(
+        _section,
+        page: _pageIndex,
+        size: UserLimits.pageSize,
+        search: _appliedSearch,
+        organization: isBrowsingByOrganization ? _selectedOrganization : null,
+      );
       if (requestNumber != _pageRequestNumber) return;
       final fallbackPage = pageToFallBackTo(requestedPage: _pageIndex, returnedRows: page.content.length, totalPages: page.totalPages);
       if (fallbackPage != null) {
@@ -190,6 +255,34 @@ class UsersNotifier extends ChangeNotifier {
       if (requestNumber == _countsRequestNumber) _counts = null;
     }
     _notify();
+  }
+
+  /// Las tarjetas necesitan cuántas cuentas de la pestaña tiene cada organización, para la misma búsqueda; solo se leen mientras
+  /// el propietario separa por organización.
+  Future<void> _loadOrganizationCounts() async {
+    final requestNumber = ++_organizationsRequestNumber;
+    if (!isBrowsingByOrganization) {
+      _organizationCounts = null;
+      _isLoadingOrganizations = false;
+      _notify();
+      return;
+    }
+    _isLoadingOrganizations = true;
+    _notify();
+    try {
+      final counts = await _users.getOrganizationCounts(_section, search: _appliedSearch);
+      if (requestNumber == _organizationsRequestNumber) _organizationCounts = counts;
+    } catch (error, stackTrace) {
+      if (requestNumber != _organizationsRequestNumber) return;
+      AppLogger.error('UsersNotifier._loadOrganizationCounts', error, stackTrace);
+      _organizationCounts = null;
+      _errorKey = LocaleKeys.admin_users_errors_load;
+    } finally {
+      if (requestNumber == _organizationsRequestNumber) {
+        _isLoadingOrganizations = false;
+        _notify();
+      }
+    }
   }
 
   /// Los roles y las organizaciones sirven al formulario; si fallan se vuelven a pedir al abrirlo ([ensureRolesLoaded]).

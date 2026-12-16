@@ -1041,21 +1041,24 @@
           "description": "Platform owner accounts: they see and manage every organization.",
           "create": "New owner",
           "empty": "There are no owners yet.",
-          "no_matches": "No owner matches “{term}”."
+          "no_matches": "No owner matches “{term}”.",
+          "per_organization": "Owners: {count}"
         },
         "admins": {
           "label": "Administrators",
           "description": "Accounts with access to platform management.",
           "create": "New administrator",
           "empty": "There are no administrators yet.",
-          "no_matches": "No administrator matches “{term}”."
+          "no_matches": "No administrator matches “{term}”.",
+          "per_organization": "Administrators: {count}"
         },
         "app_users": {
           "label": "App users",
           "description": "Accounts of the people who use the app.",
           "create": "New user",
           "empty": "There are no app users yet.",
-          "no_matches": "No app user matches “{term}”."
+          "no_matches": "No app user matches “{term}”.",
+          "per_organization": "App users: {count}"
         }
       },
       "actions": {
@@ -1123,6 +1126,15 @@
         "reactivate_error": "The account could not be reactivated.",
         "cannot_suspend_yourself": "You cannot suspend your own account: another administrator has to do it.",
         "platform_owner_protected": "Only the platform owner can suspend the account of another owner."
+      },
+      "view_mode": {
+        "by_organization": "By organization",
+        "all": "All"
+      },
+      "browse": {
+        "root": "All organizations",
+        "back_to": "Back to “{name}”",
+        "choose_hint": "Choose an organization, or the owner, to see its accounts."
       }
     },
     "sport_complexes": {
@@ -2458,5 +2470,10 @@
         "in_use": "The organization can't be deleted because it still has users, events or teams. Delete them first, or suspend the organization to cut off its access."
       }
     }
+  },
+  "event_unavailable": {
+    "title": "Event unavailable",
+    "badge": "Unavailable",
+    "EVENT_UNAVAILABLE": "You cannot access this event for now because the organization that owns it has a problem. Please try again later."
   }
 }

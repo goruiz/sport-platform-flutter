@@ -960,18 +960,21 @@ abstract class  LocaleKeys {
   static const admin_users_sections_owners_create = 'admin.users.sections.owners.create';
   static const admin_users_sections_owners_empty = 'admin.users.sections.owners.empty';
   static const admin_users_sections_owners_no_matches = 'admin.users.sections.owners.no_matches';
+  static const admin_users_sections_owners_per_organization = 'admin.users.sections.owners.per_organization';
   static const admin_users_sections_owners = 'admin.users.sections.owners';
   static const admin_users_sections_admins_label = 'admin.users.sections.admins.label';
   static const admin_users_sections_admins_description = 'admin.users.sections.admins.description';
   static const admin_users_sections_admins_create = 'admin.users.sections.admins.create';
   static const admin_users_sections_admins_empty = 'admin.users.sections.admins.empty';
   static const admin_users_sections_admins_no_matches = 'admin.users.sections.admins.no_matches';
+  static const admin_users_sections_admins_per_organization = 'admin.users.sections.admins.per_organization';
   static const admin_users_sections_admins = 'admin.users.sections.admins';
   static const admin_users_sections_app_users_label = 'admin.users.sections.app_users.label';
   static const admin_users_sections_app_users_description = 'admin.users.sections.app_users.description';
   static const admin_users_sections_app_users_create = 'admin.users.sections.app_users.create';
   static const admin_users_sections_app_users_empty = 'admin.users.sections.app_users.empty';
   static const admin_users_sections_app_users_no_matches = 'admin.users.sections.app_users.no_matches';
+  static const admin_users_sections_app_users_per_organization = 'admin.users.sections.app_users.per_organization';
   static const admin_users_sections_app_users = 'admin.users.sections.app_users';
   static const admin_users_sections = 'admin.users.sections';
   static const admin_users_actions_statistics = 'admin.users.actions.statistics';
@@ -1033,6 +1036,13 @@ abstract class  LocaleKeys {
   static const admin_users_suspension_cannot_suspend_yourself = 'admin.users.suspension.cannot_suspend_yourself';
   static const admin_users_suspension_platform_owner_protected = 'admin.users.suspension.platform_owner_protected';
   static const admin_users_suspension = 'admin.users.suspension';
+  static const admin_users_view_mode_by_organization = 'admin.users.view_mode.by_organization';
+  static const admin_users_view_mode_all = 'admin.users.view_mode.all';
+  static const admin_users_view_mode = 'admin.users.view_mode';
+  static const admin_users_browse_root = 'admin.users.browse.root';
+  static const admin_users_browse_back_to = 'admin.users.browse.back_to';
+  static const admin_users_browse_choose_hint = 'admin.users.browse.choose_hint';
+  static const admin_users_browse = 'admin.users.browse';
   static const admin_users = 'admin.users';
   static const admin_sport_complexes_search_hint = 'admin.sport_complexes.search_hint';
   static const admin_sport_complexes_new_complex = 'admin.sport_complexes.new_complex';
@@ -2211,5 +2221,9 @@ abstract class  LocaleKeys {
   static const admin_organizations_errors = 'admin.organizations.errors';
   static const admin_organizations = 'admin.organizations';
   static const admin = 'admin';
+  static const event_unavailable_title = 'event_unavailable.title';
+  static const event_unavailable_badge = 'event_unavailable.badge';
+  static const event_unavailable_EVENT_UNAVAILABLE = 'event_unavailable.EVENT_UNAVAILABLE';
+  static const event_unavailable = 'event_unavailable';
 
 }

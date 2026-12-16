@@ -1,12 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
 import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
 import 'package:sport_platform/modules/admin/users/data/datasource/admin_users_service.dart';
 import 'package:sport_platform/modules/admin/users/data/datasource/user_roles_service.dart';
 import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
 import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
 import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
 import 'package:sport_platform/modules/admin/users/presentation/providers/users_notifier.dart';
 
@@ -14,9 +17,10 @@ class _PageCall {
   final UserSection section;
   final int page;
   final String search;
+  final UserOrganizationSelection? organization;
   final Completer<PageResult<AdminUserModel>> completer = Completer();
 
-  _PageCall(this.section, this.page, this.search);
+  _PageCall(this.section, this.page, this.search, this.organization);
 }
 
 /// Un servicio de usuarios que no sale a la red: cada lectura de página queda esperando a que el test la responda.
@@ -24,12 +28,26 @@ class _FakeUsersService extends AdminUsersService {
   final List<_PageCall> pageCalls = [];
   final List<String> countSearches = [];
   final List<String> createdEmails = [];
+  final List<({UserSection section, String search})> organizationCountCalls = [];
+  List<UserOrganizationCountModel> organizationCounts = const [];
 
   @override
-  Future<PageResult<AdminUserModel>> getPage(UserSection section, {required int page, required int size, required String search}) {
-    final call = _PageCall(section, page, search);
+  Future<PageResult<AdminUserModel>> getPage(
+    UserSection section, {
+    required int page,
+    required int size,
+    required String search,
+    UserOrganizationSelection? organization,
+  }) {
+    final call = _PageCall(section, page, search, organization);
     pageCalls.add(call);
     return call.completer.future;
+  }
+
+  @override
+  Future<List<UserOrganizationCountModel>> getOrganizationCounts(UserSection section, {required String search}) async {
+    organizationCountCalls.add((section: section, search: search));
+    return organizationCounts;
   }
 
   @override
@@ -43,6 +61,15 @@ class _FakeUsersService extends AdminUsersService {
     createdEmails.add(request['email'] as String);
     return AdminUserModel(id: 'new', email: request['email'] as String);
   }
+}
+
+class _FakeOrganizationNames extends OrganizationNamesService {
+  final Map<String, String> names;
+
+  _FakeOrganizationNames(this.names);
+
+  @override
+  Future<Map<String, String>> getNamesById() async => names;
 }
 
 class _FakeRolesService extends UserRolesService {
@@ -175,5 +202,143 @@ void main() {
     expect(result.failedRoleChanges, 1);
     expect(roles.assigned, ['r1']);
     expect(users.createdEmails, ['nuevo@correo.com']);
+  });
+  group('el propietario separado por organización', () {
+    const north = UserOrganizationSelection('org-norte');
+
+    _FakeUsersService usersWithTwoOrganizations() => _FakeUsersService()
+      ..organizationCounts = const [
+        UserOrganizationCountModel(organizationId: 'org-norte', accounts: 4),
+        UserOrganizationCountModel(organizationId: null, accounts: 1),
+      ];
+
+    UsersNotifier ownerNotifier(_FakeUsersService users) => UsersNotifier(
+          isPlatformOwner: true,
+          users: users,
+          roles: _FakeRolesService(),
+          organizations: _FakeOrganizationNames(const {'org-norte': 'Liga Norte', 'org-sur': 'Liga Sur'}),
+          searchPause: const Duration(milliseconds: 20),
+        );
+
+    test('arranca en las tarjetas de las organizaciones y no lee ninguna página', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+
+      notifier.selectSection(UserSection.admins);
+      users.pageCalls.clear();
+      await notifier.load();
+      await _settle();
+
+      expect(notifier.isChoosingOrganization, isTrue);
+      expect(users.pageCalls, isEmpty);
+      expect(users.organizationCountCalls.last.section, UserSection.admins);
+      expect([for (final choice in notifier.organizationChoices) (choice.organizationId, choice.accounts)], [
+        ('org-norte', 4),
+        ('org-sur', 0),
+        (null, 1),
+      ]);
+    });
+
+    test('entrar en una organización lee sus cuentas con ese filtro y volver deja otra vez las tarjetas', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+      notifier.selectSection(UserSection.admins);
+      await notifier.load();
+      await _settle();
+      users.pageCalls.clear();
+
+      notifier.selectOrganization(north);
+      expect(users.pageCalls.single.organization, north);
+      users.pageCalls.single.completer.complete(_page(['ana@norte.com']));
+      await _settle();
+      expect(notifier.isChoosingOrganization, isFalse);
+      expect(notifier.page!.content.single.email, 'ana@norte.com');
+      expect(notifier.organizationForNewUser, 'org-norte');
+
+      notifier.selectOrganization(null);
+      await _settle();
+      expect(notifier.isChoosingOrganization, isTrue);
+      expect(notifier.organizationForNewUser, isNull);
+    });
+
+    test('«Todas» lee la lista entera, sin filtro ni conteos por organización', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+      notifier.selectSection(UserSection.admins);
+      await notifier.load();
+      await _settle();
+      final countCallsBefore = users.organizationCountCalls.length;
+      users.pageCalls.clear();
+
+      notifier.selectViewMode(UsersViewMode.all);
+
+      expect(users.pageCalls.single.organization, isNull);
+      expect(notifier.isChoosingOrganization, isFalse);
+      await _settle();
+      expect(users.organizationCountCalls.length, countCallsBefore);
+    });
+
+    test('cambiar de pestaña vuelve a las tarjetas aunque hubiera entrado en una organización', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+      notifier.selectSection(UserSection.admins);
+      await notifier.load();
+      notifier.selectOrganization(north);
+
+      notifier.selectSection(UserSection.appUsers);
+      await _settle();
+
+      expect(notifier.selectedOrganization, isNull);
+      expect(notifier.isChoosingOrganization, isTrue);
+      expect(users.organizationCountCalls.last.section, UserSection.appUsers);
+    });
+
+    test('la pestaña de propietarios no se separa: sus cuentas no son de ninguna organización', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+
+      final load = notifier.load();
+
+      expect(notifier.section, UserSection.owners);
+      expect(notifier.canSplitByOrganization, isFalse);
+      expect(users.pageCalls.single.organization, isNull);
+      users.pageCalls.single.completer.complete(_page(['dueno@correo.com']));
+      await load;
+    });
+
+    test('buscar repite los conteos con la búsqueda y solo deja las organizaciones con coincidencias', () async {
+      final users = usersWithTwoOrganizations();
+      final notifier = ownerNotifier(users);
+      addTearDown(notifier.dispose);
+      notifier.selectSection(UserSection.admins);
+      await notifier.load();
+      await _settle();
+      users.organizationCounts = const [UserOrganizationCountModel(organizationId: 'org-norte', accounts: 1)];
+
+      notifier.search('ana');
+      await _settle();
+
+      expect(users.organizationCountCalls.last.search, 'ana');
+      expect([for (final choice in notifier.organizationChoices) choice.organizationId], ['org-norte']);
+    });
+  });
+
+  test('quien no es propietario nunca separa por organización', () async {
+    final users = _FakeUsersService();
+    final notifier = _notifier(users);
+    addTearDown(notifier.dispose);
+
+    final load = notifier.load();
+    users.pageCalls.single.completer.complete(_page(['a']));
+    await load;
+
+    expect(notifier.canSplitByOrganization, isFalse);
+    expect(notifier.isChoosingOrganization, isFalse);
+    expect(users.organizationCountCalls, isEmpty);
   });
 }

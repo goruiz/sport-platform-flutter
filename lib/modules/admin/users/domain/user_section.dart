@@ -16,33 +16,39 @@ enum UserSection {
   owners(
     apiPath: 'owners',
     requiresPlatformOwner: true,
+    splitsByOrganization: false,
     showsStatistics: false,
     initialRole: UserSectionRole.owner,
     labelKey: LocaleKeys.admin_users_sections_owners_label,
     descriptionKey: LocaleKeys.admin_users_sections_owners_description,
     createKey: LocaleKeys.admin_users_sections_owners_create,
+    organizationCountKey: LocaleKeys.admin_users_sections_owners_per_organization,
     emptyKey: LocaleKeys.admin_users_sections_owners_empty,
     noMatchesKey: LocaleKeys.admin_users_sections_owners_no_matches,
   ),
   admins(
     apiPath: 'admins',
     requiresPlatformOwner: false,
+    splitsByOrganization: true,
     showsStatistics: false,
     initialRole: UserSectionRole.administrator,
     labelKey: LocaleKeys.admin_users_sections_admins_label,
     descriptionKey: LocaleKeys.admin_users_sections_admins_description,
     createKey: LocaleKeys.admin_users_sections_admins_create,
+    organizationCountKey: LocaleKeys.admin_users_sections_admins_per_organization,
     emptyKey: LocaleKeys.admin_users_sections_admins_empty,
     noMatchesKey: LocaleKeys.admin_users_sections_admins_no_matches,
   ),
   appUsers(
     apiPath: 'regular',
     requiresPlatformOwner: false,
+    splitsByOrganization: true,
     showsStatistics: true,
     initialRole: null,
     labelKey: LocaleKeys.admin_users_sections_app_users_label,
     descriptionKey: LocaleKeys.admin_users_sections_app_users_description,
     createKey: LocaleKeys.admin_users_sections_app_users_create,
+    organizationCountKey: LocaleKeys.admin_users_sections_app_users_per_organization,
     emptyKey: LocaleKeys.admin_users_sections_app_users_empty,
     noMatchesKey: LocaleKeys.admin_users_sections_app_users_no_matches,
   );
@@ -50,11 +56,13 @@ enum UserSection {
   const UserSection({
     required this.apiPath,
     required this.requiresPlatformOwner,
+    required this.splitsByOrganization,
     required this.showsStatistics,
     required this.initialRole,
     required this.labelKey,
     required this.descriptionKey,
     required this.createKey,
+    required this.organizationCountKey,
     required this.emptyKey,
     required this.noMatchesKey,
   });
@@ -65,6 +73,9 @@ enum UserSection {
   /// Solo el propietario tiene esta pestaña: el backend se la niega a cualquier otro.
   final bool requiresPlatformOwner;
 
+  /// El propietario puede leer esta pestaña separada por organización; la de propietarios no, porque esas cuentas no son de ninguna.
+  final bool splitsByOrganization;
+
   /// Solo las cuentas de la app son jugadores, así que solo ellas tienen estadísticas.
   final bool showsStatistics;
 
@@ -73,6 +84,9 @@ enum UserSection {
   final String labelKey;
   final String descriptionKey;
   final String createKey;
+
+  /// La cifra de la tarjeta de una organización («Administradores: 3»); se rellena con `{count}`.
+  final String organizationCountKey;
   final String emptyKey;
 
   /// Se rellena con `{term}`, la búsqueda.

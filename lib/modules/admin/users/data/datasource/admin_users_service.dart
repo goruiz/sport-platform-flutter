@@ -4,6 +4,8 @@ import 'package:sport_platform/core/network/response_parser.dart';
 import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
 import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
 import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
 import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
 
 /// Las cuentas: la lista paginada de cada pestaña, sus conteos, el alta, la edición, la suspensión y el borrado.
@@ -13,12 +15,27 @@ class AdminUsersService {
   AdminUsersService({DioClient? client}) : _client = client ?? DioClient();
 
   /// Una página de las cuentas de [section], ordenadas por nombre. El backend nunca responde más que su tamaño máximo.
-  Future<PageResult<AdminUserModel>> getPage(UserSection section, {required int page, required int size, required String search}) async {
+  /// Con [organization] la página se limita a las cuentas de esa organización (o a las del propietario).
+  Future<PageResult<AdminUserModel>> getPage(
+    UserSection section, {
+    required int page,
+    required int size,
+    required String search,
+    UserOrganizationSelection? organization,
+  }) async {
     final response = await _client.get(
       ApiEndpoints.usersBySection(section.apiPath),
-      queryParams: {'page': page, 'size': size, ..._searchParams(search)},
+      queryParams: {'page': page, 'size': size, ..._searchParams(search), if (organization != null) 'organization': organization.param},
     );
     return PageResult.fromJson(ResponseParser.toMap(response.data), (json) => AdminUserModel.fromJson(json), resource: 'página de usuarios');
+  }
+
+  /// Cuántas cuentas de [section] tiene cada organización para la búsqueda; solo el propietario puede pedirlo.
+  Future<List<UserOrganizationCountModel>> getOrganizationCounts(UserSection section, {required String search}) async {
+    final response = await _client.get(ApiEndpoints.usersOrganizationCounts(section.apiPath), queryParams: _searchParams(search));
+    return [
+      for (final row in ResponseParser.toList(response.data).whereType<Map<String, dynamic>>()) UserOrganizationCountModel.fromJson(row),
+    ];
   }
 
   /// El número de cada pestaña. Solo depende de la búsqueda, no de la página.
