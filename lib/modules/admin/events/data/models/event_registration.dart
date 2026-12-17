@@ -7,7 +7,11 @@ class EventRegistration {
   final String teamName;
   final String eventId;
 
-  const EventRegistration({required this.id, required this.teamId, required this.teamName, required this.eventId});
+  /// El evento tiene más equipos de los que cubre el plan y este está entre los últimos inscritos: mientras siga inscrito no
+  /// se puede generar el calendario. Quitarlo es posible.
+  final bool isLockedByPlan;
+
+  const EventRegistration({required this.id, required this.teamId, required this.teamName, required this.eventId, this.isLockedByPlan = false});
 
   factory EventRegistration.fromJson(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'inscripción');
@@ -16,6 +20,7 @@ class EventRegistration {
       teamId: reader.requiredString('teamId'),
       teamName: reader.textOrEmpty('teamName'),
       eventId: reader.requiredString('eventId'),
+      isLockedByPlan: reader.flag('lockedByPlan'),
     );
   }
 }

@@ -2240,7 +2240,9 @@
           "max_below_min": "Darf nicht unter dem Minimum liegen",
           "min_value": "Muss mindestens {min} sein",
           "integer": "Muss eine ganze Zahl sein"
-        }
+        },
+        "format_not_in_plan": "nicht in deinem Tarif",
+        "formats_plan_hint": "Die markierten Formate sind in deinem Tarif nicht enthalten. Wechsle zu einem höheren Tarif, um sie zu nutzen."
       },
       "delete": {
         "warning": "Sie erscheint nicht mehr im Panel und in der App."
@@ -2727,6 +2729,51 @@
         "yesterday": "gestern",
         "in_days": "in {count} Tagen",
         "days_ago": "vor {count} Tagen"
+      },
+      "plan_limit": {
+        "events": "Dein Tarif hat das Maximum an aktiven Events erreicht. Wechsle zu einem höheren Tarif, um weitere zu erstellen.",
+        "teams": "Dein Tarif hat das Maximum an Teams pro Event erreicht. Wechsle zu einem höheren Tarif, um mehr anzumelden.",
+        "complexes": "Dein Tarif hat das Maximum an Sportanlagen erreicht. Wechsle zu einem höheren Tarif, um weitere zu erstellen.",
+        "administrators": "Dein Tarif hat das Maximum an Administratoren erreicht. Wenn du das Konto gerade erstellt hast, wurde es ohne die Administratorrolle gespeichert. Wechsle zu einem höheren Tarif, um weitere hinzuzufügen.",
+        "format": "Dieses Event-Format ist in deinem Tarif nicht enthalten. Wechsle zu einem höheren Tarif, um es zu nutzen.",
+        "export": "Dein Tarif enthält keinen Export von Berichten (PDF und Excel). Wechsle zu einem höheren Tarif."
+      },
+      "plan_lock": {
+        "badge": "Außerhalb deines Tarifs",
+        "administrators": {
+          "notice": "Einige Administratoren liegen außerhalb deines aktuellen Tarifs und erscheinen abgeblendet: Sie können nur ansehen, bis du deinen Tarif wieder aktivierst. Wenn du sie nicht mehr brauchst, kannst du sie löschen; die zuerst erstellten Administratoren bleiben immer erhalten.",
+          "badge_hint": "Dein aktueller Tarif deckt weniger Administratoren ab. Dieses Konto kann nur ansehen, bis du deinen Tarif wieder aktivierst oder überzählige Administratoren löschst."
+        },
+        "events": {
+          "badge_hint": "Dein aktueller Tarif deckt weniger aktive Veranstaltungen ab (oder enthält ihr Format nicht). Diese Veranstaltung ist gesperrt und Spieler können sie nicht betreten, bis du deinen Tarif wieder aktivierst.",
+          "card_note": "Gesperrt: Du kannst sie nur löschen. Aktiviere deinen Tarif wieder, um sie erneut zu verwalten, oder lösche Veranstaltungen, die du nicht mehr nutzt."
+        },
+        "complexes": {
+          "badge_hint": "Dein aktueller Tarif deckt weniger Sportanlagen ab. Diese Anlage kann nicht bearbeitet werden, bis du deinen Tarif wieder aktivierst."
+        },
+        "teams": {
+          "badge_hint": "Dein aktueller Tarif deckt weniger Teams pro Veranstaltung ab. Der Spielplan kann nicht erzeugt werden, solange dieses Team angemeldet bleibt."
+        },
+        "notice": {
+          "action": "Meinen Tarif ansehen",
+          "account_locked": {
+            "title": "Dein Konto ist schreibgeschützt.",
+            "text": "Der Tarif deiner Organisation deckt weniger Administratoren ab, als sie hat. Du kannst alles ansehen, aber nichts ändern, bis der Tarif wieder aktiviert oder die überzähligen Administratoren gelöscht sind."
+          },
+          "items_locked": {
+            "title": "Dein Tarif deckt nicht alles ab, was du hast.",
+            "text": "{count} Elemente sind gesperrt und erscheinen abgeblendet: Sie können nicht bearbeitet werden und Spieler können gesperrte Veranstaltungen nicht betreten. Aktiviere deinen Tarif wieder, um sie zurückzubekommen, oder lösche die, die du nicht mehr nutzt."
+          },
+          "grace": {
+            "title": "Dein Tarif ist abgelaufen.",
+            "text": "Du behältst ihn bis zum {date}. Zahle vorher, um nicht zu Kostenlos zurückzufallen und den Zugriff auf das Vorhandene nicht zu verlieren."
+          }
+        },
+        "errors": {
+          "admin_locked": "Dein Konto ist schreibgeschützt, weil der Tarif deiner Organisation weniger Administratoren abdeckt. Aktiviere den Tarif wieder oder lösche überzählige Administratoren.",
+          "item_locked": "Das ist gesperrt, weil dein aktueller Tarif es nicht mehr abdeckt. Aktiviere deinen Tarif wieder, um es zu verwalten; bis dahin kannst du es nur löschen.",
+          "teams_over_limit": "Diese Veranstaltung hat mehr Teams, als dein Tarif abdeckt. Entferne die überzähligen (die zuletzt angemeldeten) oder wechsle zu einem höheren Tarif."
+        }
       }
     }
   },

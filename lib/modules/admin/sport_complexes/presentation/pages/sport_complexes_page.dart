@@ -6,6 +6,8 @@ import 'package:sport_platform/core/services/external_launcher.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_lock_badge.dart';
 import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
 import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
 import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
@@ -58,6 +60,7 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
       onSave: (request) async =>
           name = (await _notifier.createComplex(request)).name,
     );
+    if (saved) refreshPlanAccess();
     if (saved && mounted) {
       AppSnackbar.success(
         context,
@@ -388,6 +391,11 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
   }
 
   Widget _placeCard(ComplexPlace place) {
+    final isLocked = place.complex?.isLockedByPlan ?? false;
+    return PlanLockedFade(isLocked: isLocked, child: _placeRow(place, isLocked));
+  }
+
+  Widget _placeRow(ComplexPlace place, bool isLocked) {
     final complex = place.complex;
     return AdminRowCard(
       title: complex?.name ??
@@ -401,6 +409,7 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
           LocaleKeys.admin_sport_complexes_browse_no_complex_hint.tr(),
       ],
       badges: [
+        if (isLocked) PlanLockBadge(hint: LocaleKeys.admin_billing_plan_lock_complexes_badge_hint.tr()),
         if (complex != null)
           _CountBadge(
             label: LocaleKeys.admin_sport_complexes_courts_count.tr(
@@ -418,6 +427,7 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
             icon: Icons.edit_outlined,
             label: LocaleKeys.admin_common_edit.tr(),
             onTap: () => _editComplex(complex),
+            isEnabled: !isLocked,
           ),
           AdminRowAction(
             icon: Icons.delete_outline,
@@ -480,8 +490,8 @@ class _SportComplexesPageState extends State<SportComplexesPage> {
                 ),
               if (complex != null)
                 IconButton(
-                  tooltip: LocaleKeys.admin_common_edit.tr(),
-                  onPressed: () => _editComplex(complex),
+                  tooltip: complex.isLockedByPlan ? LocaleKeys.admin_billing_plan_lock_complexes_badge_hint.tr() : LocaleKeys.admin_common_edit.tr(),
+                  onPressed: complex.isLockedByPlan ? null : () => _editComplex(complex),
                   icon: const Icon(Icons.edit_outlined),
                 ),
               if (complex != null)

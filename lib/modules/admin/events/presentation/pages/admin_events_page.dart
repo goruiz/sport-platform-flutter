@@ -6,6 +6,8 @@ import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
 import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_lock_badge.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_browse_models.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_browse_rules.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_error_code.dart';
@@ -63,6 +65,7 @@ class _AdminEventsPageState extends State<AdminEventsPage> {
         _notifier.focusOn(event);
       },
     );
+    if (saved) refreshPlanAccess();
     if (saved && mounted) AppSnackbar.success(context, LocaleKeys.admin_common_created.tr());
   }
 
@@ -77,6 +80,7 @@ class _AdminEventsPageState extends State<AdminEventsPage> {
         await _notifier.update(event.id, request);
       },
     );
+    if (saved) refreshPlanAccess();
     if (saved && mounted) AppSnackbar.success(context, LocaleKeys.admin_common_saved.tr());
   }
 
@@ -294,8 +298,11 @@ class _EventCard extends StatelessWidget {
     required this.onDelete,
   });
 
+  /// Un evento fuera del plan (o con un formato que el plan no incluye) va atenuado: solo se puede borrar.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PlanLockedFade(isLocked: event.isUnavailable, child: _buildCard(context));
+
+  Widget _buildCard(BuildContext context) {
     final palette = context.palette;
     final status = event.statusType;
     final timeline = describeEventTimeline(event.startDate, event.endDate, today);
@@ -318,7 +325,7 @@ class _EventCard extends StatelessWidget {
                 tooltip: LocaleKeys.admin_common_actions.tr(),
                 onSelected: (action) => action == 'edit' ? onEdit() : onDelete(),
                 itemBuilder: (_) => [
-                  PopupMenuItem(value: 'edit', child: Text(LocaleKeys.admin_common_edit.tr())),
+                  PopupMenuItem(value: 'edit', enabled: !event.isUnavailable, child: Text(LocaleKeys.admin_common_edit.tr())),
                   PopupMenuItem(value: 'delete', child: Text(LocaleKeys.admin_common_delete.tr())),
                 ],
               ),
@@ -328,6 +335,7 @@ class _EventCard extends StatelessWidget {
             spacing: AppSpacing.xs,
             runSpacing: AppSpacing.xs,
             children: [
+              if (event.isUnavailable) PlanLockBadge(hint: LocaleKeys.admin_billing_plan_lock_events_badge_hint.tr()),
               StatusPill(
                 label: status == null ? LocaleKeys.admin_events_no_status.tr() : eventStatusLabelKey(status).tr(),
                 tone: statusTone,
@@ -340,6 +348,10 @@ class _EventCard extends StatelessWidget {
           if (timeline != null) ...[
             const SizedBox(height: AppSpacing.sm),
             Text('${timeline.sentenceKey.tr()} ${timeline.when.key.tr(namedArgs: timeline.when.args)}', style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
+          ],
+          if (event.isUnavailable) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(LocaleKeys.admin_billing_plan_lock_events_card_note.tr(), style: AppTextStyles.caption.copyWith(color: palette.ink2)),
           ],
           const SizedBox(height: AppSpacing.sm),
           Text(_progressText(), style: AppTextStyles.caption.copyWith(color: palette.ink2)),

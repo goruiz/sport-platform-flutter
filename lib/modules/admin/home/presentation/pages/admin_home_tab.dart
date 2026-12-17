@@ -6,6 +6,7 @@ import 'package:sport_platform/core/modules/module_urls.dart';
 import 'package:sport_platform/core/routes/app_route_factory.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
 import 'package:sport_platform/modules/admin/home/data/admin_dashboard_service.dart';
 import 'package:sport_platform/modules/admin/home/domain/admin_quick_access.dart';
 import 'package:sport_platform/modules/admin/home/presentation/pages/admin_dashboard_page.dart';
@@ -66,6 +67,7 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _AdminTopBar(onOpenMenu: _openMenu),
+          const PlanNoticeBanner(),
           Expanded(child: AdminDashboardPage(embedded: true, service: widget.dashboardService)),
         ],
       ),

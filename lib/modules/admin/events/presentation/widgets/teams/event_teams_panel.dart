@@ -4,6 +4,7 @@ import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_lock_badge.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_error_code.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_team_rules.dart';
 import 'package:sport_platform/modules/admin/events/data/models/event_registration.dart';
@@ -126,7 +127,9 @@ class _EventTeamsPanelState extends State<EventTeamsPanel> {
                 for (final registration in _notifier.registrations)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                    child: AppCard(
+                    child: PlanLockedFade(
+                      isLocked: registration.isLockedByPlan,
+                      child: AppCard(
                       child: Row(
                         children: [
                           if (_notifier.logoOf(registration.teamId) case final logo? when logo.isNotEmpty)
@@ -139,6 +142,10 @@ class _EventTeamsPanelState extends State<EventTeamsPanel> {
                             ),
                           const SizedBox(width: AppSpacing.md),
                           Expanded(child: Text(registration.teamName, style: AppTextStyles.cardTitle.copyWith(color: context.palette.ink))),
+                          if (registration.isLockedByPlan) ...[
+                            PlanLockBadge(hint: LocaleKeys.admin_billing_plan_lock_teams_badge_hint.tr()),
+                            const SizedBox(width: AppSpacing.xs),
+                          ],
                           IconButton(
                             tooltip: LocaleKeys.admin_events_teams_remove.tr(),
                             onPressed: _notifier.isBusy ? null : () => _remove(registration),
@@ -146,6 +153,7 @@ class _EventTeamsPanelState extends State<EventTeamsPanel> {
                           ),
                         ],
                       ),
+                    ),
                     ),
                   ),
               ],

@@ -2240,7 +2240,9 @@
           "max_below_min": "It can't be lower than the minimum",
           "min_value": "It must be at least {min}",
           "integer": "It must be a whole number"
-        }
+        },
+        "format_not_in_plan": "not in your plan",
+        "formats_plan_hint": "The marked formats are not included in your plan. Upgrade to a higher plan to use them."
       },
       "delete": {
         "warning": "It will stop appearing in the panel and in the app."
@@ -2727,6 +2729,51 @@
         "yesterday": "yesterday",
         "in_days": "in {count} days",
         "days_ago": "{count} days ago"
+      },
+      "plan_limit": {
+        "events": "Your plan has reached its maximum of active events. Upgrade to a higher plan to create more.",
+        "teams": "Your plan has reached its maximum of teams per event. Upgrade to a higher plan to enroll more.",
+        "complexes": "Your plan has reached its maximum of sport complexes. Upgrade to a higher plan to create more.",
+        "administrators": "Your plan has reached its maximum of administrators. If you just created the account, it was saved without the administrator role. Upgrade to a higher plan to add more.",
+        "format": "That event format is not included in your plan. Upgrade to a higher plan to use it.",
+        "export": "Your plan does not include exporting reports (PDF and Excel). Upgrade to a higher plan."
+      },
+      "plan_lock": {
+        "badge": "Outside your plan",
+        "administrators": {
+          "notice": "Some administrators are outside your current plan and appear faded: they can only look until you reactivate your plan. If you no longer need them, you can delete them; the administrators created first are always kept.",
+          "badge_hint": "Your current plan covers fewer administrators. This account can only look until you reactivate your plan or delete the extra administrators."
+        },
+        "events": {
+          "badge_hint": "Your current plan covers fewer active events (or does not include its format). This event is locked and players cannot enter it until you reactivate your plan.",
+          "card_note": "Locked: you can only delete it. Reactivate your plan to manage it again, or delete events you no longer use."
+        },
+        "complexes": {
+          "badge_hint": "Your current plan covers fewer sport complexes. This complex cannot be edited until you reactivate your plan."
+        },
+        "teams": {
+          "badge_hint": "Your current plan covers fewer teams per event. The calendar cannot be generated while this team stays registered."
+        },
+        "notice": {
+          "action": "See my plan",
+          "account_locked": {
+            "title": "Your account is read-only.",
+            "text": "Your organization's plan covers fewer administrators than it has. You can look at everything but not change anything until the plan is reactivated or the extra administrators are deleted."
+          },
+          "items_locked": {
+            "title": "Your plan does not cover everything you have.",
+            "text": "{count} items are locked and appear faded: they cannot be edited and players cannot enter locked events. Reactivate your plan to get them back or delete the ones you no longer use."
+          },
+          "grace": {
+            "title": "Your plan has ended.",
+            "text": "You keep it until {date}. Pay before then to avoid going back to Free and losing access to what you already have."
+          }
+        },
+        "errors": {
+          "admin_locked": "Your account is read-only because your organization's plan covers fewer administrators. Reactivate the plan or delete the extra administrators.",
+          "item_locked": "This is locked because your current plan no longer covers it. Reactivate your plan to manage it; meanwhile you can only delete it.",
+          "teams_over_limit": "This event has more teams than your plan covers. Remove the extra ones (the last registered) or move to a higher plan."
+        }
       }
     }
   },

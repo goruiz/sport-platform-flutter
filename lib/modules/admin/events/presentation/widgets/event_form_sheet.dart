@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_input_decoration.dart';
+import 'package:sport_platform/modules/admin/billing/domain/advanced_format_rules.dart';
+import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
 import 'package:sport_platform/modules/admin/events/data/models/event_format_option.dart';
 import 'package:sport_platform/modules/admin/events/data/models/event_venue.dart';
 import 'package:sport_platform/modules/admin/events/domain/event_error_code.dart';
@@ -67,8 +70,10 @@ class _EventFormSheetState extends State<EventFormSheet> {
   late final _maxPlayers = TextEditingController(
     text: widget.event?.maxPlayersPerTeam?.toString(),
   );
-  late String? _formatId =
-      widget.event != null ? widget.event!.eventFormatId : widget.formats.firstOrNull?.id;
+  /// Un evento nuevo arranca con el primer formato que el plan permite: uno apagado no se podría guardar.
+  late String? _formatId = widget.event != null
+      ? widget.event!.eventFormatId
+      : widget.formats.where((format) => !_isFormatOutsidePlan(format)).firstOrNull?.id;
   late DateTime _startDate =
       widget.event?.startDate ??
       DateTime(widget.today.year, widget.today.month, widget.today.day);
@@ -160,6 +165,16 @@ class _EventFormSheetState extends State<EventFormSheet> {
           : null;
     });
   }
+
+  /// Un formato con reglas avanzadas se apaga si el plan no las incluye, salvo el que el evento ya tiene (ese sigue valiendo).
+  bool _isFormatOutsidePlan(EventFormatOption format) =>
+      !planIncludes(PlanCapability.advancedFormats) && isAdvancedFormatStructure(format.structure) && format.id != widget.event?.eventFormatId;
+
+  /// Al menos un formato está apagado: la pista bajo el selector explica por qué.
+  bool get _hasFormatsOutsidePlan => widget.formats.any(_isFormatOutsidePlan);
+
+  String _formatLabel(EventFormatOption format) =>
+      _isFormatOutsidePlan(format) ? '${format.name} · ${LocaleKeys.admin_events_form_format_not_in_plan.tr()}' : format.name;
 
   String? _required(String? value) => (value == null || value.trim().isEmpty)
       ? LocaleKeys.admin_common_required_field.tr()
@@ -257,7 +272,8 @@ class _EventFormSheetState extends State<EventFormSheet> {
               for (final format in widget.formats)
                 DropdownMenuItem(
                   value: format.id,
-                  child: Text(format.name, overflow: TextOverflow.ellipsis),
+                  enabled: !_isFormatOutsidePlan(format),
+                  child: Text(_formatLabel(format), overflow: TextOverflow.ellipsis),
                 ),
             ],
             onChanged: widget.formats.isEmpty
@@ -269,6 +285,7 @@ class _EventFormSheetState extends State<EventFormSheet> {
           ),
           if (widget.formats.isEmpty)
             Text(LocaleKeys.admin_events_form_no_formats_hint.tr()),
+          if (_hasFormatsOutsidePlan) Text(LocaleKeys.admin_events_form_formats_plan_hint.tr()),
           _dateField(
             label: LocaleKeys.admin_events_form_start_date.tr(),
             value: _dateLabel(_startDate),

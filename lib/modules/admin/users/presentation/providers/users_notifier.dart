@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:sport_platform/core/constants/locale_keys.g.dart';
 import 'package:sport_platform/core/utils/app_logger.dart';
+import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
 import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
 import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
 import 'package:sport_platform/modules/admin/users/data/datasource/admin_users_service.dart';
@@ -23,7 +24,11 @@ class UserSaveResult {
   final bool wasCreated;
   final int failedRoleChanges;
 
-  const UserSaveResult({required this.user, required this.wasCreated, required this.failedRoleChanges});
+  /// El motivo del primer cambio de rol que el backend rechazó, si lo dijo con un código que sabemos explicar (el plan no cubre
+  /// más administradores): la pantalla lo da en vez del genérico «N cambios de rol sin aplicar». Null si no hubo o no lo dijo.
+  final AdminFailure? firstRoleFailure;
+
+  const UserSaveResult({required this.user, required this.wasCreated, required this.failedRoleChanges, this.firstRoleFailure});
 
   bool get hasFailedRoleChanges => failedRoleChanges > 0;
 }
@@ -319,31 +324,37 @@ class UsersNotifier extends ChangeNotifier {
   }) async {
     final saved = existing == null ? await _users.create(request) : await _users.update(existing.id, request);
     final plan = planRoleChanges(selectedRoleIds: selectedRoleIds, currentAssignments: currentAssignments);
-    final failedChanges = await _applyRoleChanges(saved.id, plan);
+    final roleChanges = await _applyRoleChanges(saved.id, plan);
     unawaited(reload());
-    return UserSaveResult(user: saved, wasCreated: existing == null, failedRoleChanges: failedChanges);
+    return UserSaveResult(
+      user: saved,
+      wasCreated: existing == null,
+      failedRoleChanges: roleChanges.failed,
+      firstRoleFailure: roleChanges.firstFailure,
+    );
   }
 
-  /// Uno a uno, y cuenta los que fallan en vez de detenerse en el primero.
-  Future<int> _applyRoleChanges(String userId, RoleChangePlan plan) async {
+  /// Uno a uno, y cuenta los que fallan en vez de detenerse en el primero (recuerda por qué falló el primero).
+  Future<({int failed, AdminFailure? firstFailure})> _applyRoleChanges(String userId, RoleChangePlan plan) async {
     var failed = 0;
+    AdminFailure? firstFailure;
+    Future<void> apply(Future<void> Function() change) async {
+      try {
+        await change();
+      } catch (error, stackTrace) {
+        AppLogger.error('UsersNotifier._applyRoleChanges', error, stackTrace);
+        failed++;
+        firstFailure ??= AdminFailure.of(error);
+      }
+    }
+
     for (final roleId in plan.roleIdsToAssign) {
-      if (!await _tryChange(() => _roles.assign(userId, roleId))) failed++;
+      await apply(() => _roles.assign(userId, roleId));
     }
     for (final assignmentId in plan.assignmentIdsToRemove) {
-      if (!await _tryChange(() => _roles.unassign(assignmentId))) failed++;
+      await apply(() => _roles.unassign(assignmentId));
     }
-    return failed;
-  }
-
-  Future<bool> _tryChange(Future<void> Function() change) async {
-    try {
-      await change();
-      return true;
-    } catch (error, stackTrace) {
-      AppLogger.error('UsersNotifier._applyRoleChanges', error, stackTrace);
-      return false;
-    }
+    return (failed: failed, firstFailure: firstFailure);
   }
 
   /// Suspende o reactiva la cuenta. La fila cambia con la respuesta del backend, sin releer la página (la respuesta no trae

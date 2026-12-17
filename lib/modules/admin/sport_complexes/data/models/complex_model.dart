@@ -17,6 +17,10 @@ class ComplexModel {
   /// El administrador (organización) dueño del complejo; null en lo del propietario de la plataforma.
   final String? organizationId;
 
+  /// El plan de la organización cubre menos complejos de los que tiene: este no se puede editar hasta que se reactive el plan
+  /// o se borren los sobrantes (siempre se conservan los creados primero). Se puede borrar.
+  final bool isLockedByPlan;
+
   const ComplexModel({
     required this.id,
     required this.name,
@@ -25,6 +29,7 @@ class ComplexModel {
     this.latitude,
     this.longitude,
     this.organizationId,
+    this.isLockedByPlan = false,
   });
 
   /// La posición en el mapa; null en un complejo registrado antes de que existiera la ubicación.
@@ -40,6 +45,7 @@ class ComplexModel {
       latitude: reader.optionalDouble('latitude'),
       longitude: reader.optionalDouble('longitude'),
       organizationId: reader.optionalString('organizationId'),
+      isLockedByPlan: reader.flag('lockedByPlan'),
     );
   }
 }

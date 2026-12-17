@@ -2240,7 +2240,9 @@
           "max_below_min": "Ne peut pas être inférieur au minimum",
           "min_value": "Doit être d'au moins {min}",
           "integer": "Doit être un nombre entier"
-        }
+        },
+        "format_not_in_plan": "non inclus dans votre forfait",
+        "formats_plan_hint": "Les formats signalés ne sont pas inclus dans votre forfait. Passez à un forfait supérieur pour les utiliser."
       },
       "delete": {
         "warning": "Il n'apparaîtra plus dans le panneau ni dans l'application."
@@ -2727,6 +2729,51 @@
         "yesterday": "hier",
         "in_days": "dans {count} jours",
         "days_ago": "il y a {count} jours"
+      },
+      "plan_limit": {
+        "events": "Votre forfait a atteint son maximum d'événements actifs. Passez à un forfait supérieur pour en créer d'autres.",
+        "teams": "Votre forfait a atteint son maximum d'équipes par événement. Passez à un forfait supérieur pour en inscrire plus.",
+        "complexes": "Votre forfait a atteint son maximum de complexes sportifs. Passez à un forfait supérieur pour en créer d'autres.",
+        "administrators": "Votre forfait a atteint son maximum d'administrateurs. Si vous venez de créer le compte, il a été enregistré sans le rôle d'administrateur. Passez à un forfait supérieur pour en ajouter.",
+        "format": "Ce format d'événement n'est pas inclus dans votre forfait. Passez à un forfait supérieur pour l'utiliser.",
+        "export": "Votre forfait n'inclut pas l'exportation des rapports (PDF et Excel). Passez à un forfait supérieur."
+      },
+      "plan_lock": {
+        "badge": "Hors de votre forfait",
+        "administrators": {
+          "notice": "Certains administrateurs sont hors de votre forfait actuel et apparaissent estompés : ils peuvent seulement consulter tant que vous n'avez pas réactivé votre forfait. Si vous n'en avez plus besoin, vous pouvez les supprimer ; les administrateurs créés en premier sont toujours conservés.",
+          "badge_hint": "Votre forfait actuel couvre moins d'administrateurs. Ce compte peut seulement consulter tant que vous n'avez pas réactivé votre forfait ou supprimé les administrateurs en trop."
+        },
+        "events": {
+          "badge_hint": "Votre forfait actuel couvre moins d'événements actifs (ou n'inclut pas son format). Cet événement est bloqué et les joueurs ne peuvent pas y accéder tant que vous n'avez pas réactivé votre forfait.",
+          "card_note": "Bloqué : vous pouvez seulement le supprimer. Réactivez votre forfait pour le gérer de nouveau, ou supprimez les événements que vous n'utilisez plus."
+        },
+        "complexes": {
+          "badge_hint": "Votre forfait actuel couvre moins de complexes sportifs. Ce complexe ne peut pas être modifié tant que vous n'avez pas réactivé votre forfait."
+        },
+        "teams": {
+          "badge_hint": "Votre forfait actuel couvre moins d'équipes par événement. Le calendrier ne pourra pas être généré tant que cette équipe reste inscrite."
+        },
+        "notice": {
+          "action": "Voir mon forfait",
+          "account_locked": {
+            "title": "Votre compte est en lecture seule.",
+            "text": "Le forfait de votre organisation couvre moins d'administrateurs qu'elle n'en a. Vous pouvez tout consulter, mais rien modifier, tant que le forfait n'est pas réactivé ou que les administrateurs en trop ne sont pas supprimés."
+          },
+          "items_locked": {
+            "title": "Votre forfait ne couvre pas tout ce que vous avez.",
+            "text": "{count} éléments sont bloqués et apparaissent estompés : ils ne peuvent pas être modifiés et les joueurs ne peuvent pas accéder aux événements bloqués. Réactivez votre forfait pour les récupérer ou supprimez ceux que vous n'utilisez plus."
+          },
+          "grace": {
+            "title": "Votre forfait a expiré.",
+            "text": "Vous le conservez jusqu'au {date}. Payez avant pour ne pas revenir au forfait Gratuit et ne pas perdre l'accès à ce que vous avez déjà."
+          }
+        },
+        "errors": {
+          "admin_locked": "Votre compte est en lecture seule car le forfait de votre organisation couvre moins d'administrateurs. Réactivez le forfait ou supprimez les administrateurs en trop.",
+          "item_locked": "Ceci est bloqué car votre forfait actuel ne le couvre plus. Réactivez votre forfait pour le gérer ; en attendant, vous pouvez seulement le supprimer.",
+          "teams_over_limit": "Cet événement a plus d'équipes que ce que couvre votre forfait. Retirez les équipes en trop (les dernières inscrites) ou passez à un forfait supérieur."
+        }
       }
     }
   },

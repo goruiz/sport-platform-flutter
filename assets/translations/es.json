@@ -2240,7 +2240,9 @@
           "max_below_min": "No puede ser menor que el mínimo",
           "min_value": "Debe ser al menos {min}",
           "integer": "Debe ser un número entero"
-        }
+        },
+        "format_not_in_plan": "no incluido en tu plan",
+        "formats_plan_hint": "Los formatos marcados no están incluidos en tu plan. Pásate a un plan superior para usarlos."
       },
       "delete": {
         "warning": "Dejará de aparecer en el panel y en la app."
@@ -2727,6 +2729,51 @@
         "yesterday": "ayer",
         "in_days": "dentro de {count} días",
         "days_ago": "hace {count} días"
+      },
+      "plan_limit": {
+        "events": "Tu plan llegó al máximo de eventos activos. Pásate a un plan superior para crear más.",
+        "teams": "Tu plan llegó al máximo de equipos por evento. Pásate a un plan superior para inscribir más.",
+        "complexes": "Tu plan llegó al máximo de complejos deportivos. Pásate a un plan superior para crear más.",
+        "administrators": "Tu plan llegó al máximo de administradores. Si acabas de crear la cuenta, se guardó sin el rol de administrador. Pásate a un plan superior para sumar más.",
+        "format": "Ese formato de evento no está incluido en tu plan. Pásate a un plan superior para usarlo.",
+        "export": "Tu plan no incluye exportar reportes (PDF y Excel). Pásate a un plan superior."
+      },
+      "plan_lock": {
+        "badge": "Fuera de tu plan",
+        "administrators": {
+          "notice": "Algunos administradores quedan fuera de tu plan actual y aparecen atenuados: solo pueden consultar hasta que reactives tu plan. Si ya no los necesitas, puedes eliminarlos; siempre se conservan los administradores creados primero.",
+          "badge_hint": "Tu plan actual cubre menos administradores. Esta cuenta solo puede consultar hasta que reactives tu plan o elimines administradores sobrantes."
+        },
+        "events": {
+          "badge_hint": "Tu plan actual cubre menos eventos activos (o no incluye su formato). Este evento está bloqueado y los jugadores no pueden entrar hasta que reactives tu plan.",
+          "card_note": "Bloqueado: solo puedes eliminarlo. Reactiva tu plan para volver a gestionarlo, o elimina eventos que ya no uses."
+        },
+        "complexes": {
+          "badge_hint": "Tu plan actual cubre menos complejos deportivos. Este complejo no se puede editar hasta que reactives tu plan."
+        },
+        "teams": {
+          "badge_hint": "Tu plan actual cubre menos equipos por evento. No se podrá generar el calendario mientras este equipo siga inscrito."
+        },
+        "notice": {
+          "action": "Ver mi plan",
+          "account_locked": {
+            "title": "Tu cuenta está en modo solo lectura.",
+            "text": "El plan de tu organización cubre menos administradores de los que tiene. Puedes consultar todo, pero no hacer cambios, hasta que se reactive el plan o se eliminen administradores sobrantes."
+          },
+          "items_locked": {
+            "title": "Tu plan no cubre todo lo que tienes.",
+            "text": "{count} elementos están bloqueados y aparecen atenuados: no se pueden editar y los jugadores no pueden entrar a los eventos bloqueados. Reactiva tu plan para recuperarlos o elimina los que ya no uses."
+          },
+          "grace": {
+            "title": "Tu plan venció.",
+            "text": "Sigues con él hasta el {date}. Paga antes para no volver a Gratis y no perder el acceso a lo que ya tienes."
+          }
+        },
+        "errors": {
+          "admin_locked": "Tu cuenta está en modo solo lectura porque el plan de tu organización cubre menos administradores. Reactiva el plan o elimina administradores sobrantes.",
+          "item_locked": "Esto está bloqueado porque tu plan actual ya no lo cubre. Reactiva tu plan para gestionarlo; mientras tanto solo puedes eliminarlo.",
+          "teams_over_limit": "Este evento tiene más equipos de los que cubre tu plan. Quita los sobrantes (los últimos inscritos) o pasa a un plan superior."
+        }
       }
     }
   },

@@ -6,6 +6,10 @@ import 'package:sport_platform/core/services/user_session.dart';
 import 'package:sport_platform/core/theme/app_dimensions.dart';
 import 'package:sport_platform/core/theme/app_palette.dart';
 import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:sport_platform/modules/admin/billing/domain/plan_limit_error_code.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
+import 'package:sport_platform/modules/admin/billing/presentation/widgets/billing_notice.dart';
+import 'package:sport_platform/core/theme/status_tone.dart';
 import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
 import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
 import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
@@ -63,14 +67,23 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
 
   Future<void> _createOrEdit({AdminUserModel? user}) async {
     final result = await UserFormSheet.show(context, user: user, notifier: _notifier);
-    if (result == null || !mounted) return;
+    if (result == null) return;
+    refreshPlanAccess();
+    if (!mounted) return;
     if (result.hasFailedRoleChanges) {
-      AppSnackbar.warning(context, LocaleKeys.admin_users_messages_roles_partial.tr(namedArgs: {'count': '${result.failedRoleChanges}'}));
+      AppSnackbar.warning(context, _describeRoleChangesFailure(result));
     } else if (result.wasCreated) {
       AppSnackbar.success(context, LocaleKeys.admin_users_messages_created.tr(namedArgs: {'email': result.user.email}));
     } else {
       AppSnackbar.success(context, LocaleKeys.admin_common_saved.tr());
     }
+  }
+
+  /// Si el backend dijo por qué rechazó un rol (el plan no cubre más administradores) se explica eso; si no, cuántos cambios
+  /// de rol quedaron sin aplicar.
+  String _describeRoleChangesFailure(UserSaveResult result) {
+    final planKey = findPlanLimitErrorKey(result.firstRoleFailure?.messageCode);
+    return planKey?.tr() ?? LocaleKeys.admin_users_messages_roles_partial.tr(namedArgs: {'count': '${result.failedRoleChanges}'});
   }
 
   Future<void> _delete(AdminUserModel user) async {
@@ -144,6 +157,7 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
             child: Text(section.descriptionKey.tr(), style: AppTextStyles.caption.copyWith(color: context.palette.ink3)),
           ),
         ),
+        if (_hasAdministratorsOutsidePlan) _buildPlanNotice(),
         if (_notifier.canSplitByOrganization) _buildViewModeSwitch(),
         if (_notifier.isBrowsingByOrganization) _buildBrowseBar(),
         Expanded(child: _notifier.isChoosingOrganization ? _buildOrganizationChoices() : _buildList()),
@@ -151,6 +165,14 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
       ],
     );
   }
+
+  /// Algún administrador de la página queda fuera del plan: se explica qué pasa con ellos y qué se puede hacer.
+  bool get _hasAdministratorsOutsidePlan => (_notifier.page?.content ?? const <AdminUserModel>[]).any((user) => user.isLockedByPlan);
+
+  Widget _buildPlanNotice() => Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, AppSpacing.sm),
+        child: BillingNotice(message: LocaleKeys.admin_billing_plan_lock_administrators_notice.tr(), tone: StatusTone.warn),
+      );
 
   Widget _buildViewModeSwitch() => Padding(
         padding: const EdgeInsets.fromLTRB(AppSpacing.page, 0, AppSpacing.page, AppSpacing.sm),

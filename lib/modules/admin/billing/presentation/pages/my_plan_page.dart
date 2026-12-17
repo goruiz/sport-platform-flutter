@@ -53,6 +53,7 @@ class _MyPlanPageState extends State<MyPlanPage> {
     final locale = context.locale.languageCode;
     return AdminScreen(
       item: widget.item,
+      showsPlanNoticeLink: false,
       body: ListenableBuilder(
         listenable: _notifier,
         builder: (_, _) => AdminAsyncBody(

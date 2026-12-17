@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
 import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
@@ -74,15 +75,24 @@ class _FakeOrganizationNames extends OrganizationNamesService {
 
 class _FakeRolesService extends UserRolesService {
   final Set<String> failingRoleIds;
+
+  /// Los roles que el backend rechaza porque el plan no cubre más administradores.
+  final Set<String> planLimitRoleIds;
   final List<String> assigned = [];
 
-  _FakeRolesService({this.failingRoleIds = const {}});
+  _FakeRolesService({this.failingRoleIds = const {}, this.planLimitRoleIds = const {}});
 
   @override
   Future<List<AssignableRoleModel>> getRoles() async => const [AssignableRoleModel(id: 'r1', name: 'Rol')];
 
   @override
   Future<void> assign(String userId, String roleId) async {
+    if (planLimitRoleIds.contains(roleId)) {
+      throw DioException(
+        requestOptions: RequestOptions(path: '/users-roles'),
+        response: Response(requestOptions: RequestOptions(path: '/users-roles'), statusCode: 400, data: {'message': 'PLAN_ADMIN_LIMIT_REACHED'}),
+      );
+    }
     if (failingRoleIds.contains(roleId)) throw StateError('falló $roleId');
     assigned.add(roleId);
   }
@@ -203,6 +213,22 @@ void main() {
     expect(roles.assigned, ['r1']);
     expect(users.createdEmails, ['nuevo@correo.com']);
   });
+  test('un rol que el plan no deja asignar se guarda como rechazo con su motivo, sin perder la cuenta', () async {
+    final users = _FakeUsersService();
+    final notifier = _notifier(users, roles: _FakeRolesService(planLimitRoleIds: {'admin'}));
+    addTearDown(notifier.dispose);
+
+    final result = await notifier.saveUser(
+      request: {'email': 'nuevo@correo.com'},
+      selectedRoleIds: {'admin'},
+      currentAssignments: const [],
+    );
+
+    expect(result.wasCreated, isTrue);
+    expect(result.failedRoleChanges, 1);
+    expect(result.firstRoleFailure?.messageCode, 'PLAN_ADMIN_LIMIT_REACHED');
+  });
+
   group('el propietario separado por organización', () {
     const north = UserOrganizationSelection('org-norte');
 

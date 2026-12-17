@@ -13,7 +13,10 @@ class AdminRowAction {
   /// Una acción que destruye algo se dibuja en rojo.
   final bool isDestructive;
 
-  const AdminRowAction({required this.icon, required this.label, required this.onTap, this.isDestructive = false});
+  /// Una acción que ahora no se puede hacer (por ejemplo, editar algo bloqueado por el plan) se ve apagada y no responde.
+  final bool isEnabled;
+
+  const AdminRowAction({required this.icon, required this.label, required this.onTap, this.isDestructive = false, this.isEnabled = true});
 }
 
 /// La fila estándar de una lista de gestión: un título, líneas de apoyo, insignias (estados, tipos) y el menú «⋮» con las
@@ -76,6 +79,7 @@ class _ActionsMenu extends StatelessWidget {
         for (final action in actions)
           PopupMenuItem(
             value: action,
+            enabled: action.isEnabled,
             child: Row(
               children: [
                 Icon(action.icon, size: 20, color: action.isDestructive ? palette.liveInk : palette.ink2),

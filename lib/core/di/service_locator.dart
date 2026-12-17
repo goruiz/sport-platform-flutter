@@ -4,6 +4,7 @@ import 'package:sport_platform/core/services/session_expired_listener.dart';
 import 'package:sport_platform/core/services/session_service.dart';
 import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
 import 'package:sport_platform/core/routes/app_pages.dart';
+import 'package:sport_platform/modules/admin/billing/data/providers/plan_access_notifier.dart';
 import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
 import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
 import 'package:sport_platform/modules/events/event_types/leagues/data/datasource/league_matches_service.dart';
@@ -89,6 +90,7 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<AccountCapabilitiesNotifier>(
     () => AccountCapabilitiesNotifier(getIt<AccountService>()),
   );
+  getIt.registerLazySingleton<PlanAccessNotifier>(() => PlanAccessNotifier());
   getIt.registerLazySingleton<JoinTeamService>(() => JoinTeamService());
   getIt.registerLazySingleton<EventsSearchService>(() => EventsSearchService());
   getIt.registerLazySingleton<TeamEventsService>(
@@ -125,5 +127,9 @@ void _resetSessionScopedServices() {
   // Lo que el rol de la cuenta anterior le permitía no le toca al siguiente.
   if (getIt.isRegistered<AccountCapabilitiesNotifier>()) {
     getIt.resetLazySingleton<AccountCapabilitiesNotifier>();
+  }
+  // El plan de la organización anterior no le toca a la siguiente cuenta.
+  if (getIt.isRegistered<PlanAccessNotifier>()) {
+    getIt.resetLazySingleton<PlanAccessNotifier>();
   }
 }
