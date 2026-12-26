@@ -16,7 +16,13 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+configure<com.android.build.api.dsl.ApplicationExtension> {
     namespace = "com.plataformadeportiva.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -24,10 +30,6 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -52,11 +54,16 @@ android {
 
     buildTypes {
         release {
-            if (!keystorePropertiesFile.exists()) {
-                throw GradleException("android/key.properties is missing: the release must be signed with the upload key (see android/key.properties.example)")
-            }
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// Se comprueba con las tareas ya elegidas: este archivo se evalúa también al compilar en debug.
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any { it.project == project && it.name.endsWith("Release") }
+    if (buildsRelease && !keystorePropertiesFile.exists()) {
+        throw GradleException("android/key.properties is missing: the release must be signed with the upload key (see android/key.properties.example)")
     }
 }
 
