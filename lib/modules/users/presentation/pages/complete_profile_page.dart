@@ -7,6 +7,7 @@ import 'package:de_rebote/core/services/user_session.dart';
 import 'package:de_rebote/core/routes/app_pages.dart';
 import 'package:de_rebote/core/models/gender.dart';
 import 'package:de_rebote/core/utils/name_rules.dart';
+import 'package:de_rebote/core/utils/account_age_rules.dart';
 import 'package:de_rebote/core/models/user_entity.dart';
 import 'package:de_rebote/modules/users/domain/entities/user_profile_update.dart';
 import 'package:de_rebote/modules/users/domain/profile_field_errors.dart';
@@ -36,6 +37,9 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
   final _usernameController = TextEditingController();
   Gender? _gender;
   DateTime? _birthDate;
+  // La fecha que la cuenta ya tiene guardada: con ella no se vuelve a pedir la autorización.
+  DateTime? _savedBirthDate;
+  bool _hasGuardianConsent = false;
   ProfileFieldErrors _fieldErrors = ProfileFieldErrors.none;
   bool _isLoading = false;
 
@@ -50,6 +54,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
     _usernameController.text = user?.username ?? '';
     _gender = user?.gender;
     _birthDate = user?.birthDate;
+    _savedBirthDate = user?.birthDate;
     if (widget.editing) _fillMissingPersonalData();
   }
 
@@ -69,6 +74,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
     setState(() {
       _gender ??= account.gender;
       _birthDate ??= account.birthDate;
+      _savedBirthDate ??= account.birthDate;
     });
   }
 
@@ -123,7 +129,18 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
         username: _usernameController.text.trim(),
         gender: _gender,
         birthDate: _birthDate,
+        guardianConsent: _declaresGuardianConsent,
       );
+
+  /// Se pide al decir una fecha nueva, o cuando el backend responde que la cuenta aún no la tiene.
+  bool get _asksGuardianConsent =>
+      _birthDate != _savedBirthDate || _fieldErrors.birthDate == ProfileDataError.guardianConsentRequired;
+
+  bool get _declaresGuardianConsent =>
+      _asksGuardianConsent &&
+      _hasGuardianConsent &&
+      _birthDate != null &&
+      needsGuardianConsent(_birthDate!, today: DateTime.now());
 
   String? _optionalText(TextEditingController controller) {
     final text = normalizePersonName(controller.text);
@@ -164,6 +181,9 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
             _birthDate = date;
             _fieldErrors = ProfileFieldErrors(gender: _fieldErrors.gender);
           }),
+          hasGuardianConsent: _hasGuardianConsent,
+          onGuardianConsentChanged: (checked) => setState(() => _hasGuardianConsent = checked),
+          asksGuardianConsent: _asksGuardianConsent,
           genderServerError: _fieldErrors.gender?.translationKey.tr(),
           birthDateServerError: _fieldErrors.birthDate?.translationKey.tr(),
           isLoading: _isLoading,

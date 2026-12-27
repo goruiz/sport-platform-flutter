@@ -369,9 +369,16 @@
       "MALE": "Masculino",
       "FEMALE": "Femenino"
     },
+    "birth_date_below_minimum": "Debes tener al menos {} años para usar una cuenta.",
+    "guardian_consent": "Tengo autorización de mi madre, padre o representante legal.",
+    "guardian_consent_hint": "Tu representante también debe firmar el formato de autorización y entregarlo al organizador.",
+    "guardian_consent_form": "Ver formato de autorización",
+    "guardian_consent_missing": "Para continuar necesitas la autorización de tu representante.",
     "errors": {
       "INVALID_GENDER": "Elige uno de los géneros disponibles.",
-      "INVALID_BIRTH_DATE": "La fecha de nacimiento no es válida."
+      "INVALID_BIRTH_DATE": "La fecha de nacimiento no es válida.",
+      "BELOW_MINIMUM_AGE": "No tienes la edad mínima para usar una cuenta.",
+      "GUARDIAN_CONSENT_REQUIRED": "Falta la autorización de tu madre, padre o representante legal."
     }
   },
   "settings": {
@@ -2781,5 +2788,76 @@
     "title": "Evento no disponible",
     "badge": "No disponible",
     "EVENT_UNAVAILABLE": "No puedes acceder a este evento temporalmente porque la organización propietaria tiene un inconveniente. Vuelve a intentarlo más tarde."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "link": "política de privacidad",
+    "updated": "Última actualización: {date}",
+    "back": "Volver",
+    "register_notice": "Al registrarte estás aceptando nuestra",
+    "use_notice": "Al usar la app estás aceptando nuestra",
+    "sections": {
+      "acceptance": {
+        "title": "Aceptación",
+        "body": "Esta política explica cómo {owner} («De Rebote», «nosotros») trata tus datos y las condiciones de uso de la aplicación y del sitio web.\nAl registrarte, iniciar sesión o usar De Rebote en cualquier forma, aun sin una cuenta, aceptas esta política y autorizas el tratamiento de tus datos como se describe aquí. Si no estás de acuerdo, no uses el servicio."
+      },
+      "data": {
+        "title": "Datos que tratamos",
+        "body": "• Cuenta: nombres, apellidos, correo, contraseña cifrada, género y fecha de nacimiento.\n• Menores de 15 años: la fecha en que declararon tener autorización de su representante.\n• Perfil de jugador: teléfono y foto, si decides darlos.\n• Actividad deportiva: equipos, categorías, partidos, asistencia, goles, tarjetas, faltas, estadísticas y reclamos.\n• Organizadores: datos de la organización, ubicación de canchas, planes contratados y registro de cambios.\n• Datos técnicos: dirección IP, fecha de acceso y registros del servidor.\nLa cámara o la galería se usan solo cuando eliges una foto. La app móvil no accede a tu ubicación. En tu dispositivo se guardan la sesión y tus preferencias."
+      },
+      "usage": {
+        "title": "Para qué usamos tus datos",
+        "body": "Para crear y proteger tu cuenta, organizar campeonatos, mostrar resultados y estadísticas, comprobar si cumples una categoría, enviarte correos del servicio, prevenir abusos, mejorar la plataforma, cumplir la ley y defender nuestros derechos.\nNo vendemos tus datos ni mostramos publicidad de terceros."
+      },
+      "sharing": {
+        "title": "Con quién se comparten",
+        "body": "• Los organizadores, dirigentes e integrantes de tu equipo pueden ver tu nombre, foto, datos de contacto y actividad deportiva.\n• En los eventos públicos, otros usuarios pueden ver tu nombre y tus estadísticas.\n• Proveedores que hacen funcionar el servicio: alojamiento (Railway y Cloudflare), correo electrónico y mapas (OpenStreetMap, que recibe tu dirección IP).\n• Autoridades, cuando la ley o una orden lo exija.\n• Quien adquiera o continúe el proyecto, con las mismas protecciones.\nEstos proveedores pueden estar fuera de Ecuador. Al usar el servicio autorizas esa transferencia."
+      },
+      "deletion": {
+        "title": "Conservación y eliminación de la cuenta",
+        "body": "Conservamos tus datos mientras tu cuenta exista o sea necesario para los fines de esta política.\nPara eliminarla: en la app, Perfil → Eliminar cuenta. Si eres administrador o no puedes usar la app, escríbenos a {email} desde el correo de tu cuenta.\nAl eliminarla borramos tu nombre, correo, contraseña, teléfono y foto, y te retiramos de tus equipos. Podemos conservar el historial deportivo sin tu nombre, datos que ya no te identifican (como género o fecha de nacimiento), registros de auditoría y de pagos, y copias de seguridad por un tiempo limitado, así como lo que la ley obligue a guardar."
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "body": "Puedes pedir acceso, rectificación, actualización, eliminación, oposición, suspensión y portabilidad de tus datos escribiendo a {email}. Podemos pedirte que confirmes tu identidad. Respondemos en los plazos que fija la ley.\nTambién puedes reclamar ante la autoridad de protección de datos de tu país."
+      },
+      "security": {
+        "title": "Seguridad",
+        "body": "Aplicamos medidas razonables, como conexiones cifradas y contraseñas protegidas. Ningún sistema es completamente seguro y no garantizamos que nunca ocurra un acceso no autorizado.\nEres responsable de cuidar tu contraseña, tus dispositivos y todo lo que se haga desde tu cuenta."
+      },
+      "minors": {
+        "title": "Menores de edad",
+        "body": "De Rebote está dirigida a personas de 13 años o más. Los menores de 13 años no pueden tener una cuenta ni usar la aplicación.\nQuienes tengan 13 o 14 años necesitan la autorización de su madre, padre o representante legal: la declaran al registrarse y el representante firma el formato de autorización.\nEn los campeonatos pueden participar menores. Antes de inscribirlos, el organizador debe tener el formato de autorización firmado por su representante; es el único responsable de pedirlo, conservarlo y presentarlo si se le solicita.\nQuien registre o invite a un menor declara que cuenta con esa autorización y asume la responsabilidad por ello."
+      },
+      "conduct": {
+        "title": "Uso permitido",
+        "body": "No puedes suplantar a otra persona, subir datos falsos o contenido ofensivo o ilegal, usar datos ajenos para otros fines, atacar o copiar la plataforma ni usarla para perjudicar a terceros.\nEres el único responsable de lo que publiques y del uso que hagas del servicio. Podemos retirar contenido y suspender o eliminar cuentas, sin previo aviso, ante un incumplimiento o un riesgo."
+      },
+      "organizers": {
+        "title": "Responsabilidad de los organizadores",
+        "body": "Cada organizador es el responsable de sus campeonatos: reglas, inscripciones, resultados, sanciones, cobros, premios, instalaciones y seguridad de los participantes.\nTambién es responsable de los datos que registre o consulte de otras personas y de tener su autorización. De Rebote solo ofrece la herramienta y no organiza ni supervisa los eventos."
+      },
+      "liability": {
+        "title": "Limitación de responsabilidad",
+        "body": "El servicio se ofrece «tal cual» y «según disponibilidad», sin garantías de que sea continuo, exacto o libre de errores.\nEn la máxima medida que permita la ley, {owner} no responde por:\n• lesiones, accidentes, peleas, robos o daños en partidos, eventos o instalaciones;\n• mal uso del servicio o actos de usuarios, organizadores o terceros;\n• información, resultados o tablas incorrectos, y disputas o acuerdos entre usuarios;\n• pagos, cobros o premios entre organizadores y participantes;\n• interrupciones, pérdida de datos, fallas de proveedores o accesos no autorizados;\n• daños indirectos, lucro cesante o pérdida de oportunidades.\nSi aun así existiera responsabilidad, se limitará a lo que nos hayas pagado en los 3 meses anteriores, o a cero si no pagaste nada. Salvo que la ley disponga otra cosa, los planes pagados no son reembolsables."
+      },
+      "indemnity": {
+        "title": "Indemnidad",
+        "body": "Aceptas defender y mantener indemne a {owner} frente a reclamos, multas, daños y gastos que provengan de tu uso del servicio, de los datos o contenidos que hayas ingresado, de los eventos que organices o de tu incumplimiento de esta política o de la ley."
+      },
+      "service": {
+        "title": "Cambios y suspensión del servicio",
+        "body": "Podemos modificar, suspender o terminar el servicio, sus funciones o sus planes en cualquier momento. Te recomendamos conservar tu propia copia de la información importante."
+      },
+      "law": {
+        "title": "Ley aplicable",
+        "body": "Esta política se rige por las leyes de la República del Ecuador, incluida la Ley Orgánica de Protección de Datos Personales. Cualquier controversia se resolverá ante los jueces de Quito, después de intentar un acuerdo directo.\nNada de esta política limita derechos que la ley declare irrenunciables. Si una parte no fuera válida, las demás siguen vigentes."
+      },
+      "changes": {
+        "title": "Cambios a esta política",
+        "body": "Podemos actualizar esta política. La versión vigente es la publicada aquí y seguir usando el servicio significa que la aceptas."
+      }
+    },
+    "consent_form_link": "Ver formato de autorización para menores"
   }
 }

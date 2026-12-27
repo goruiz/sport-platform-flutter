@@ -22,6 +22,7 @@ class PlayersAuthService {
     String? phone,
     Gender? gender,
     DateTime? birthDate,
+    bool guardianConsent = false,
   }) async {
     final response = await _client.post(
       ApiEndpoints.playersAuthRegister,
@@ -34,6 +35,7 @@ class PlayersAuthService {
         if (phone != null && phone.isNotEmpty) 'phone': phone,
         if (gender != null) 'gender': gender.apiValue,
         if (birthDate != null) 'birthDate': formatBirthDateForApi(birthDate),
+        if (guardianConsent) 'guardianConsent': true,
       },
     );
     final dynamic raw = response.data;

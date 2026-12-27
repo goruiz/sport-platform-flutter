@@ -78,6 +78,10 @@ Módulos existentes: `auth, courts, events, home, matches, players, rankings, re
 
 Un módulo nuevo debe replicar esta misma carpeta interna (`data/domain/presentation`), no inventar una organización distinta.
 
+## Política de privacidad (2026-12-27)
+
+`PrivacyPolicyPage` (`modules/legal`, se llega con `AppPages.privacyPolicy()`) se lee sin sesión. `PrivacyNotice` (`shared/widgets`) la enlaza en el login, el registro y el registro por invitación; con sesión está en Perfil y en el menú del administrador. El texto es `privacy.*` en los 4 JSON y **es el mismo del panel web** (ruta `/privacy`); el responsable y su correo salen de `AppConfig.legalOwnerName` y `legalContactEmail`, y la fecha de `privacyUpdatedOn`. Si la app empieza a pedir un dato o permiso nuevo, hay que decirlo en la política.
+
 ## Testing y linting
 
 - `flutter analyze` queda **sin issues** (verificado el 2026-10-17): debe seguir así antes de commitear.
@@ -361,3 +365,9 @@ Desde `frontend/usuario-flutter/`: `flutter pub get`, `flutter run` (entorno `de
 - `lib/modules/events/event_types/leagues/LEAGUES.md` se reescribió el 2026-11-11 y describe el módulo tal como está (solo lectura).
 - `lib/modules/ARCHITECTURE_GUIDE.txt`: cita `MatchFormSheet` y `AddTeamSheet`, que ya no existen; usa `AuthStorage.deleteToken()` (real: `clearToken()`), propone `events/tournaments/`, dice que `core/` no importa módulos y describe `DioClient` con un `InterceptorsWrapper` en línea, sin `AuthTokenInterceptor` ni `UnauthorizedInterceptor`.
 - `lib/core/modules/MENU_GUIDE.txt`: usa `/leagues` en los ejemplos (real: `/ligas`) y `GET /menu` (real: `GET /menu/for-current-user`).
+
+## Edad mínima de las cuentas (2026-12-27)
+
+- Desde 13 años (`AppConstants.minAccountAgeYears`); con 13 y 14 se marca la autorización del representante (`guardianConsentAgeYears`). Las reglas están en `core/utils/account_age_rules.dart` y el backend las vuelve a aplicar (`AccountAgePolicy`): se cambian juntas.
+- Toda pantalla que cree o complete una cuenta usa `AccountAgeFields` (registro, registro por invitación y perfil).
+- El formato para firmar es una página del panel web (`AppConfig.guardianConsentFormUrl`).

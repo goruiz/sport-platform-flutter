@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:de_rebote/shared/widgets/privacy_notice.dart';
 import 'package:de_rebote/core/constants/app_constants.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
@@ -52,6 +53,8 @@ class LoginBody extends StatelessWidget {
         _buildLoginButton(context),
         const SizedBox(height: AppSpacing.md),
         _buildSignUp(context),
+        const SizedBox(height: AppSpacing.md),
+        const PrivacyNotice(messageKey: LocaleKeys.privacy_use_notice),
       ],
     );
   }

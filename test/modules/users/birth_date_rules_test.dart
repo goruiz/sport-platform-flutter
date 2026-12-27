@@ -11,8 +11,8 @@ void main() {
       expect(BirthDateIssue.empty.translationKey, isNull);
     });
 
-    test('una fecha de hoy o del pasado sirve', () {
-      expect(checkBirthDate(DateTime(2026, 11, 10), today: today), isNull);
+    test('la fecha de alguien con edad para una cuenta sirve', () {
+      expect(checkBirthDate(DateTime(2000, 11, 10), today: today), isNull);
       expect(checkBirthDate(DateTime(2012, 3, 5), today: today), isNull);
     });
 
@@ -22,7 +22,7 @@ void main() {
     });
 
     test('la hora no cuenta: las 23:59 de hoy siguen siendo hoy', () {
-      expect(checkBirthDate(DateTime(2026, 11, 10, 23, 59), today: today), isNull);
+      expect(checkBirthDate(DateTime(2026, 11, 10, 23, 59), today: today), BirthDateIssue.belowMinimumAge);
     });
 
     test('una fecha de alguien de más años de los que puede tener una persona no sirve', () {

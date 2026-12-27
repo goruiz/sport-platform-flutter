@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/utils/date_formatters.dart';
 import 'package:de_rebote/core/utils/birth_date_rules.dart';
@@ -33,6 +34,8 @@ class BirthDateField extends StatelessWidget {
     return FormField<DateTime>(
       key: ValueKey('birth-date-${value?.toIso8601String()}-$serverError'),
       initialValue: value,
+      // Una fecha elegida que no sirve se dice al momento, sin esperar a enviar el formulario.
+      autovalidateMode: value == null ? AutovalidateMode.disabled : AutovalidateMode.always,
       validator: _validate,
       builder: (state) {
         final error = state.errorText ?? serverError;
@@ -62,7 +65,8 @@ class BirthDateField extends StatelessWidget {
   String? _validate(DateTime? selected) {
     final issue = checkBirthDate(selected, today: _today);
     if (issue == null) return null;
-    return issue.translationKey?.tr() ?? LocaleKeys.profile_required.tr();
+    // Solo el motivo de la edad mínima tiene un número; los demás textos ignoran el argumento.
+    return issue.translationKey?.tr(args: [AppConstants.minAccountAgeYears.asText]) ?? LocaleKeys.profile_required.tr();
   }
 
   Future<void> _pick(BuildContext context) async {

@@ -38,6 +38,7 @@ class UserProfileService implements IUserProfileRepository {
         'username': update.username,
         if (update.gender != null) 'gender': update.gender!.apiValue,
         if (update.birthDate != null) 'birthDate': formatBirthDateForApi(update.birthDate!),
+        if (update.guardianConsent) 'guardianConsent': true,
       };
 
   bool _hasText(String? value) => value != null && value.isNotEmpty;

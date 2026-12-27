@@ -369,9 +369,16 @@
       "MALE": "Masculin",
       "FEMALE": "Féminin"
     },
+    "birth_date_below_minimum": "Vous devez avoir au moins {} ans pour utiliser un compte.",
+    "guardian_consent": "J'ai l'autorisation de ma mère, de mon père ou de mon représentant légal.",
+    "guardian_consent_hint": "Votre représentant doit aussi signer le formulaire d'autorisation et le remettre à l'organisateur.",
+    "guardian_consent_form": "Voir le formulaire d'autorisation",
+    "guardian_consent_missing": "Il vous faut l'autorisation de votre représentant pour continuer.",
     "errors": {
       "INVALID_GENDER": "Choisissez l'un des genres proposés.",
-      "INVALID_BIRTH_DATE": "La date de naissance n'est pas valide."
+      "INVALID_BIRTH_DATE": "La date de naissance n'est pas valide.",
+      "BELOW_MINIMUM_AGE": "Vous n'avez pas l'âge minimum pour utiliser un compte.",
+      "GUARDIAN_CONSENT_REQUIRED": "Il manque l'autorisation de votre mère, de votre père ou de votre représentant légal."
     }
   },
   "settings": {
@@ -2781,5 +2788,76 @@
     "title": "Événement indisponible",
     "badge": "Indisponible",
     "EVENT_UNAVAILABLE": "Vous ne pouvez pas accéder à cet événement pour le moment car l’organisation qui en est propriétaire rencontre un problème. Réessayez plus tard."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "link": "politique de confidentialité",
+    "updated": "Dernière mise à jour : {date}",
+    "back": "Retour",
+    "register_notice": "En vous inscrivant, vous acceptez notre",
+    "use_notice": "En utilisant l'application, vous acceptez notre",
+    "sections": {
+      "acceptance": {
+        "title": "Acceptation",
+        "body": "Cette politique explique comment {owner} (« De Rebote », « nous ») traite vos données et les conditions d'utilisation de l'application et du site web.\nEn vous inscrivant, en vous connectant ou en utilisant De Rebote de quelque manière que ce soit, même sans compte, vous acceptez cette politique et autorisez le traitement de vos données comme décrit ici. Sinon, n'utilisez pas le service."
+      },
+      "data": {
+        "title": "Données traitées",
+        "body": "• Compte : prénoms, noms, e-mail, mot de passe chiffré, genre et date de naissance.\n• Mineurs de moins de 15 ans : la date à laquelle ils ont déclaré avoir l'autorisation de leur représentant.\n• Profil de joueur : téléphone et photo, si vous les fournissez.\n• Activité sportive : équipes, catégories, matchs, présence, buts, cartons, fautes, statistiques et réclamations.\n• Organisateurs : données de l'organisation, emplacement des terrains, forfaits souscrits et journal des modifications.\n• Données techniques : adresse IP, date d'accès et journaux du serveur.\nL'appareil photo ou la galerie ne servent que lorsque vous choisissez une photo. L'application mobile n'accède pas à votre position. Votre session et vos préférences sont enregistrées sur votre appareil."
+      },
+      "usage": {
+        "title": "Finalités",
+        "body": "Créer et protéger votre compte, organiser des championnats, afficher résultats et statistiques, vérifier l'éligibilité à une catégorie, envoyer les e-mails du service, prévenir les abus, améliorer la plateforme, respecter la loi et défendre nos droits.\nNous ne vendons pas vos données et n'affichons pas de publicité de tiers."
+      },
+      "sharing": {
+        "title": "Destinataires",
+        "body": "• Les organisateurs, responsables et membres de votre équipe peuvent voir votre nom, votre photo, vos coordonnées et votre activité sportive.\n• Dans les événements publics, les autres utilisateurs peuvent voir votre nom et vos statistiques.\n• Les prestataires du service : hébergement (Railway et Cloudflare), e-mail et cartes (OpenStreetMap, qui reçoit votre adresse IP).\n• Les autorités, lorsque la loi ou une ordonnance l'exige.\n• Quiconque acquiert ou poursuit le projet, avec les mêmes protections.\nCes prestataires peuvent être hors de l'Équateur. En utilisant le service, vous autorisez ce transfert."
+      },
+      "deletion": {
+        "title": "Conservation et suppression du compte",
+        "body": "Nous conservons vos données tant que votre compte existe ou que les finalités de cette politique l'exigent.\nPour le supprimer : dans l'application, Profil → Supprimer le compte. Si vous êtes administrateur ou ne pouvez pas utiliser l'application, écrivez à {email} depuis l'e-mail de votre compte.\nÀ la suppression, nous effaçons nom, e-mail, mot de passe, téléphone et photo et vous retirons de vos équipes. Nous pouvons conserver l'historique sportif sans votre nom, des données qui ne vous identifient plus (comme le genre ou la date de naissance), les journaux d'audit et de paiement, des sauvegardes pendant une durée limitée et ce que la loi impose."
+      },
+      "rights": {
+        "title": "Vos droits",
+        "body": "Vous pouvez demander l'accès, la rectification, la mise à jour, la suppression, l'opposition, la suspension et la portabilité de vos données en écrivant à {email}. Nous pouvons vous demander de prouver votre identité. Nous répondons dans les délais légaux.\nVous pouvez aussi saisir l'autorité de protection des données de votre pays."
+      },
+      "security": {
+        "title": "Sécurité",
+        "body": "Nous appliquons des mesures raisonnables, comme des connexions chiffrées et des mots de passe protégés. Aucun système n'est totalement sûr et nous ne garantissons pas l'absence d'accès non autorisé.\nVous êtes responsable de votre mot de passe, de vos appareils et de tout ce qui est fait depuis votre compte."
+      },
+      "minors": {
+        "title": "Mineurs",
+        "body": "De Rebote s'adresse aux personnes de 13 ans ou plus. Les enfants de moins de 13 ans ne peuvent ni avoir de compte ni utiliser l'application.\nLes personnes de 13 ou 14 ans ont besoin de l'autorisation de leur mère, de leur père ou de leur représentant légal : elles la déclarent à l'inscription et le représentant signe le formulaire d'autorisation.\nDes mineurs peuvent participer aux championnats. Avant de les inscrire, l'organisateur doit détenir le formulaire d'autorisation signé par leur représentant ; il est seul responsable de le demander, de le conserver et de le présenter sur demande.\nQuiconque inscrit ou invite un mineur déclare disposer de cette autorisation et en assume la responsabilité."
+      },
+      "conduct": {
+        "title": "Utilisation autorisée",
+        "body": "Il est interdit d'usurper une identité, de publier des contenus faux, offensants ou illégaux, d'utiliser les données d'autrui à d'autres fins, d'attaquer ou copier la plateforme ou de nuire à des tiers.\nVous êtes seul responsable de ce que vous publiez et de votre usage du service. Nous pouvons retirer des contenus et suspendre ou supprimer des comptes, sans préavis, en cas de manquement ou de risque."
+      },
+      "organizers": {
+        "title": "Responsabilité des organisateurs",
+        "body": "Chaque organisateur est responsable de ses championnats : règles, inscriptions, résultats, sanctions, frais, prix, installations et sécurité des participants.\nIl est aussi responsable des données d'autrui qu'il saisit ou consulte et de leur autorisation. De Rebote fournit seulement l'outil et n'organise ni ne supervise les événements."
+      },
+      "liability": {
+        "title": "Limitation de responsabilité",
+        "body": "Le service est fourni « en l'état » et « selon disponibilité », sans garantie de continuité, d'exactitude ou d'absence d'erreurs.\nDans toute la mesure permise par la loi, {owner} n'est pas responsable :\n• des blessures, accidents, bagarres, vols ou dommages lors des matchs, événements ou dans les installations ;\n• du mauvais usage du service ou des actes des utilisateurs, organisateurs ou tiers ;\n• des informations, résultats ou classements erronés, ni des litiges ou accords entre utilisateurs ;\n• des paiements, frais ou prix entre organisateurs et participants ;\n• des interruptions, pertes de données, défaillances de prestataires ou accès non autorisés ;\n• des dommages indirects, manque à gagner ou pertes d'opportunité.\nSi une responsabilité subsistait, elle est limitée à ce que vous nous avez payé au cours des 3 mois précédents, ou à zéro si vous n'avez rien payé. Sauf disposition légale contraire, les forfaits payés ne sont pas remboursables."
+      },
+      "indemnity": {
+        "title": "Indemnisation",
+        "body": "Vous acceptez de défendre et garantir {owner} contre les réclamations, amendes, dommages et frais découlant de votre usage du service, des données ou contenus saisis, des événements que vous organisez ou de votre manquement à cette politique ou à la loi."
+      },
+      "service": {
+        "title": "Modification et suspension du service",
+        "body": "Nous pouvons modifier, suspendre ou arrêter le service, ses fonctions ou ses forfaits à tout moment. Conservez votre propre copie des informations importantes."
+      },
+      "law": {
+        "title": "Droit applicable",
+        "body": "Cette politique est régie par le droit de la République de l'Équateur, dont la loi organique sur la protection des données personnelles. Tout litige relève des tribunaux de Quito, après une tentative d'accord direct.\nRien ici ne limite les droits que la loi déclare inaliénables. Si une partie est invalide, le reste demeure applicable."
+      },
+      "changes": {
+        "title": "Modifications de la politique",
+        "body": "Nous pouvons mettre à jour cette politique. La version en vigueur est celle publiée ici et continuer à utiliser le service vaut acceptation."
+      }
+    },
+    "consent_form_link": "Voir le formulaire d'autorisation pour les mineurs"
   }
 }
