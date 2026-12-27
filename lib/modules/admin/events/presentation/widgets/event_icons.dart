@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/modules/admin/events/domain/event_progress.dart';
 import 'package:de_rebote/modules/admin/events/domain/event_workspace_section.dart';
 

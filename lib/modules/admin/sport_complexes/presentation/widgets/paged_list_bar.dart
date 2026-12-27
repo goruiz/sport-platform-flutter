@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
 
 /// La barra bajo una lista que se corta en el teléfono: «Mostrando 11–20 de 34» con Anterior y Siguiente. No se dibuja

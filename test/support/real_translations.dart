@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:de_rebote/core/utils/localization_delegates.dart';
 
 const supportedTestLocales = [Locale('es'), Locale('en'), Locale('fr'), Locale('de')];
 
@@ -40,7 +41,7 @@ Future<void> pumpWithRealTranslations(
         child: Builder(
           builder: (easyContext) => MaterialApp(
             theme: theme,
-            localizationsDelegates: easyContext.localizationDelegates,
+            localizationsDelegates: buildLocalizationDelegates(easyContext),
             supportedLocales: easyContext.supportedLocales,
             locale: easyContext.locale,
             home: Builder(

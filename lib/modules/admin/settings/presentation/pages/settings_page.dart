@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/modules/menu_item_model.dart';
 import 'package:de_rebote/core/services/user_session.dart';
@@ -267,11 +267,12 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _save() async {
     await _notifier.save();
     if (!mounted) return;
-    if (_notifier.saveFailure == null)
+    if (_notifier.saveFailure == null) {
       AppSnackbar.success(
         context,
         LocaleKeys.admin_settings_messages_saved.tr(),
       );
+    }
   }
 }
 

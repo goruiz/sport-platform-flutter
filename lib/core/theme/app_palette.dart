@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// La paleta semántica de la app, una por modo (claro y oscuro). Todo color de superficie, texto, línea o estado sale de

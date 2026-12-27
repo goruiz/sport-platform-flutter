@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/utils/app_logger.dart';
 import 'package:de_rebote/modules/events/event_types/leagues/domain/repositories/i_league_matches_repository.dart';

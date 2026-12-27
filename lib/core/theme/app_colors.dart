@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Lo que es igual en claro y en oscuro: la marca, el degradado de las cabeceras, los escudos de equipo y las tarjetas del
 /// árbitro. Las superficies, el texto y los estados dependen del modo y salen de `AppPalette` (`context.palette`).

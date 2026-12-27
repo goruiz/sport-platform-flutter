@@ -1,9 +1,10 @@
 import 'dart:async';
+import 'package:de_rebote/core/utils/localization_delegates.dart';
 
 import 'package:app_links/app_links.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/utils/app_logger.dart';
@@ -62,7 +63,7 @@ class DeRebote extends StatelessWidget {
         darkTheme: AppTheme.dark,
         themeMode: themePreference.themeMode,
         title: AppConstants.appName.value,
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: buildLocalizationDelegates(context),
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         builder: (context, child) => AppViewport(child: child ?? const SizedBox.shrink()),

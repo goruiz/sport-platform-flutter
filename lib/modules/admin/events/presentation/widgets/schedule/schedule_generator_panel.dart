@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 /// El calendario automático de un evento: configura los días y horas de juego y genera (o regenera) los partidos. **Contrato

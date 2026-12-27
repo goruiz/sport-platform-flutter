@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Cómo elige la app su aspecto: claro, oscuro o el que tenga el sistema. Por defecto, el del sistema.
 enum ThemePreference {

@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:de_rebote/core/config/app_config.dart';
@@ -263,7 +263,7 @@ class _MapLocationPickerState extends State<MapLocationPicker> {
                       ),
                     ],
                   ),
-                const SimpleAttributionWidget(source: Text(AppConfig.mapAttribution)),
+                SimpleAttributionLayer.singleLink(text: AppConfig.mapAttribution, backgroundColor: context.palette.surface),
               ],
             ),
           ),

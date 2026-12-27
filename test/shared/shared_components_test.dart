@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 import 'package:de_rebote/core/theme/app_theme.dart';
@@ -207,7 +207,7 @@ void main() {
           expect(find.text('Próximos'), findsOneWidget);
           expect(find.text('3'), findsNWidgets(2));
           expect(find.bySemanticsLabel('Próximos 3'), findsOneWidget);
-          expect(tester.getSemantics(find.bySemanticsLabel('Próximos 3')), containsSemantics(isSelected: true));
+          expect(tester.getSemantics(find.bySemanticsLabel('Próximos 3')), isSemantics(isSelected: true));
           semantics.dispose();
         });
 

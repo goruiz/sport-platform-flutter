@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:de_rebote/modules/events/event_types/leagues/data/models/team_event_model.dart';
 import 'package:de_rebote/modules/events/event_types/leagues/presentation/widgets/league_teams_grid.dart';

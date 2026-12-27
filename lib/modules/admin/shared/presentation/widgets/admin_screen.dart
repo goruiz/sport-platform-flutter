@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/modules/menu_item_model.dart';
 import 'package:de_rebote/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
 import 'package:de_rebote/shared/widgets/screen_header.dart';

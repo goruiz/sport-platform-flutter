@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Los estilos de botón que el tema no da por defecto.

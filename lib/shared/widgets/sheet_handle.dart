@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El asa de una hoja inferior: una rayita que dice que se puede arrastrar para cerrarla.
