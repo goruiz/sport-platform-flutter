@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/services/theme_preference_storage.dart';
 import 'package:de_rebote/core/theme/theme_preference.dart';
 

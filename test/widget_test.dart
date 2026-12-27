@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
@@ -38,6 +39,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     EasyLocalization.logger.enableBuildModes = [];
     await EasyLocalization.ensureInitialized();
+    // En los tests no existe el plugin de enlaces: sin esto su canal lanza MissingPluginException a destiempo.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('com.llfbandit.app_links/events'),
+      (_) async => null,
+    );
   });
 
   setUp(() {

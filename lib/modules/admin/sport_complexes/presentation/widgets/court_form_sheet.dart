@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_input_decoration.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';

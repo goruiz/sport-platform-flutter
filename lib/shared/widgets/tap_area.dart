@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 
 /// Da a un control visualmente pequeño (una ficha de 36 px) una zona táctil de al menos 48 px, centrándolo en ella. Lo que

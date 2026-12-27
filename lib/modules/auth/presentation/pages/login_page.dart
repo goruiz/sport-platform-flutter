@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/modules/auth/data/datasource/login_service.dart';
 import 'package:de_rebote/modules/auth/domain/enums/login_failure.dart';
 import 'package:de_rebote/modules/auth/presentation/pages/register_page.dart';

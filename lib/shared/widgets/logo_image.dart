@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/network/api_endpoints.dart';
 import 'package:de_rebote/core/network/authorized_image.dart';
 import 'package:de_rebote/core/services/auth_storage.dart';

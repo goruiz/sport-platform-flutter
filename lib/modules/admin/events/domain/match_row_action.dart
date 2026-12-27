@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Lo que el administrador puede hacerle a un partido desde su fila.

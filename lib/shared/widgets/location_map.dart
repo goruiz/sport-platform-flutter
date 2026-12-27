@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
@@ -54,9 +54,7 @@ class LocationMap extends StatelessWidget {
                 ),
               ],
             ),
-            const SimpleAttributionWidget(
-              source: Text(AppConfig.mapAttribution),
-            ),
+            SimpleAttributionLayer.singleLink(text: AppConfig.mapAttribution, backgroundColor: context.palette.surface),
           ],
         ),
       ),

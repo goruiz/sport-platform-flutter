@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/utils/app_logger.dart';
 import 'package:de_rebote/modules/events/shared/data/datasource/event_service.dart';
 import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:de_rebote/core/di/service_locator.dart';
 import 'package:de_rebote/modules/events/event_types/leagues/presentation/pages/league_detail_page.dart';

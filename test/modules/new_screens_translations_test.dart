@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
 import 'package:de_rebote/modules/courts/presentation/widgets/court_schedule_section.dart';

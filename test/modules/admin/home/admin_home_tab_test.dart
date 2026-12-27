@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:de_rebote/core/di/service_locator.dart';
 import 'package:de_rebote/core/modules/menu_item_model.dart';

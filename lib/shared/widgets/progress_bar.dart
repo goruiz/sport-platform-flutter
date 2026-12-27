@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Una barra de avance: un carril hundido con el tramo recorrido en el color de acción. [value] va de 0 a 1.
