@@ -43,3 +43,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Archivos locales y generados
+.env
+.env.*
+!.env.example
+.flutter-plugins
+*.apk
+*.aab
+*.ipa
+*.hprof
+hs_err_pid*
+.claude/settings.local.json
