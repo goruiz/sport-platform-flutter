@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_list_view.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_day_list.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/filter_chips.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_list_view.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_day_list.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/filter_chips.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Los partidos de un torneo, en bloques por día y con las mismas fichas que la pantalla de Partidos (Próximos · Resultados ·
 /// Todos). Abre en lo que hay para ver: los próximos y, si no queda ninguno, los resultados.

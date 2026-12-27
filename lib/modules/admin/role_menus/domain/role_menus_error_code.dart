@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los motivos con que el backend rechaza un cambio del menú de un rol (`RolesMenuError`): el texto es nuestro.
 enum RoleMenusErrorCode {

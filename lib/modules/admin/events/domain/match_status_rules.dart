@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/events/domain/match_phase.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_row_action.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_phase.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_row_action.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Reglas de qué se puede hacer con un partido según su estado. Un estado que la app no conoce ([MatchStatus.unknown]) no
 /// restringe nada: el backend es quien decide.

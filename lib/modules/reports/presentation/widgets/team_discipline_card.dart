@@ -1,15 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/card_glyph.dart';
-import 'package:sport_platform/shared/widgets/form_chip.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/reports/domain/team_report.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/card_glyph.dart';
+import 'package:de_rebote/shared/widgets/form_chip.dart';
 
 /// La racha y la disciplina del equipo: sus últimos resultados y las tarjetas y faltas de sus jugadores. La racha se sabe
 /// con los partidos; lo demás llega con otra lectura y mientras tanto (o si falla) se ve «—» y, si falló, cómo reintentar.

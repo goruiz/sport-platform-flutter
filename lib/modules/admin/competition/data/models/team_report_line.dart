@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Lo que hizo un equipo en todos los eventos (`GET /teams/stats`, una línea por equipo que quien mira puede ver). Las
 /// cifras las suma el backend: cuenta los partidos con resultado y las tarjetas y faltas de su cronología.

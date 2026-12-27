@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_format_rules.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/event_rules_card.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_format_rules.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/event_rules_card.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 import '../../../support/real_translations.dart';
 

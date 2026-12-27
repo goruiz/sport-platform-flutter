@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/reports/domain/team_report.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 /// El balance del equipo: una barra con la parte de partidos ganados, empatados y perdidos y debajo cuántos son de cada
 /// tipo. Cada tipo se lee por su nombre y su número, no solo por el color de su tramo.

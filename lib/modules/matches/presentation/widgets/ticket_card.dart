@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_scoreboard.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_scoreboard.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// La entrada del próximo partido: arriba el evento y su estado, los dos equipos con la hora y el día; después una línea
 /// de puntos con una muesca a cada lado, como la de una entrada, y abajo el lugar, cuánto falta y, si hay, lo que se

@@ -1,25 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_section.dart';
-import 'package:sport_platform/modules/admin/events/presentation/providers/championship_notifier.dart';
-import 'package:sport_platform/modules/admin/events/presentation/utils/championship_failure_text.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/championship_bracket_view.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/championship_flow_panel.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/championship_rounds_view.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/championship_tables_view.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/schedule/schedule_generator_panel.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/toned_notice.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
-import 'package:sport_platform/shared/widgets/underline_tabs.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_section.dart';
+import 'package:de_rebote/modules/admin/events/presentation/providers/championship_notifier.dart';
+import 'package:de_rebote/modules/admin/events/presentation/utils/championship_failure_text.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/championship_bracket_view.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/championship_flow_panel.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/championship_rounds_view.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/championship_tables_view.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/schedule/schedule_generator_panel.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/toned_notice.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/shared/widgets/underline_tabs.dart';
 
 /// La pestaña «Campeonato» del espacio de trabajo de un evento (fases, tablas, llave, jornadas, sorteo de grupos y generación
 /// fase a fase). **Contrato fijo** (lo usa `EventWorkspacePage`): conserva el nombre y el constructor.

@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/players/domain/enums/join_team_error.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_error.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/players/domain/enums/join_team_error.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_error.dart';
 
 DioException _failure(int status, Object? body) {
   final request = RequestOptions(path: '/x');

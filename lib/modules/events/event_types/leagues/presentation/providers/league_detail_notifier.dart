@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/domain/repositories/i_league_matches_repository.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/domain/repositories/i_league_teams_repository.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_access_error.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/domain/repositories/i_league_matches_repository.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/domain/repositories/i_league_teams_repository.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_access_error.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 import '../../data/models/team_event_model.dart';
 
 /// Los equipos y los partidos de un evento, solo para leerlos: los gestiona el organizador desde el panel.

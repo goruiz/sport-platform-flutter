@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
 
 /// Un formato de evento (lo que el panel llama «tipo de evento»): cómo se juega. Aquí solo se elige; el catálogo se
 /// gestiona en su propia pantalla.

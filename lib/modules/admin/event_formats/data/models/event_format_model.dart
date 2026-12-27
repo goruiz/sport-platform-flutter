@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_rules.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_structure.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_rules.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_structure.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
 
 /// Un formato de evento: cómo se juega (su estructura) y las reglas que esa estructura usa.
 class EventFormatModel {

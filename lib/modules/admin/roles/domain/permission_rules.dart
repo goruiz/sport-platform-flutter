@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/permission_model.dart';
-import 'package:sport_platform/modules/admin/roles/domain/role_limits.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/permission_model.dart';
+import 'package:de_rebote/modules/admin/roles/domain/role_limits.dart';
 
 /// Qué le pasa al nombre de un permiso antes de enviarlo. Uno en blanco no tiene texto: el botón solo espera a que se
 /// escriba algo.

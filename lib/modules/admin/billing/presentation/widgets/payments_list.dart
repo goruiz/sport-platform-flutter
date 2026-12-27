@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/widgets/payment_tile.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/widgets/payment_tile.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Una página de pagos paginada por el servidor, con sus estados: cargando, fallo con reintento, vacía y la barra «Anterior /
 /// Siguiente». La usan «Mi plan» y «Pagos y planes», cada una con su notifier.

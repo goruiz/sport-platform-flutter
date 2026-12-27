@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/shared/widgets/form_chip.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
-import 'package:sport_platform/shared/widgets/team_crest.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/shared/widgets/form_chip.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
+import 'package:de_rebote/shared/widgets/team_crest.dart';
 
 /// Una fila de partido en una lista: a la izquierda cuándo (la hora y, si cuenta, «En vivo», «Final» u «Hoy»), en medio los
 /// dos equipos uno sobre otro con su escudo, y a la derecha el resultado, con la G, E o P cuando juega el equipo de la

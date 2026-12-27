@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/modules/users/data/datasource/user_profile_service.dart';
-import 'package:sport_platform/modules/users/domain/entities/user_profile_update.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/modules/users/data/datasource/user_profile_service.dart';
+import 'package:de_rebote/modules/users/domain/entities/user_profile_update.dart';
 
 /// Cliente que no sale a la red: guarda lo que se le envía y responde con [responseBody].
 class _RecordingDioClient extends DioClient {

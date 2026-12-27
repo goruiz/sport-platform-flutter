@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// La respuesta de un jugador a «¿vas a ir al partido?». El backend la guarda por nombre.
 enum AttendanceStatus {

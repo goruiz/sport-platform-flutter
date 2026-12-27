@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/theme/app_theme.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/home_no_access_state.dart';
+import 'package:de_rebote/core/theme/app_theme.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/home_no_access_state.dart';
 
 import '../../support/real_translations.dart';
 

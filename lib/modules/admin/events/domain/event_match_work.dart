@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/admin/events/domain/event_match_group.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_group.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Reglas de tiempo de un partido para contar el avance de un evento. Deben coincidir con las del backend
 /// (`MatchTimingService`): el reloj es el del teléfono, pero quien decide es el backend.

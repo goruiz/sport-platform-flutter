@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/billing_wording.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Un plan en oferta: su nombre y precio, los precios por plazo, cada límite y lo que incluye. [isCurrent] marca el plan que
 /// tiene quien mira y [onEdit] (solo el propietario) abre su edición.

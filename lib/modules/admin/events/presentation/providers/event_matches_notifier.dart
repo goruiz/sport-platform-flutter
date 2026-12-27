@@ -1,24 +1,24 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/event_match_lookups_service.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_holiday_model.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_team_registration_model.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_group.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_row.dart';
-import 'package:sport_platform/modules/admin/events/domain/holiday_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_form_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_result_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_status_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
-import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_match_lookups_service.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_holiday_model.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_team_registration_model.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_group.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_row.dart';
+import 'package:de_rebote/modules/admin/events/domain/holiday_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_form_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_result_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_status_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/modules/courts/data/datasource/courts_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// Una cancha como opción del formulario de partido: «Cancha 1 (Complejo Norte)».
 typedef CourtOption = ({String id, String label});

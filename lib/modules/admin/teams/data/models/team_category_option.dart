@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Una categoría como la necesitan el formulario y el filtro de equipos (sus datos se gestionan en su propia pantalla).
 class TeamCategoryOption {

@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 /// Un partido listo para usar en los tests: solo se dice lo que importa para la prueba.
 MatchModel matchOf({

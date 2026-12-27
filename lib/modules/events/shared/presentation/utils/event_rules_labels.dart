@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_format_rules.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_rule_kind.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_format_rules.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_rule_kind.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/championship_labels.dart';
 
 /// Una regla del torneo lista para mostrar: de qué regla es y su valor, uno o varios textos traducibles
 /// (los desempates son uno por criterio, en orden de prioridad).

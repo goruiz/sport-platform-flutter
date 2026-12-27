@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_team_registration_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_team_registration_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Un equipo del evento como opción del formulario de partido.
 class MatchTeamOption {

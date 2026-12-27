@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/core/services/user_session.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/core/services/user_session.dart';
 import '../models/event_model.dart';
 
 /// Base service for any event-type module (leagues, tournaments, friendlies…).

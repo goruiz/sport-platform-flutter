@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/settings/data/datasource/settings_service.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_model.dart';
-import 'package:sport_platform/modules/admin/settings/domain/setting_key.dart';
-import 'package:sport_platform/modules/admin/settings/domain/settings_draft.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/settings/data/datasource/settings_service.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_model.dart';
+import 'package:de_rebote/modules/admin/settings/domain/setting_key.dart';
+import 'package:de_rebote/modules/admin/settings/domain/settings_draft.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
 
 class SettingsNotifier extends ChangeNotifier {
   final SettingsService _service;

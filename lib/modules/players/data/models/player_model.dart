@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/core/utils/birth_date_rules.dart';
-import 'package:sport_platform/core/models/gender.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/core/utils/birth_date_rules.dart';
+import 'package:de_rebote/core/models/gender.dart';
 
 /// Un equipo en el que juega el jugador. Un jugador puede jugar en varios, pero solo en uno por organización.
 class PlayerTeam {

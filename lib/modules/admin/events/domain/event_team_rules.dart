@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_registration.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_registration.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// El valor de `status` de un equipo que se apagó en la pantalla de equipos.
 const String inactiveTeamStatus = 'INACTIVE';

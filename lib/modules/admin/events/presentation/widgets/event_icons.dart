@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_progress.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_workspace_section.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_progress.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_workspace_section.dart';
 
 /// Los iconos de lo que se muestra en el espacio de un evento; viven aquí y no en el dominio para que este no dependa de
 /// Flutter.

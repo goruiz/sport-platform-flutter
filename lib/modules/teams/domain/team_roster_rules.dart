@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
 
 /// Por qué el backend rechazó invitar a alguien al equipo o sacar a un jugador de él (el `message` de su respuesta).
 enum TeamRosterError {

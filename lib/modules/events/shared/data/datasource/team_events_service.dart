@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/event_rules.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/event_rules.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
 
 /// Los eventos en que juega un equipo. El backend no los lista por equipo: salen de los partidos del jugador
 /// (`GET /matches/mine` trae el `eventId` de cada uno) y cada evento se lee por su id, así que no dependen de en qué página

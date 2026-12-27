@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/competition_data_service.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_data.dart';
-import 'package:sport_platform/modules/admin/competition/domain/competition_activity.dart';
-import 'package:sport_platform/modules/admin/competition/domain/viewer_groups.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/competition_data_service.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_data.dart';
+import 'package:de_rebote/modules/admin/competition/domain/competition_activity.dart';
+import 'package:de_rebote/modules/admin/competition/domain/viewer_groups.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
 
 /// Lo que leen juntas las pantallas de solo lectura de Competición y cuándo se leyó. Lo crea cada página en su `State`
 /// (nada de esto sobrevive a la pantalla). El reloj se lee **una vez por carga**: todos los «terminó hace 2 horas» de la

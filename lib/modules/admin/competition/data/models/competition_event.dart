@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Un evento tal como lo leen las pantallas de solo lectura del administrador (Partidos, Rankings, Reportes y el resumen
 /// del inicio): lo que necesitan para nombrarlo, ordenarlo y separarlo por administrador. Casi todo puede faltar.

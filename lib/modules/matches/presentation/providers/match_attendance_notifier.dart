@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/match_attendance_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_attendance_rules.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/match_attendance_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_attendance_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_attendance_rules.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// La asistencia a un partido para quien juega en uno de sus equipos: quiénes van y su propia respuesta.
 /// Quien no es de esos equipos no ve nada de esto ([isParticipant] es falso y no se lee la asistencia).

@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 /// Qué parte de un evento ya pasó, de 0 a 1, contando los días desde el primero al último (los dos incluidos). Antes de
 /// empezar es 0 y después de terminar, 1.

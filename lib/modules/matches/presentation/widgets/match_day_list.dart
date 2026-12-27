@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_day_groups.dart';
-import 'package:sport_platform/modules/matches/domain/match_list_view.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_row.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_day_groups.dart';
+import 'package:de_rebote/modules/matches/domain/match_list_view.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_row.dart';
 
 /// Los partidos de una lista (Partidos, el detalle de un torneo): los que están en vivo arriba y el resto en bloques por
 /// día, con el día una sola vez en el encabezado de su bloque. Se puede refrescar tirando hacia abajo.

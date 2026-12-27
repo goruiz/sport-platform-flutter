@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 Map<String, dynamic> _eventJson({
   Map<String, dynamic>? eventFormat,

@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/data/providers/events_notifier.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/event_card.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/data/providers/events_notifier.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/event_card.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
 
 /// Página tabbed (Mis eventos / Todos) reutilizable para cualquier tipo de evento. Solo lista: el organizador
 /// crea y gestiona los eventos desde el panel.

@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/users/presentation/providers/email_verification_notifier.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El aviso de que el correo aún no está confirmado: sin confirmarlo no se puede entrar a un equipo. No se dibuja
 /// nada cuando ya está confirmado o cuando todavía no se sabe.

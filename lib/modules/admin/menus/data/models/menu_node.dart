@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Una opción del menú de la plataforma tal como la entrega `GET /menu`: el árbol completo, con las ocultas, no el del
 /// usuario en sesión (ese lo carga el inicio). Una opción sin `url` es un **grupo**: solo contiene otras y no abre nada.

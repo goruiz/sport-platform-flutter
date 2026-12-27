@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/core/utils/birth_date_rules.dart';
-import 'package:sport_platform/core/models/gender.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/core/utils/birth_date_rules.dart';
+import 'package:de_rebote/core/models/gender.dart';
 
 class PlayersAuthService {
   final DioClient _client = DioClient();

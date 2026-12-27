@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_place.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_place.dart';
 
 /// Dónde está quien mira, según lo que eligió: el primer paso solo existe si [hasAdministratorStep] (el propietario).
 ComplexBrowseLevel getComplexBrowseLevel(ComplexBrowseSelection selection, {required bool hasAdministratorStep}) {

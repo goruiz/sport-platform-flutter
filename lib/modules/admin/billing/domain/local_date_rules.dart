@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/utils/date_formatters.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
 
 /// Días de calendario como texto `yyyy-MM-dd` (un `LocalDate` del backend). Se suman y se restan en UTC para que un cambio
 /// de horario nunca mueva un día.

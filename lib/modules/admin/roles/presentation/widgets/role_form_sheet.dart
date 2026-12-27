@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/role_model.dart';
-import 'package:sport_platform/modules/admin/roles/domain/role_limits.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/role_model.dart';
+import 'package:de_rebote/modules/admin/roles/domain/role_limits.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
 
 /// El formulario de un rol (alta y renombrar): solo lleva el nombre, porque el backend no deja escribir la descripción.
 /// Un nombre repetido es un 409 sin código ni campo, que se explica bajo el campo del nombre.

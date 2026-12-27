@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/users/data/datasource/player_photo_service.dart';
-import 'package:sport_platform/modules/users/domain/profile_photo_picker.dart';
-import 'package:sport_platform/modules/users/domain/profile_photo_rules.dart';
-import 'package:sport_platform/modules/users/presentation/providers/profile_photo_notifier.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/users/data/datasource/player_photo_service.dart';
+import 'package:de_rebote/modules/users/domain/profile_photo_picker.dart';
+import 'package:de_rebote/modules/users/domain/profile_photo_rules.dart';
+import 'package:de_rebote/modules/users/presentation/providers/profile_photo_notifier.dart';
 
 class _FakePicker implements ProfilePhotoPicker {
   final Future<PickedPhoto?> Function(PhotoSource source) onPick;

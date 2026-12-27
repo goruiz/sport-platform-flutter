@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/email_rules.dart';
-import 'package:sport_platform/modules/teams/domain/team_roster_rules.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/email_rules.dart';
+import 'package:de_rebote/modules/teams/domain/team_roster_rules.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
 
 /// Manda la invitación. Devuelve la clave de traducción de lo que salió mal, o null si se envió.
 typedef SendTeamInvitation = Future<String?> Function(String email);

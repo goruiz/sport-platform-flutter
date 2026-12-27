@@ -32,8 +32,8 @@ class AppConfig {
 
     return switch (environment) {
       AppEnvironment.dev => _localBackendUrl,
-      AppEnvironment.staging => 'https://staging-api.sports-platform.com/api',
-      AppEnvironment.prod => 'https://api.sports-platform.com/api',
+      AppEnvironment.staging => 'https://dev-api.derebote.app/api',
+      AppEnvironment.prod => 'https://api.derebote.app/api',
     };
   }
 

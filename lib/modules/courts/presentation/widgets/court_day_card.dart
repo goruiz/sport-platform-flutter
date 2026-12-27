@@ -1,22 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/courts/domain/court_agenda.dart';
-import 'package:sport_platform/modules/courts/domain/court_day_bar.dart';
-import 'package:sport_platform/modules/courts/presentation/widgets/court_day_bar.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/courts/data/datasource/court_availability_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/courts/domain/court_agenda.dart';
+import 'package:de_rebote/modules/courts/domain/court_day_bar.dart';
+import 'package:de_rebote/modules/courts/presentation/widgets/court_day_bar.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Una cancha con cómo está hoy: su nombre, cuántos partidos tiene, la barra del día y, debajo, de qué hora a qué hora y
 /// entre quiénes es cada partido. La disponibilidad se lee al abrirse; si falla, la cancha se ve igual, sin barra. Tocarla

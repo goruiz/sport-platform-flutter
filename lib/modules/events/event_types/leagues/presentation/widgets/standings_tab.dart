@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/datasource/standings_service.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/models/standing_model.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
-import 'package:sport_platform/shared/widgets/standings_table.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/datasource/standings_service.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/models/standing_model.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/shared/widgets/standings_table.dart';
 
 /// La tabla de posiciones de un torneo sin fases: su encabezado queda fijo al desplazarse para no perder qué es cada
 /// columna, y el equipo de quien mira va resaltado.

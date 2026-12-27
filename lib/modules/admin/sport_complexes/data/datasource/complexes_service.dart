@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_model.dart';
 
 /// El CRUD de complejos deportivos. El borrado es lógico y el backend lo rechaza con un 400 `IN_USE` mientras el complejo
 /// tenga canchas activas.

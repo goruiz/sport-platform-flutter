@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/modules/home/data/datasource/menu_service.dart';
-import 'package:sport_platform/modules/home/presentation/pages/home_page.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/home_no_access_state.dart';
-import 'package:sport_platform/modules/players/data/datasource/team_invitations_service.dart';
-import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
-import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
-import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/modules/home/data/datasource/menu_service.dart';
+import 'package:de_rebote/modules/home/presentation/pages/home_page.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/home_no_access_state.dart';
+import 'package:de_rebote/modules/players/data/datasource/team_invitations_service.dart';
+import 'package:de_rebote/modules/players/presentation/providers/invitations_notifier.dart';
+import 'package:de_rebote/modules/users/data/datasource/account_service.dart';
+import 'package:de_rebote/modules/users/presentation/providers/email_verification_notifier.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
 
 import '../../support/real_translations.dart';
 

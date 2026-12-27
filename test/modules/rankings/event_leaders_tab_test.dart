@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/rankings/presentation/widgets/event_leaders_tab.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/rankings/data/datasource/player_stats_service.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/presentation/widgets/event_leaders_tab.dart';
 
 import '../../support/real_translations.dart';
 

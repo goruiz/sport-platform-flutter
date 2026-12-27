@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/modules/admin/holidays/data/models/holiday_model.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/holiday_error_code.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/holiday_request.dart';
-import 'package:sport_platform/modules/admin/holidays/presentation/widgets/holiday_day_field.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/modules/admin/holidays/data/models/holiday_model.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/holiday_error_code.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/holiday_request.dart';
+import 'package:de_rebote/modules/admin/holidays/presentation/widgets/holiday_day_field.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
 
 /// El formulario de un descanso o feriado (alta y edición): nombre, primer día, último día (opcional) y si se repite cada año.
 /// Recibe lo que hace al guardar ([onSave], que lanza el error de la petición) y se cierra solo cuando sale bien; si el

@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_rules.dart';
-import 'package:sport_platform/modules/admin/events/presentation/utils/admin_text_translation.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/championship_tie_card.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_rules.dart';
+import 'package:de_rebote/modules/admin/events/presentation/utils/admin_text_translation.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/championship_tie_card.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
 
 /// Las rondas de eliminación: la llave como una columna por ronda, hasta la final (las rondas que aún no se generaron salen
 /// como huecos «Por definir», para ver el camino) y la doble eliminación como su lista de rondas. La llave se desplaza a un

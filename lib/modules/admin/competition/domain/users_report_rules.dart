@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/competition/data/models/users_report.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/users_report.dart';
 
 /// Lo que dibuja una barra del gráfico de cuentas por mes, ya en proporción.
 class MonthBar {

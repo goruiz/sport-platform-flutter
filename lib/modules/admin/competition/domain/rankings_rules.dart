@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/standing_entry.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/standing_entry.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
 
 /// La estadística con la que se ordena a los jugadores.
 enum LeaderMetric {

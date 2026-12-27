@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// En qué va un aviso de problema con el resultado (una «disputa»). El backend lo guarda por nombre.
 enum DisputeStatus {

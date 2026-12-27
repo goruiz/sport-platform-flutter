@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los motivos con que el backend rechaza una petición de planes y pagos (`BillingError`): llegan como el `message` de un 400
 /// o como el motivo de un campo. El texto es nuestro; el código, suyo.

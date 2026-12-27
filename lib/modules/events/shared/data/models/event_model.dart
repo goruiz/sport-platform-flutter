@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_format_rules.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_format_rules.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 class EventModel {
   final String id;

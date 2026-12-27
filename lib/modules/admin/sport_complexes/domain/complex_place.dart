@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_court_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_court_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_model.dart';
 
 /// La clave del «lugar» que no es el id de un complejo: las canchas de un administrador que no pertenecen a ninguno
 /// (registradas cuando el complejo era opcional).

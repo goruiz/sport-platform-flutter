@@ -1,16 +1,16 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/match_disputes_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_dispute_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_attendance_rules.dart';
-import 'package:sport_platform/modules/matches/domain/match_dispute_rules.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_capability.dart';
-import 'package:sport_platform/modules/users/data/providers/account_capabilities_notifier.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/match_disputes_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_dispute_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_attendance_rules.dart';
+import 'package:de_rebote/modules/matches/domain/match_dispute_rules.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_capability.dart';
+import 'package:de_rebote/modules/users/data/providers/account_capabilities_notifier.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// «¿Hay un problema con el resultado?»: lo que el dirigente de equipo ve de un partido y lo que puede hacer.
 ///

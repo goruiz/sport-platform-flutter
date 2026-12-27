@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/events/data/datasource/event_registrations_service.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_summary.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_team_rules.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_registrations_service.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_summary.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_team_rules.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
 
 /// Lo que el resumen compartible de un evento necesita leer: los equipos inscritos y sus partidos, con los nombres de los
 /// equipos ya puestos.

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/auth_token_interceptor.dart';
+import 'package:de_rebote/core/network/auth_token_interceptor.dart';
 
 /// Cómo pedir una imagen de la red: su dirección completa y las cabeceras que lleva.
 class AuthorizedImage {

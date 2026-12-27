@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/disputes/domain/dispute_errors.dart';
+import 'package:de_rebote/modules/admin/disputes/domain/dispute_errors.dart';
 
 void main() {
   test('score input accepts only whole non-negative values', () {

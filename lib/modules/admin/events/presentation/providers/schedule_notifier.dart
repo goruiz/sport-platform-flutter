@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/event_schedule_service.dart';
-import 'package:sport_platform/modules/admin/events/data/models/schedule_config_model.dart';
-import 'package:sport_platform/modules/admin/events/data/models/schedule_holiday_model.dart';
-import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/datasource/league_teams_event_service.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_schedule_service.dart';
+import 'package:de_rebote/modules/admin/events/data/models/schedule_config_model.dart';
+import 'package:de_rebote/modules/admin/events/data/models/schedule_holiday_model.dart';
+import 'package:de_rebote/modules/courts/data/datasource/courts_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/datasource/league_teams_event_service.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// El estado del calendario automático de un evento: lo que el formulario necesita saber (la configuración guardada, las
 /// canchas, los feriados y, si se va a generar, los equipos inscritos y los partidos) y el guardado y la generación. Se crea en

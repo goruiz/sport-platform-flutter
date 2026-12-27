@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_system_ui.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_system_ui.dart';
 
 /// Cuánto espacio le deja la cabecera a lo que se solapa con ella: la entrada del próximo partido en el Inicio, la fila de
 /// acciones en un partido, el panel del formulario en las pantallas de acceso, nada en una pantalla con cabecera compacta.

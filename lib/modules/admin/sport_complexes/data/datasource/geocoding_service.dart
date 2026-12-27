@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/config/app_config.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geocoding_rules.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/map_defaults.dart';
+import 'package:de_rebote/core/config/app_config.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geocoding_rules.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/map_defaults.dart';
 
 /// La búsqueda de direcciones y la dirección de un punto en un servidor Nominatim (el de OpenStreetMap: gratis y sin clave).
 ///

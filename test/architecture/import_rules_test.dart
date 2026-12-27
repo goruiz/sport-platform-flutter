@@ -109,7 +109,7 @@ _Node _nodeOf(String path) {
 /// Todos los `import` y `export` de `lib/` que apuntan a otro archivo del proyecto, con rutas relativas a `lib/`.
 List<_Import> _readImports() {
   final directive = RegExp(r'''^\s*(?:import|export)\s+['"]([^'"]+)['"]''', multiLine: true);
-  const packagePrefix = 'package:sport_platform/';
+  const packagePrefix = 'package:de_rebote/';
   final imports = <_Import>[];
 
   for (final entity in Directory('lib').listSync(recursive: true)) {

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
 
 /// Lo que ve quien entra con una cuenta a la que el backend no le da ninguna opción de menú (por ejemplo, una cuenta que el
 /// organizador creó y aún no tiene rol). Sin menú no hay pestañas, y el cierre de sesión vive en el Perfil: sin esta pantalla

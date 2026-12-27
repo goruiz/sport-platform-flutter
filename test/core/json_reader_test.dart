@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 void main() {
   JsonReader readerOf(Map<String, dynamic> json) => JsonReader(json, resource: 'partido');

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/teams/data/datasource/teams_service.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/teams/presentation/pages/teams_page.dart';
-import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
-import 'package:sport_platform/modules/users/data/providers/account_capabilities_notifier.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/teams/data/datasource/teams_service.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/teams/presentation/pages/teams_page.dart';
+import 'package:de_rebote/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:de_rebote/modules/users/data/providers/account_capabilities_notifier.dart';
 
 import '../../support/fake_capabilities.dart';
 import '../../support/real_translations.dart';

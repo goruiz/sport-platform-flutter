@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/notification_bell.dart';
-import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
-import 'package:sport_platform/shared/widgets/brand_header.dart';
-import 'package:sport_platform/shared/widgets/theme_toggle_button.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/notification_bell.dart';
+import 'package:de_rebote/modules/teams/presentation/widgets/active_team_pill.dart';
+import 'package:de_rebote/shared/widgets/brand_header.dart';
+import 'package:de_rebote/shared/widgets/theme_toggle_button.dart';
 
 /// La cabecera verde del Inicio: con varios equipos, de cuál es lo que se ve (y cómo cambiarlo); la campana de invitaciones
 /// y el saludo con el nombre de la persona.

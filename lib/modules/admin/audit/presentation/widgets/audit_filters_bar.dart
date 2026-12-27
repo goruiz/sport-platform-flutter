@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_action.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_entity_type.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_rules.dart';
-import 'package:sport_platform/modules/admin/audit/presentation/providers/audit_notifier.dart';
-import 'package:sport_platform/modules/admin/audit/presentation/widgets/audit_filter_chip.dart';
-import 'package:sport_platform/shared/widgets/app_search_field.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_action.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_entity_type.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_rules.dart';
+import 'package:de_rebote/modules/admin/audit/presentation/providers/audit_notifier.dart';
+import 'package:de_rebote/modules/admin/audit/presentation/widgets/audit_filter_chip.dart';
+import 'package:de_rebote/shared/widgets/app_search_field.dart';
 
 /// La búsqueda y los filtros de la auditoría: un campo de texto y una fila de fichas (administrador solo para el
 /// propietario, tipo, acción y rango de días) que se desplaza si no caben. Cada cambio se lo dice al [notifier].

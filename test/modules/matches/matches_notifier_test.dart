@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/events_search_service.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/presentation/providers/matches_notifier.dart';
-import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:de_rebote/modules/courts/data/datasource/courts_service.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/events_search_service.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/presentation/providers/matches_notifier.dart';
+import 'package:de_rebote/modules/teams/data/providers/active_team_notifier.dart';
 
 import '../../support/builders.dart';
 

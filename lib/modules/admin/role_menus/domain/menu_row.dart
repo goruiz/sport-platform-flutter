@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/menus/data/models/menu_node.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_node.dart';
 
 /// Una línea del menú tal como la lista la pinta: el árbol aplanado, con cuánto cuelga cada opción de su padre.
 class MenuRow {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Una página de una lista que el backend pagina (`PageResponse`: usuarios, auditoría, disputas). `page` cuenta desde 0.
 class PageResult<T> {

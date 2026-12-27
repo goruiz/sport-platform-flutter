@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_action.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_elapsed.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_entity_type.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_match_event_kind.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_rules.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_action.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_elapsed.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_entity_type.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_match_event_kind.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_rules.dart';
 
 void main() {
   group('los códigos del backend', () {

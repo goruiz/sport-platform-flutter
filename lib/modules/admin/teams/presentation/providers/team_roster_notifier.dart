@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/team_roster_service.dart';
-import 'package:sport_platform/modules/admin/teams/domain/roster_rules.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_status.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/team_roster_service.dart';
+import 'package:de_rebote/modules/admin/teams/domain/roster_rules.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_status.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// El estado de la plantilla de un equipo: sus jugadores, el filtro por estado y los cambios que hace el administrador
 /// (capitán, administrador del equipo, activo o inactivo, sacar del equipo). Se crea en el `State` de la página.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/home/domain/home_shortcuts.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/home/domain/home_shortcuts.dart';
 
 MenuItemModel _screen(String id, {String? url}) => MenuItemModel(id: id, name: id, url: url ?? '/$id');
 

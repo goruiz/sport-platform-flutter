@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/rankings/domain/leaderboards.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/domain/leaderboards.dart';
 
 import '../../support/builders.dart';
 

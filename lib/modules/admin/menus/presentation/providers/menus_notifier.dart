@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/menus/data/datasource/menus_service.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_node.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/menus/data/datasource/menus_service.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_node.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
 
 class MenusNotifier extends ChangeNotifier {
   final MenusService _service;

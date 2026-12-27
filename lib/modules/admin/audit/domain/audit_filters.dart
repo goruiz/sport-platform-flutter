@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/audit/domain/audit_action.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_entity_type.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_action.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_entity_type.dart';
 
 /// Lo que el filtro `organization` dice para leer solo lo que no tiene organización, es decir, lo del propietario (la palabra
 /// del propio backend). El id de una organización acota a ese administrador.

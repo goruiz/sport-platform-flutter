@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_limit_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_limit_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/plan_access_helpers.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 
 /// El texto de un rechazo cuando la pantalla no tiene uno propio: sin conexión, el plan que no alcanza o ya no cubre lo que se
 /// toca, sin permiso o el genérico [fallbackKey]. Lo del plan va antes que «sin permiso» porque un 403 puede ser de un bloqueo.

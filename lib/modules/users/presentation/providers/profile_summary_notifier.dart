@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/rankings/data/datasource/player_stats_service.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 // Las pantallas y pruebas del perfil siguen importando el estado de lectura desde aquí.
-export 'package:sport_platform/shared/enums/summary_status.dart';
+export 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// Lo que el perfil muestra además de los datos de la cuenta: el equipo del jugador (y si es capitán) y sus
 /// estadísticas, sumadas por el backend en todos los eventos en que ha jugado (también con un equipo anterior).

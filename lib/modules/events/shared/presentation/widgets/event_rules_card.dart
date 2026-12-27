@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_rule_kind.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/event_rules_labels.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/info_row.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_rule_kind.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/event_rules_labels.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/info_row.dart';
 
 /// Las reglas del torneo que definió el organizador: sistema de juego, puntos, desempates, grupos, eliminatoria y
 /// límites de jugadores por equipo. No se dibuja nada si el evento no tiene reglas que contar.

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Cuántas cuentas de una pestaña tiene una organización (`GET /users/{pestaña}/organization-counts`). Sin organización son
 /// las cuentas del propietario.

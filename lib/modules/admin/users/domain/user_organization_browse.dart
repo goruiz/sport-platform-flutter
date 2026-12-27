@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_organization_count_model.dart';
 
 /// Cómo lee el propietario a los administradores y a los usuarios de la app: separados por organización o todos juntos.
 enum UsersViewMode { byOrganization, all }

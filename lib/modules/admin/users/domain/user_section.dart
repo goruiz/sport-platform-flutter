@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
 
 /// El UUID del rol «Administrador»: es el mismo que `app.security.admin-role-id` del backend y que `adminRoleId` del panel
 /// web, y los tres deben coincidir. Se puede cambiar sin tocar el código con `--dart-define=ADMIN_ROLE_ID=...`.

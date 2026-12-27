@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/datasource/court_agenda_service.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/court_availability_models.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_limits.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/court_agenda_rules.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/datasource/court_agenda_service.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/court_availability_models.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_limits.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/court_agenda_rules.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// La agenda de una cancha: qué tiene libre y ocupado el día que se elige y los partidos que le quedan programados desde que
 /// se abrió. Cada bloque se lee por su cuenta (uno puede fallar sin tapar al otro) y la respuesta de un día que ya se dejó

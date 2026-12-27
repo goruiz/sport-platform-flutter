@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
-import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
-import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/modules/rankings/data/datasource/player_stats_service.dart';
+import 'package:de_rebote/modules/reports/domain/team_report.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// El estado del reporte del equipo activo del usuario, calculado con sus partidos. Quien juega en varios equipos (uno
 /// por organización) ve el reporte del que tiene elegido en la app ([ActiveTeamNotifier]) y se vuelve a armar al cambiarlo.

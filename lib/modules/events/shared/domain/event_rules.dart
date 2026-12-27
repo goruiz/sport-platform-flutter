@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Reglas de los eventos que usan varias pantallas. Funciones puras.
 

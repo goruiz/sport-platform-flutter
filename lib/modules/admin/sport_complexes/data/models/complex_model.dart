@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
 
 /// Un complejo deportivo: dónde queda en texto y, si el organizador la marcó, su ubicación exacta en el mapa.
 class ComplexModel {

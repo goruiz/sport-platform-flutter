@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
 
 /// Un tramo ocupado dentro de la barra del día de una cancha: dónde empieza y cuánto ocupa, como fracciones (de 0 a 1) del
 /// horario de atención.

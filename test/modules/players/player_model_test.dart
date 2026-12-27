@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
 
 /// Lo que el backend siempre manda de un jugador.
 const _anaJson = {'id': 'ana', 'firstName': 'Ana', 'lastName': 'Pérez', 'email': 'ana@email.com'};

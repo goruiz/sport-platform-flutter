@@ -1,20 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/admin_users_service.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/user_roles_service.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/admin_users_service.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/user_roles_service.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/assignable_role_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_organization_browse.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_rules.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_section.dart';
 
 /// Lo que dejó guardar una cuenta: la cuenta y cuántos cambios de rol no se pudieron aplicar. Los roles se aplican de uno
 /// en uno después de guardar la cuenta, así que el guardado **no es transaccional**: la cuenta puede quedar guardada con

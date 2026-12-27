@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/core/routes/app_pages.dart';
-import 'package:sport_platform/shared/widgets/confirmation_dialog.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
+import 'package:de_rebote/shared/widgets/confirmation_dialog.dart';
 
 /// Cierra la sesión: pide confirmación, avisa al servidor (para invalidar el token) y vuelve al login.
 /// Mientras tanto una ventana de espera impide tocar otra cosa. Se llama desde cualquier botón de «Cerrar sesión».

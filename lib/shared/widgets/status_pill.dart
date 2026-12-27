@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// La pastilla de un estado: una palabra (nunca solo un color) sobre el fondo suave de su tono. El de «En vivo» lleva un
 /// punto que parpadea, salvo que la persona haya pedido reducir el movimiento. Sobre una cabecera verde ([onHero]) se

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/matches/data/models/match_dispute_model.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_result_dispute_card.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_result_dispute_sheet.dart';
+import 'package:de_rebote/modules/matches/data/models/match_dispute_model.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_result_dispute_card.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_result_dispute_sheet.dart';
 
 import '../../support/builders.dart';
 import '../../support/real_translations.dart';

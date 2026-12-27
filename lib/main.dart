@@ -5,24 +5,24 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/modules/modules_setup.dart';
-import 'package:sport_platform/core/routes/app_navigator.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/locale_storage.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_theme.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
-import 'package:sport_platform/modules/auth/presentation/pages/login_page.dart';
-import 'package:sport_platform/modules/auth/presentation/pages/password_recovery_page.dart';
-import 'package:sport_platform/modules/home/presentation/pages/home_page.dart';
-import 'package:sport_platform/modules/players/presentation/pages/invite_register_page.dart';
-import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/app_viewport.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/modules/modules_setup.dart';
+import 'package:de_rebote/core/routes/app_navigator.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/locale_storage.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_theme.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/modules/auth/presentation/pages/login_page.dart';
+import 'package:de_rebote/modules/auth/presentation/pages/password_recovery_page.dart';
+import 'package:de_rebote/modules/home/presentation/pages/home_page.dart';
+import 'package:de_rebote/modules/players/presentation/pages/invite_register_page.dart';
+import 'package:de_rebote/modules/users/presentation/providers/email_verification_notifier.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/app_viewport.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -155,7 +155,7 @@ class _AppRouterState extends State<_AppRouter> {
   /// Extracts the inviteToken from the URI if the path is /register.
   /// Handles:
   ///   http://localhost:5021/register?inviteToken=...   (Android dev)
-  ///   sportplatform://register?inviteToken=...         (iOS custom scheme)
+  ///   derebote://register?inviteToken=...         (iOS custom scheme)
   String? _extractInviteToken(Uri uri) {
     if (uri.path == '/register' || uri.host == 'register') {
       return uri.queryParameters['inviteToken'];
@@ -163,7 +163,7 @@ class _AppRouterState extends State<_AppRouter> {
     return null;
   }
 
-  /// El token del enlace del correo de confirmación: `…/verify-email?token=…` o `sportplatform://verify-email?token=…`.
+  /// El token del enlace del correo de confirmación: `…/verify-email?token=…` o `derebote://verify-email?token=…`.
   String? _extractEmailVerificationToken(Uri uri) {
     if (uri.path == '/verify-email' || uri.host == 'verify-email') {
       final token = uri.queryParameters['token'];

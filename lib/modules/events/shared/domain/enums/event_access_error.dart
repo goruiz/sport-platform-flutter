@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué el backend no deja ver un evento, con el código estable que manda. La app lo explica en el idioma del
 /// usuario (`event_unavailable.<código>`) sin hablar de planes ni de pagos: eso es asunto del organizador.

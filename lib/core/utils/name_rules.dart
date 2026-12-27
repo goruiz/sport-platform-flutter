@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 // Reglas de los nombres y apellidos de una persona. Funciones puras: las usan el formulario de perfil y el registro
 // por invitación.
 //

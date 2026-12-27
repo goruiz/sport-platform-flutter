@@ -1,12 +1,12 @@
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/audit/data/datasource/audit_service.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/competition_lists_service.dart';
-import 'package:sport_platform/modules/admin/holidays/data/datasource/holidays_service.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_dashboard_data.dart';
-import 'package:sport_platform/modules/admin/settings/data/datasource/settings_service.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/datasource/complex_courts_service.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/admin_users_service.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/audit/data/datasource/audit_service.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/competition_lists_service.dart';
+import 'package:de_rebote/modules/admin/holidays/data/datasource/holidays_service.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_dashboard_data.dart';
+import 'package:de_rebote/modules/admin/settings/data/datasource/settings_service.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/datasource/complex_courts_service.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/admin_users_service.dart';
 
 /// Lee los mismos recursos administrables que componen el panel web. Los totales esenciales vienen de las listas que
 /// ya usa Competición; fallos en los detalles secundarios no ocultan un resumen que sí se pudo cargar.

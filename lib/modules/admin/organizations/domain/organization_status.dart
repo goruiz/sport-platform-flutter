@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// Los estados que el backend acepta para una organización (`OrganizationStatus`). La columna es texto libre, así que una
 /// fila escrita por otro cliente puede traer otra cosa: [fromApi] la devuelve como null.

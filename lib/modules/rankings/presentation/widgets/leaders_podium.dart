@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/rankings/domain/leaderboards.dart';
-import 'package:sport_platform/modules/rankings/presentation/widgets/leader_value.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/domain/leaderboards.dart';
+import 'package:de_rebote/modules/rankings/presentation/widgets/leader_value.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
 
 /// Los tres primeros de un listado: el primero al centro y más grande, con el segundo a su izquierda y el tercero a su
 /// derecha. Cada uno lleva el color de su medalla en el aro de su avatar y en la insignia con su puesto.

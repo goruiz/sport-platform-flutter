@@ -1,13 +1,13 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/my_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/organization_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/my_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/organization_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
 
 /// Planes y pagos. Las llamadas del organizador (`/me`, `/plans`, `/me/payments`) piden una organización; las del propietario
 /// (organizaciones, pagos de todos, activar un plan y los otros dos cambios a mano, editar un plan) son solo suyas: el backend

@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_action.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_action.dart';
 
 /// Los motivos con que el backend rechaza una acción del campeonato (o la generación del calendario). El código es suyo y el
 /// texto es nuestro. Unos son una [ChampionshipAction] (lo que faltaba hacer: «hay partidos sin resultado») y otros son

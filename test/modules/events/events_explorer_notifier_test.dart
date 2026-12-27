@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/events_search_service.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/team_events_service.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/data/providers/events_explorer_notifier.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/events_search_service.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/team_events_service.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/data/providers/events_explorer_notifier.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/teams/data/providers/active_team_notifier.dart';
 
 import '../../support/builders.dart';
 

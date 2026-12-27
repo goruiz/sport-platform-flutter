@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// La tarjeta base de la app: superficie con borde fino y una sombra suave. Si recibe [onTap] se puede tocar (con su
 /// efecto de pulsación) y si recibe [accent] se tiñe de ese color para destacarla (un aviso, una invitación).

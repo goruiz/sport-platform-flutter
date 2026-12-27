@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/admin/home/domain/admin_dashboard_data.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_progress.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_dashboard_data.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_progress.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 class AdminDashboardSummary {
   final int totalEvents;

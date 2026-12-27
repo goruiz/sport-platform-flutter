@@ -1,18 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/competition_data_service.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/event_rankings_service.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/team_and_user_reports_service.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_data.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/standing_entry.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/team_report_line.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/users_report.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/pages/admin_matches_page.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/pages/admin_rankings_page.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/pages/admin_reports_page.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/competition_data_service.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/event_rankings_service.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/team_and_user_reports_service.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_data.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/standing_entry.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/team_report_line.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/users_report.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/pages/admin_matches_page.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/pages/admin_rankings_page.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/pages/admin_reports_page.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 import '../../../support/real_translations.dart';
 

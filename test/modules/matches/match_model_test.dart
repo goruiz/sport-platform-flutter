@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_scoreboard.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_scoreboard.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Lo que el backend siempre manda de un partido.
 const _matchJson = {

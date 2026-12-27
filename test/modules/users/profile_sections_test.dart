@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/theme/theme_preference.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/users/presentation/providers/profile_summary_notifier.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/profile_data_notice.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/profile_section.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/profile_stats_section.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/theme_mode_row.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/theme/theme_preference.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/users/presentation/providers/profile_summary_notifier.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/profile_data_notice.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/profile_section.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/profile_stats_section.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/theme_mode_row.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 import '../../support/real_translations.dart';
 

@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/team_stats_service.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_stats_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/team_stats_service.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_stats_model.dart';
 
 /// El estado de la pestaña «Resumen» de las estadísticas de un equipo: sus totales. Se lee al abrir la pestaña.
 class TeamSummaryNotifier extends ChangeNotifier {

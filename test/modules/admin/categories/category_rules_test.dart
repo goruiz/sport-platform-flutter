@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/categories/data/models/category_model.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_gender_rule.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_list_rules.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_rules.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/modules/admin/categories/data/models/category_model.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_gender_rule.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_list_rules.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_rules.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 void main() {
   const juvenil = CategoryModel(id: 'c1', name: 'Juvenil', gender: CategoryGenderRule.male, minAge: 15, maxAge: 18);

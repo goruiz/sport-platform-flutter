@@ -1,6 +1,6 @@
 import 'package:image_picker/image_picker.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/modules/users/domain/profile_photo_picker.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/modules/users/domain/profile_photo_picker.dart';
 
 /// El selector real de fotos del dispositivo (`image_picker`). Reduce la imagen al elegirla: una foto de cámara
 /// pesa varios MB y el backend solo guarda las que caben en `AppConstants.profilePhotoMaxMegabytes`.

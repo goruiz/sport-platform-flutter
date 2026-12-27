@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/billing_wording.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 /// Un pago: el monto, el plan que compró, cómo se pagó, cuándo y, si la hay, la nota con que se registró. El propietario
 /// además ve de qué organización es ([showOrganization]).

@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_list_rules.dart';
-import 'package:sport_platform/modules/admin/teams/presentation/providers/team_join_code_notifier.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_list_rules.dart';
+import 'package:de_rebote/modules/admin/teams/presentation/providers/team_join_code_notifier.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 class TeamJoinCodePage extends StatefulWidget {
   final TeamModel team;

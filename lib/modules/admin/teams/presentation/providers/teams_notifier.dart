@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/admin_teams_service.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/team_categories_service.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_category_option.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_list_rules.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_status.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/admin_teams_service.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/team_categories_service.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_category_option.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_list_rules.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_status.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// El estado de la pantalla de equipos: la lista, la búsqueda, los filtros y las acciones de crear, editar y borrar. Se crea
 /// en el `State` de la página (no vive en GetIt: nada de esto sobrevive a la pantalla).

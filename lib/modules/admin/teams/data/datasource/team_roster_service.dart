@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
 
 /// La plantilla de un equipo vista por el administrador: quién juega, cómo entra uno nuevo (siempre por invitación, que el
 /// jugador acepta en la app) y el mantenimiento que hace el administrador (capitán, administrador del equipo, activo o

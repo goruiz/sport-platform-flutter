@@ -1,20 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/routes/app_pages.dart';
-import 'package:sport_platform/core/models/gender.dart';
-import 'package:sport_platform/core/utils/name_rules.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/modules/users/domain/entities/user_profile_update.dart';
-import 'package:sport_platform/modules/users/domain/profile_field_errors.dart';
-import 'package:sport_platform/modules/users/domain/repositories/i_user_profile_repository.dart';
-import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/complete_profile_body.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
+import 'package:de_rebote/core/models/gender.dart';
+import 'package:de_rebote/core/utils/name_rules.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/modules/users/domain/entities/user_profile_update.dart';
+import 'package:de_rebote/modules/users/domain/profile_field_errors.dart';
+import 'package:de_rebote/modules/users/domain/repositories/i_user_profile_repository.dart';
+import 'package:de_rebote/modules/auth/presentation/widgets/auth_logo.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/complete_profile_body.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/auth_panel_layout.dart';
 
 class CompleteProfilePage extends StatefulWidget {
   final bool editing;

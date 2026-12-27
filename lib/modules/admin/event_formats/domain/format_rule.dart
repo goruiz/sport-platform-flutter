@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_structure.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_structure.dart';
 
 /// Los márgenes de un número, repetidos del backend (`@Min` y `@Max`): si uno cambia, cambia el otro.
 class RuleLimits {

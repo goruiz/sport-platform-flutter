@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/presentation/widgets/court_schedule_section.dart';
-import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_attendance_card.dart';
-import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_discipline_card.dart';
-import 'package:sport_platform/modules/users/presentation/widgets/profile_avatar.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/presentation/widgets/court_schedule_section.dart';
+import 'package:de_rebote/modules/matches/data/models/match_attendance_model.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_attendance_card.dart';
+import 'package:de_rebote/modules/reports/domain/team_report.dart';
+import 'package:de_rebote/modules/reports/presentation/widgets/team_discipline_card.dart';
+import 'package:de_rebote/modules/users/presentation/widgets/profile_avatar.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 import '../support/real_translations.dart';
 

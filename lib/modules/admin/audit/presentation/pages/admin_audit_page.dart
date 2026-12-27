@@ -1,22 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_error_code.dart';
-import 'package:sport_platform/modules/admin/audit/presentation/providers/audit_notifier.dart';
-import 'package:sport_platform/modules/admin/audit/presentation/widgets/audit_entry_card.dart';
-import 'package:sport_platform/modules/admin/audit/presentation/widgets/audit_filters_bar.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_screen.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_error_code.dart';
+import 'package:de_rebote/modules/admin/audit/presentation/providers/audit_notifier.dart';
+import 'package:de_rebote/modules/admin/audit/presentation/widgets/audit_entry_card.dart';
+import 'package:de_rebote/modules/admin/audit/presentation/widgets/audit_filters_bar.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_screen.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 /// Auditoría (`/audit`): quién creó, cambió o borró cada registro y cuándo. Solo lectura, paginada por el servidor, con
 /// búsqueda y filtros por tipo, acción y días. El propietario ve la de todas las organizaciones y puede elegir un

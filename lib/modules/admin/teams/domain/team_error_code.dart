@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
 
 /// Los motivos con que el backend rechaza una petición de un equipo (`TeamError`): el texto es nuestro, el código es suyo.
 enum TeamErrorCode {

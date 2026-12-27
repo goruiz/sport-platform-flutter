@@ -1,10 +1,10 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/events/data/models/schedule_config_model.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_refusal.dart';
-import 'package:sport_platform/modules/admin/events/domain/week_day.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/events/data/models/schedule_config_model.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_refusal.dart';
+import 'package:de_rebote/modules/admin/events/domain/week_day.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Con qué arranca el formulario cuando el evento aún no tiene calendario: partidos el fin de semana, de una hora cada uno.
 abstract final class ScheduleDefaults {

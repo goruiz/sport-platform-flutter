@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/team_join_code_service.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_join_code_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/team_join_code_service.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_join_code_model.dart';
 
 /// El estado de la hoja del código de un equipo: el código que tiene (se lee al abrirse) y las acciones de generar uno
 /// nuevo y de desactivarlo. Se crea en el `State` de la hoja.

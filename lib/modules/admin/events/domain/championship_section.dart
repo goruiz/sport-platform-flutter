@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Las vistas del campeonato; cuáles existen depende de las etapas del formato del evento.
 enum ChampionshipSection {

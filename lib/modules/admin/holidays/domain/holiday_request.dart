@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/utils/date_formatters.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size`): si uno cambia, cambia el otro.
 class HolidayLimits {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El asa de una hoja inferior: una rayita que dice que se puede arrastrar para cerrarla.
 class SheetHandle extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// «hace 2 h» como clave de traducción y cantidad (sin plurales: las unidades van abreviadas).
 class ElapsedText {

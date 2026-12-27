@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
-import 'package:sport_platform/modules/users/data/providers/account_capabilities_notifier.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_capability.dart';
+import 'package:de_rebote/modules/users/data/datasource/account_service.dart';
+import 'package:de_rebote/modules/users/data/providers/account_capabilities_notifier.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_capability.dart';
 
 class _FixedCapabilitiesAccountService extends AccountService {
   final Set<AccountCapability> _capabilities;

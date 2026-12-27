@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/matches/domain/enums/match_event_type.dart';
 
 /// Una línea de la cronología de un partido: un gol, una asistencia, una tarjeta, una falta o un cambio.
 class MatchEventModel {

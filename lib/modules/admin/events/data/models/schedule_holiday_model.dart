@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un día sin partidos (feriado o descanso). El calendario los omite; aquí solo se cuentan para avisar si hay o no.
 class ScheduleHolidayModel {

@@ -1,17 +1,17 @@
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
-import 'package:sport_platform/modules/auth/presentation/widgets/register_body.dart';
-import 'package:sport_platform/core/routes/app_pages.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/modules/auth/presentation/widgets/auth_logo.dart';
+import 'package:de_rebote/modules/auth/presentation/widgets/register_body.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/auth_panel_layout.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});

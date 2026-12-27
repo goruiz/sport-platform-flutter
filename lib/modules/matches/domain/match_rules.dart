@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Reglas de los partidos que usan varias pantallas. Funciones puras: el reloj entra por parámetro.
 

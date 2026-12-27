@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
 
 /// De dónde sale un atajo del Inicio: una pantalla que el menú del backend le da al rol, o una de las dos acciones propias
 /// de la app (las invitaciones y unirse con un código).

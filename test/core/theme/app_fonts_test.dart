@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// Las dos fuentes van como archivos de la app (nunca se piden por red): `pubspec.yaml` las declara con el nombre que
 /// usa `AppFonts`, el archivo existe y trae su licencia al lado.

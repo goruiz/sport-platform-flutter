@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
 
 /// Un equipo del jugador con su plantilla.
 class TeamRoster {

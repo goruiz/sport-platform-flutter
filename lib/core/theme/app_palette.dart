@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// La paleta semántica de la app, una por modo (claro y oscuro). Todo color de superficie, texto, línea o estado sale de
 /// aquí (`context.palette`), nunca de un valor escrito en el widget: así el modo oscuro es cambiar de paleta y no tocar

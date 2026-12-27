@@ -16,7 +16,7 @@ La API local tiene context path `/api` (p. ej. `http://localhost:8080/api`). El 
 
 ## 2. Stack y estructura
 
-- Flutter y Dart: `pubspec.yaml` fija `sdk: ^3.11.5`; aplicación `sport_platform`, versión `1.0.0+1`, privada (`publish_to: none`).
+- Flutter y Dart: `pubspec.yaml` fija `sdk: ^3.11.5`; aplicación `de_rebote`, versión `1.0.0+1`, privada (`publish_to: none`).
 - UI: Flutter Material, un tema visual oscuro propio y widgets compartidos. No usa Angular Material ni un kit externo de componentes.
 - Estado: `provider`/`ChangeNotifier` en la parte de ligas y `StatefulWidget`/`setState` en pantallas sencillas. No hay BLoC/Cubit: el estado son notifiers (las carpetas `application/` vacías se borraron el 2026-11-11).
 - Inyección: `get_it` (`lib/core/di/service_locator.dart`); algunas pantallas crean directamente sus clientes/servicios, por lo que no toda dependencia está centralizada.
@@ -41,7 +41,7 @@ Los módulos siguen, cuando están desarrollados, `data/` (datasources, modelos,
 ## 3. Arranque, composición y navegación
 
 1. `lib/main.dart` inicializa Flutter y `EasyLocalization`, llama a `setupServiceLocator()` y `registerModules()`, y monta `DeRebote`.
-2. `MaterialApp` usa `AppNavigator.key`, `AppTheme.sportsPlatform` y los delegates/locales de Easy Localization.
+2. `MaterialApp` usa `AppNavigator.key`, `AppTheme.light` / `AppTheme.dark` y los delegates/locales de Easy Localization.
 3. `_AppRouter` comprueba `AuthStorage.hasToken()`. Si hay token, restaura `UserSession` y abre `HomePage`; de lo contrario muestra `LoginPage`. No comprueba localmente la expiración del JWT.
 4. `HomePage` solicita `GET /menu/for-current-user`. El backend filtra el árbol según los roles. `MenuService` clasifica elementos con `navOrder > 0` para la barra inferior y los restantes para acciones rápidas. El árbol puede incluir submenús.
 5. `AppRouteFactory`/`ModuleRegistry` resuelve `menu.url` a un constructor registrado en `core/modules/modules_setup.dart`. Una ruta desconocida cae a UI genérica/placeholder, no es una ruta web declarativa.
@@ -142,7 +142,7 @@ Un cambio de contrato o navegación puede requerir cambios en más de un reposit
 - `ApiEndpoints.refreshToken` existe como constante, pero no se usa; el contrato común del backend indica que no hay refresh.
 - El login tiene valores de prueba precargados en `login_page.dart` (`// DEV:`). Son deuda de desarrollo, no comportamiento que deba copiarse ni aceptar en una publicación.
 - La pantalla de registro contiene controlador de nombre, pero el request observado solo envía email/password/`confirm_password`; verificar DTO y requisitos del backend antes de dar por persistido ese nombre.
-- El `AndroidManifest.xml` solo declara los enlaces de desarrollo (`http://localhost:5021`) y el esquema `sportplatform://`; no hay enlaces `https` de producción hasta que exista un dominio (el de ejemplo `yourdomain.com` se quitó el 2026-11-11). El backend envía un enlace HTTP(S), de modo que dominio, path `/register` y `inviteToken` deben coincidir con el despliegue real.
+- El `AndroidManifest.xml` solo declara los enlaces de desarrollo (`http://localhost:5021`) y el esquema `derebote://`; no hay enlaces `https` de producción hasta que exista un dominio (el de ejemplo `yourdomain.com` se quitó el 2026-11-11). El backend envía un enlace HTTP(S), de modo que dominio, path `/register` y `inviteToken` deben coincidir con el despliegue real.
 
 ## 9. Sesión, roles y deep links
 
@@ -150,7 +150,7 @@ Un cambio de contrato o navegación puede requerir cambios en más de un reposit
 
 `SessionExpiredHandler` coordina 401 concurrentes, borra sesión, vuelve a login y muestra mensaje. Logout intenta llamar al backend, pero el cierre local continúa aunque esa llamada falle. Si se agrega un `ChangeNotifier` con datos por usuario, incluir su reset en `_resetSessionScopedServices` (`core/di/service_locator.dart`). El almacenamiento de token actual usa `SharedPreferences`, no secure storage.
 
-Deep links usan `app_links` y admiten registro con `?inviteToken=...`. En Web se lee `Uri.base`, pues `app_links` no intercepta la URL del navegador. En móvil se procesa enlace inicial y enlaces recibidos con la app abierta. `_extractToken` solo acepta `uri.path == '/register'`; un esquema `sportplatform://register?...` típico puede interpretarse con host `register` y path vacío y no ser reconocido. Verificar `android/app/src/main/AndroidManifest.xml`, configuración iOS y URL de correo del backend cuando se prueben invitaciones.
+Deep links usan `app_links` y admiten registro con `?inviteToken=...`. En Web se lee `Uri.base`, pues `app_links` no intercepta la URL del navegador. En móvil se procesa enlace inicial y enlaces recibidos con la app abierta. `_extractToken` solo acepta `uri.path == '/register'`; un esquema `derebote://register?...` típico puede interpretarse con host `register` y path vacío y no ser reconocido. Verificar `android/app/src/main/AndroidManifest.xml`, configuración iOS y URL de correo del backend cuando se prueben invitaciones.
 
 ## 10. Localización y presentación
 
@@ -162,7 +162,7 @@ Las pantallas de ligas usan varias claves literales `.tr()`; otros módulos mant
 
 El repositorio contiene proyectos de plataforma para Android, iOS, Web, Windows, Linux y macOS; `CLAUDE.md` indica que el uso práctico es Android, Web y Windows, no certificación equivalente de los seis. Confirmar SDKs/configuración y construir para el target concreto.
 
-No se observan imágenes ni fuentes propias bajo `assets/`, aparte de las traducciones. `image_picker` se usa en selección de logo, pero persistencia/subida sigue pendiente. La documentación interna advierte que iOS no declara textos de uso de cámara/fototeca necesarios para ese plugin, macOS tiene permisos de red incompletos y el release Android usa firma debug y applicationId/namespace de ejemplo (`com.example.sport_platform`). No asumir que esos targets están listos para publicar.
+No se observan imágenes ni fuentes propias bajo `assets/`, aparte de las traducciones. `image_picker` se usa en selección de logo, pero persistencia/subida sigue pendiente. La documentación interna advierte que iOS no declara textos de uso de cámara/fototeca necesarios para ese plugin, macOS tiene permisos de red incompletos y el release Android exige la llave de subida de `android/key.properties`. No asumir que esos targets están listos para publicar.
 
 ## 12. Puesta en marcha, pruebas y diagnóstico
 

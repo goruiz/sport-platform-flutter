@@ -1,21 +1,21 @@
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/datasource/standings_service.dart';
-import 'package:sport_platform/modules/home/domain/home_summaries.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/teams/data/datasource/teams_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/events_search_service.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/team_events_service.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
-import 'package:sport_platform/modules/teams/data/providers/active_team_notifier.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/datasource/standings_service.dart';
+import 'package:de_rebote/modules/home/domain/home_summaries.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/teams/data/datasource/teams_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/events_search_service.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/team_events_service.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/modules/teams/data/providers/active_team_notifier.dart';
 
 /// Lo que muestra el inicio: los eventos y los partidos del equipo activo del usuario.
 class HomeDashboardData {

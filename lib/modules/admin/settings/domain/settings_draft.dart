@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_values.dart';
-import 'package:sport_platform/modules/admin/settings/domain/setting_key.dart';
-import 'package:sport_platform/modules/admin/settings/domain/setting_rule.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_values.dart';
+import 'package:de_rebote/modules/admin/settings/domain/setting_key.dart';
+import 'package:de_rebote/modules/admin/settings/domain/setting_rule.dart';
 
 /// Lo que está mal en un número escrito, con el motivo redactado para seguir a la etiqueta de su campo.
 enum SettingsFieldProblem {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los motivos con que el backend rechaza un descanso (`HolidayError`): el texto es nuestro, el código es suyo.
 enum HolidayErrorCode {

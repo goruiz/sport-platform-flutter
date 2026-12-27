@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_dispute_model.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_dispute_model.dart';
 
 /// Lo más largo que puede ser lo que el equipo cuenta (el mismo límite que el backend: `REASON_MAX_LENGTH`).
 const int disputeReasonMaxLength = 1000;

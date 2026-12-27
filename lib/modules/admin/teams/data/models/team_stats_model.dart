@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Lo que un equipo ha hecho en todos sus eventos: sus partidos jugados (los que tienen resultado) y las tarjetas y faltas
 /// de la cronología de esos partidos.

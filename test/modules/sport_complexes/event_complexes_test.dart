@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/sport_complexes/data/models/sport_complex_model.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/complex_overview.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/event_complexes.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/sport_complexes/data/models/sport_complex_model.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/complex_overview.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/event_complexes.dart';
 
 import '../../support/builders.dart';
 

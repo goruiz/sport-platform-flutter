@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_system_ui.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_system_ui.dart';
 
 /// Limita el ancho de toda la app a una columna del tamaño de un teléfono y la centra.
 /// En un teléfono no cambia nada; en una tablet, en la web o en Windows evita que las tarjetas y las listas se estiren

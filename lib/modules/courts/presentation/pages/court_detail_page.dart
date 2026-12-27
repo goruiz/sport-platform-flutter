@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/courts/presentation/providers/court_detail_notifier.dart';
-import 'package:sport_platform/modules/courts/presentation/widgets/court_schedule_section.dart';
-import 'package:sport_platform/modules/courts/presentation/widgets/court_upcoming_matches_section.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/presentation/pages/match_detail_page.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/courts/presentation/providers/court_detail_notifier.dart';
+import 'package:de_rebote/modules/courts/presentation/widgets/court_schedule_section.dart';
+import 'package:de_rebote/modules/courts/presentation/widgets/court_upcoming_matches_section.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/presentation/pages/match_detail_page.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 /// Una cancha: dónde está, qué horarios tiene libres cada día y qué partidos se juegan en ella.
 ///

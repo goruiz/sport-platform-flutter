@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
 
 /// Verdadero si [query] está vacía o aparece en alguno de los [fields], sin importar mayúsculas ni tildes.
 bool matchesSearch(String query, Iterable<String?> fields) {

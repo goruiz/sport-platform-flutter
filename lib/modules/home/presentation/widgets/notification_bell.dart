@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/players/presentation/pages/invitations_page.dart';
-import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
-import 'package:sport_platform/shared/widgets/hero_icon_button.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/players/presentation/pages/invitations_page.dart';
+import 'package:de_rebote/modules/players/presentation/providers/invitations_notifier.dart';
+import 'package:de_rebote/shared/widgets/hero_icon_button.dart';
 
 /// La campana de la cabecera: abre la bandeja de invitaciones y avisa cuántas hay pendientes.
 class NotificationBell extends StatelessWidget {

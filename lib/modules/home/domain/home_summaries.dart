@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/events/event_types/leagues/data/models/standing_model.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/models/standing_model.dart';
 
 /// Dónde está un equipo en la tabla de posiciones de un evento y cuánto le falta para el puesto de arriba.
 class TeamStandingSummary {

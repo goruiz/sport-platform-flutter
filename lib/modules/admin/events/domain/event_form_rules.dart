@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size`): si uno cambia, cambia el otro.
 class EventLimits {

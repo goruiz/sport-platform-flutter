@@ -1,11 +1,11 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/event_registrations_service.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_activity.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_progress.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_registrations_service.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_activity.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_progress.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// Lee los equipos y los partidos de todos los eventos a la vez para mostrar cuánto ha avanzado cada uno. El backend no tiene
 /// un resumen por evento, así que la pantalla cuenta por su cuenta; esto nunca cambia nada.

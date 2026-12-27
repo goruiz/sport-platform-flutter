@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/user_statistics_service.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_statistics_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_statistics_rules.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/user_statistics_service.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_statistics_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_rules.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_statistics_rules.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
 
 /// Las estadísticas del jugador de una cuenta: partidos, goles, asistencias, tarjetas y faltas de todos sus eventos. Una
 /// cuenta que todavía no es jugador (o lo es de un equipo que quien mira no ve) no es un error: la hoja lo explica.

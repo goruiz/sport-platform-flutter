@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
-import 'package:sport_platform/shared/widgets/hero_icon_button.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/shared/widgets/hero_icon_button.dart';
 
 /// El botón de la cabecera que cambia de un toque entre el aspecto claro y el oscuro. Muestra la luna cuando se ve el
 /// claro (lleva al oscuro) y el sol cuando se ve el oscuro. La elección se guarda como la del Perfil.

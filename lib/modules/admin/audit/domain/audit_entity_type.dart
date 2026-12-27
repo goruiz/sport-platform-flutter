@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los tipos de registro que audita el backend (`AuditEntityType`). Uno que esta versión de la app no conoce (un backend más
 /// nuevo) llega como `null` de [fromApi] y se muestra con su código.

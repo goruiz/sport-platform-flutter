@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los límites que puede tener un plan: la lista de la que el propietario elige al editarlo (`PlanFeature` del backend).
 /// Un plan tiene un límite cuando guarda un valor para él y no lo tiene (sin límite) cuando no. Uno nuevo es un valor aquí,

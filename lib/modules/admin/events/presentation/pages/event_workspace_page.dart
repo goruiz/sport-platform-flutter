@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_group.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_progress.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_workspace_section.dart';
-import 'package:sport_platform/modules/admin/events/presentation/providers/admin_events_notifier.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/championship/event_championship_panel.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/event_step_band.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/matches/event_matches_panel.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/teams/event_teams_panel.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
-import 'package:sport_platform/shared/widgets/underline_tabs.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_group.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_progress.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_workspace_section.dart';
+import 'package:de_rebote/modules/admin/events/presentation/providers/admin_events_notifier.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/championship/event_championship_panel.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/event_step_band.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/matches/event_matches_panel.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/teams/event_teams_panel.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
+import 'package:de_rebote/shared/widgets/underline_tabs.dart';
 
 class EventWorkspacePage extends StatefulWidget {
   final EventModel event;

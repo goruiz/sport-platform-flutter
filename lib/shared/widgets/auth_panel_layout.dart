@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/shared/widgets/brand_header.dart';
-import 'package:sport_platform/shared/widgets/hero_icon_button.dart';
-import 'package:sport_platform/shared/widgets/language_selector.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/shared/widgets/brand_header.dart';
+import 'package:de_rebote/shared/widgets/hero_icon_button.dart';
+import 'package:de_rebote/shared/widgets/language_selector.dart';
 
 /// El diseño de las pantallas de acceso (inicio de sesión, registro, recuperación): arriba la cabecera verde con la marca y el
 /// selector de idioma y, solapando su borde, un panel con el formulario sobre la superficie de la app (claro u oscuro, el que

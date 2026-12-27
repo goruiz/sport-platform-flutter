@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/matches/data/datasource/match_events_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/matches/data/datasource/match_events_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
 
 /// El estado de la pantalla de un partido: su cronología de goles, tarjetas y demás.
 class MatchDetailNotifier extends ChangeNotifier {

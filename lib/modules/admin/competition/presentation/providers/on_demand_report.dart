@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
 
 /// Un reporte que se pide al servidor solo cuando se elige su vista, una sola vez, y que falla sin romper las otras vistas.
 class OnDemandReport<T> extends ChangeNotifier {

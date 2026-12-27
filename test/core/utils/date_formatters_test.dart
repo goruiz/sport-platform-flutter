@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
 
 import '../../support/real_translations.dart';
 

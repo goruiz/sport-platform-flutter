@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// Las pestañas de una pantalla (Resumen · Partidos · Posiciones · Líderes): la elegida lleva una raya verde debajo y el
 /// texto principal; las demás, el texto terciario. Solo dibuja y avisa: quien la usa muestra el contenido de la elegida.

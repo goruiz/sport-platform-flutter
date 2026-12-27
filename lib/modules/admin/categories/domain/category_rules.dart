@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/categories/data/models/category_model.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_gender_rule.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/categories/data/models/category_model.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_gender_rule.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size` y la edad máxima de una persona): si uno cambia, cambia
 /// el otro.

@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/user_session.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/user_session.dart';
 
 /// Cierra la sesión local: credenciales, usuario y estado en memoria del usuario anterior.
 ///

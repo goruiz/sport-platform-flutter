@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/teams/domain/team_roster_rules.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/teams/domain/team_roster_rules.dart';
 
 /// Lo que el dirigente hace con la plantilla de su equipo: invitar jugadores y sacarlos. Cada acción devuelve la clave de
 /// traducción de lo que salió mal, o null si salió bien, para que la pantalla solo decida cómo mostrarlo.

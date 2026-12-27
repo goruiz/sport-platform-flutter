@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_values.dart';
-import 'package:sport_platform/modules/admin/settings/domain/setting_key.dart';
-import 'package:sport_platform/modules/admin/settings/domain/settings_draft.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_values.dart';
+import 'package:de_rebote/modules/admin/settings/domain/setting_key.dart';
+import 'package:de_rebote/modules/admin/settings/domain/settings_draft.dart';
 
 void main() {
   const saved = SettingsValues(

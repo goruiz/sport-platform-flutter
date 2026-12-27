@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/utils/birth_date_rules.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/core/models/gender.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/birth_date_rules.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/core/models/gender.dart';
 
 /// Singleton que mantiene la sesión del usuario autenticado en memoria.
 ///

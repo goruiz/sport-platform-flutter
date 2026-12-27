@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/modules/users/domain/password_rules.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/modules/users/domain/password_rules.dart';
 
 void main() {
   group('checkNewPassword', () {

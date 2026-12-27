@@ -1,23 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/modules/module_urls.dart';
-import 'package:sport_platform/core/routes/app_route_factory.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
-import 'package:sport_platform/modules/admin/home/data/admin_dashboard_service.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_quick_access.dart';
-import 'package:sport_platform/modules/admin/home/presentation/pages/admin_dashboard_page.dart';
-import 'package:sport_platform/modules/admin/home/presentation/widgets/admin_drawer.dart';
-import 'package:sport_platform/modules/users/presentation/pages/change_password_page.dart';
-import 'package:sport_platform/shared/widgets/app_bottom_bar.dart';
-import 'package:sport_platform/shared/widgets/brand_header.dart';
-import 'package:sport_platform/shared/widgets/hero_icon_button.dart';
-import 'package:sport_platform/shared/widgets/language_sheet.dart';
-import 'package:sport_platform/shared/widgets/logout_flow.dart';
-import 'package:sport_platform/shared/widgets/theme_toggle_button.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/module_urls.dart';
+import 'package:de_rebote/core/routes/app_route_factory.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
+import 'package:de_rebote/modules/admin/home/data/admin_dashboard_service.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_quick_access.dart';
+import 'package:de_rebote/modules/admin/home/presentation/pages/admin_dashboard_page.dart';
+import 'package:de_rebote/modules/admin/home/presentation/widgets/admin_drawer.dart';
+import 'package:de_rebote/modules/users/presentation/pages/change_password_page.dart';
+import 'package:de_rebote/shared/widgets/app_bottom_bar.dart';
+import 'package:de_rebote/shared/widgets/brand_header.dart';
+import 'package:de_rebote/shared/widgets/hero_icon_button.dart';
+import 'package:de_rebote/shared/widgets/language_sheet.dart';
+import 'package:de_rebote/shared/widgets/logout_flow.dart';
+import 'package:de_rebote/shared/widgets/theme_toggle_button.dart';
 
 /// El inicio de quien administra: el dashboard con una barra superior y, a la izquierda, el menú lateral con las pantallas
 /// de gestión que el backend le da. El dashboard no depende del menú: se ve aunque el menú todavía cargue o falle.

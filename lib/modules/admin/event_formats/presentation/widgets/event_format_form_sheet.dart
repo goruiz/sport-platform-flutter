@@ -1,20 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/modules/admin/event_formats/data/models/event_format_model.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/event_format_error_code.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/event_format_request.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_rule.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_rules.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_structure.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
-import 'package:sport_platform/modules/admin/event_formats/presentation/widgets/rule_fields.dart';
-import 'package:sport_platform/modules/admin/event_formats/presentation/widgets/tiebreaker_order_field.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/modules/admin/event_formats/data/models/event_format_model.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/event_format_error_code.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/event_format_request.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_rule.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_rules.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_structure.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/admin/event_formats/presentation/widgets/rule_fields.dart';
+import 'package:de_rebote/modules/admin/event_formats/presentation/widgets/tiebreaker_order_field.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
 
 /// El formulario de un formato (alta y edición). Muestra solo las reglas de la estructura elegida (`ruleNamesByStructure`) y
 /// solo valida y envía esas. Recibe lo que hace al guardar ([onSave], que lanza el error de la petición) y se cierra solo

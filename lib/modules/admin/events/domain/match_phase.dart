@@ -1,4 +1,4 @@
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// En qué momento está un partido, que decide qué puede hacer el administrador con él: antes del saque todo se edita; desde
 /// que empezó solo cambia su estado; cuando terminó también se registra su resultado.

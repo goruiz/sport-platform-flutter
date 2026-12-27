@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/services/locale_storage.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/shared/enums/app_language.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/services/locale_storage.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/shared/enums/app_language.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Cambia el idioma de la app y lo guarda para que la próxima vez abra en él.
 Future<void> applyAppLanguage(BuildContext context, AppLanguage language) async {

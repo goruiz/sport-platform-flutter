@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
-import 'package:sport_platform/shared/widgets/team_crest.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
+import 'package:de_rebote/shared/widgets/team_crest.dart';
 
 /// El «marcador» de un partido: el escudo y el nombre de cada equipo y, en medio, lo que más importa en ese momento: el
 /// resultado si ya se jugó, la hora si aún no, o «VS» si el partido no tiene fecha firme. En grande ([large]) es el de la

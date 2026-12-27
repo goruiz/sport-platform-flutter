@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Las partes del espacio de trabajo de un evento, en el orden en que suele ir el trabajo: quién juega, cuándo y cómo va.
 enum EventWorkspaceSection {

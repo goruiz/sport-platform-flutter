@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 /// El CRUD de eventos del administrador. El borrado es lógico y quien no creó el evento (ni es administrador) recibe un
 /// 403 `NOT_THE_CREATOR`. No se confunde con `EventService` de los jugadores, que lista por tipo.

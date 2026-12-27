@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_node.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_role_models.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_node.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_role_models.dart';
 
 /// El menú de la plataforma. Toda escritura es solo del propietario: el backend responde 403 a cualquier otro.
 class MenusService {

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
 
 void main() {
   group('agrupar por administrador', () {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un rol de la plataforma (`GET /roles`): lo que una cuenta tiene para ver su parte del menú.
 class RoleModel {

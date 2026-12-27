@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Los eventos que coinciden con la búsqueda [query] (nombre, descripción y tipo, sin importar tildes ni mayúsculas) y con el
 /// estado [status]; sin uno de los dos, ese filtro no se aplica.

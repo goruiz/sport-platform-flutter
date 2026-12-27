@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// El resultado que el administrador escribe en la fila de un partido antes de guardarlo (con los demás, de una vez).
 class MatchResultDraft {

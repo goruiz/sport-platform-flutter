@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/sport_complexes/data/models/sport_complex_model.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/complex_overview.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/sport_complexes/data/models/sport_complex_model.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/complex_overview.dart';
 
 SportComplexModel _complex(String id, String name, {String? location, String? description}) =>
     SportComplexModel(id: id, name: name, location: location, description: description);

@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/recurring_day.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/recurring_day.dart';
 
 /// Un descanso o feriado: un día, o varios seguidos, en que no se programan partidos. El calendario automático los omite.
 class HolidayModel extends RecurringDay {

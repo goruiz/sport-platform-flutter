@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/domain/court_agenda.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/domain/court_agenda.dart';
 
 CourtTimeSlot _free(int fromHour, int toHour) => CourtTimeSlot(
       startsAt: DateTime(2026, 11, 10, fromHour),

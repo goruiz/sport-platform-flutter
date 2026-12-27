@@ -1,22 +1,22 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/modules/admin/billing/data/datasource/billing_service.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/my_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/providers/plan_access_notifier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/advanced_format_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_limit_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_notice_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_state.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_registration.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/modules/admin/billing/data/datasource/billing_service.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/my_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/providers/plan_access_notifier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/advanced_format_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_limit_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_notice_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_state.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_registration.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
 
 /// Un servicio de planes que no sale a la red: responde el plan que el test le dé, o falla.
 class _FakeBillingService extends BillingService {

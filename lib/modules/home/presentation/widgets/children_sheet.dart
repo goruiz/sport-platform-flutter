@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/shortcut_tiles.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/shortcut_tiles.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
 
 /// La hoja «Más» del Inicio: todos los atajos en una lista, para los que no caben en la fila.
 class ChildrenSheet extends StatelessWidget {

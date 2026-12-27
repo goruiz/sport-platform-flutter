@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/competition/data/models/competition_data.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/admin/competition/domain/competition_activity.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_data.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/admin/competition/domain/competition_activity.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Una línea del reporte de eventos: lo que se hizo en un evento.
 class EventReportRow {

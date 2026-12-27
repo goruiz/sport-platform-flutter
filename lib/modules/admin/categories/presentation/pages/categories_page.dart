@@ -1,26 +1,26 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/admin/categories/data/models/category_model.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_error_code.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_list_rules.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_rules.dart';
-import 'package:sport_platform/modules/admin/categories/presentation/providers/categories_notifier.dart';
-import 'package:sport_platform/modules/admin/categories/presentation/widgets/category_form_sheet.dart';
-import 'package:sport_platform/modules/admin/categories/presentation/widgets/category_teams_sheet.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_delete.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_organization_header.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_row_card.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_screen.dart';
-import 'package:sport_platform/shared/widgets/app_search_field.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/admin/categories/data/models/category_model.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_error_code.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_list_rules.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_rules.dart';
+import 'package:de_rebote/modules/admin/categories/presentation/providers/categories_notifier.dart';
+import 'package:de_rebote/modules/admin/categories/presentation/widgets/category_form_sheet.dart';
+import 'package:de_rebote/modules/admin/categories/presentation/widgets/category_teams_sheet.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_delete.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_organization_header.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_row_card.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_screen.dart';
+import 'package:de_rebote/shared/widgets/app_search_field.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 
 /// Categorías (`/categories`): lista con búsqueda, alta, edición y borrado. El propietario las ve separadas por administrador.
 /// Es la pantalla de referencia de las demás de gestión: notifier propio en el `State`, `AdminScreen` como marco, `AdminAsyncBody`

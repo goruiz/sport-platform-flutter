@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Un tramo de un día en el que ningún partido ocupa la cancha.
 class AgendaFreeSlot {

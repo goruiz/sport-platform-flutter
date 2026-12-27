@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_statistics_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_statistics_rules.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/assignable_role_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_statistics_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_rules.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_section.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_statistics_rules.dart';
 
 AdminUserModel _user({String id = 'u1', String? first = 'Ana', String? last = 'Pérez', String email = 'ana@correo.com', String? organizationId, DateTime? suspendedAt}) =>
     AdminUserModel(id: id, firstName: first, lastName: last, email: email, organizationId: organizationId, suspendedAt: suspendedAt);

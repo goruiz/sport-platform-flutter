@@ -1,10 +1,10 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_format_option.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_venue.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_format_option.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_venue.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Lo que el formulario y el espacio de un evento eligen de otros catálogos, solo para leerlos: los formatos, los
 /// complejos con sus canchas y los equipos. Cada uno se gestiona en su propia pantalla.

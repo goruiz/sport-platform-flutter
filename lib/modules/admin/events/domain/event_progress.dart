@@ -1,14 +1,14 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_activity.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_registration.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_group.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_work.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_workspace_section.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_activity.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_registration.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_group.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_work.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_workspace_section.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Un partido lo juegan dos equipos: con menos inscritos no se puede programar ninguno.
 const int minTeamsToScheduleMatch = 2;

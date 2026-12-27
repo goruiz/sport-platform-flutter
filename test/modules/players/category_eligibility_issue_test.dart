@@ -2,10 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/shared/widgets/category_eligibility_notice.dart';
-import 'package:sport_platform/core/models/gender.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/shared/widgets/category_eligibility_notice.dart';
+import 'package:de_rebote/core/models/gender.dart';
 
 import '../../support/real_translations.dart';
 

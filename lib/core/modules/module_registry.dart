@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/modules/placeholder_tab.dart';
-import 'package:sport_platform/core/services/user_session.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/placeholder_tab.dart';
+import 'package:de_rebote/core/services/user_session.dart';
 
 /// Qué pantalla abre cada `url` del menú del backend.
 ///

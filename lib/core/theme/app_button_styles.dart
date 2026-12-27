@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Los estilos de botón que el tema no da por defecto.
 class AppButtonStyles {

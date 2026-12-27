@@ -1,23 +1,23 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/admin_events_service.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/event_activity_service.dart';
-import 'package:sport_platform/modules/admin/events/data/datasource/event_options_service.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_activity.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_format_option.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_venue.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_browse_models.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_browse_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_list_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_progress.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/admin_events_service.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_activity_service.dart';
+import 'package:de_rebote/modules/admin/events/data/datasource/event_options_service.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_activity.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_format_option.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_venue.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_browse_models.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_browse_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_list_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_progress.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// Cuántos eventos se dibujan por página en el último paso: una tarjeta ocupa mucho más que una fila.
 const int eventsPageSize = 10;

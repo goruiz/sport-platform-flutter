@@ -1,20 +1,20 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/billing/data/datasource/billing_service.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/organization_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/local_date_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_filter.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_list_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/billing/data/datasource/billing_service.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/organization_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/local_date_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_filter.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_list_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
 
 /// Una organización a la que se pueden acotar los pagos.
 class PaymentOrganizationOption {

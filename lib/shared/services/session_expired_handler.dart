@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/session_expired_listener.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/session_expired_listener.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 
 /// Cuando el backend rechaza el token: cierra la sesión local y devuelve al usuario al
 /// login, avisándole por qué.

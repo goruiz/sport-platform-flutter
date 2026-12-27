@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/championship_labels.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// Una clave de traducción con los valores de sus `{}`.
 typedef StageLabel = ({String key, Map<String, String> args});

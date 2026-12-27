@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_stats_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_stats_model.dart';
 
 /// Cuántos jugadores se pueden comparar lado a lado.
 const int maxComparedPlayers = 3;

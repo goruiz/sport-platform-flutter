@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
-import 'package:sport_platform/shared/widgets/tap_area.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/shared/widgets/tap_area.dart';
 
 /// Una opción de la hoja de un filtro. [value] null es «todos» (sin condición).
 class AuditFilterOption<T> {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los plazos largos que un plan de pago puede ofrecer con su propio precio (`BillingTerm` del backend). Cuentan meses de
 /// calendario; el orden es el orden en que se muestran.

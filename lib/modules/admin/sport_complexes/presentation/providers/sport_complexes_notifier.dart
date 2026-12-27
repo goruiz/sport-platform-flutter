@@ -1,20 +1,20 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/datasource/complex_courts_service.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/datasource/complexes_service.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_court_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_browse_rules.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_court_rules.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_limits.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_place.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_place_rules.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/map_defaults.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/datasource/complex_courts_service.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/datasource/complexes_service.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_court_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_browse_rules.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_court_rules.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_limits.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_place.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_place_rules.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/map_defaults.dart';
 
 /// El estado de la pantalla de complejos y canchas: lo que cargó, lo que la persona eligió en el recorrido (administrador,
 /// complejo), la búsqueda y las acciones de crear, editar y borrar. Se crea en el `State` de la página.

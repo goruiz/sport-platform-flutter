@@ -1,15 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_category_option.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_error_code.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_form_rules.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_status.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_category_option.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_error_code.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_form_rules.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_status.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 class TeamFormSheet extends StatefulWidget {
   final TeamModel? team;

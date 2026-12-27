@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_error.dart';
-import 'package:sport_platform/modules/users/domain/password_rules.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/sport_text_field.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/modules/users/data/datasource/account_service.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_error.dart';
+import 'package:de_rebote/modules/users/domain/password_rules.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/sport_text_field.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 /// Cambiar la contraseña con sesión iniciada: pide la actual, la nueva y su confirmación.
 class ChangePasswordPage extends StatefulWidget {

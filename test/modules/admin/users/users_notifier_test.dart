@@ -2,17 +2,17 @@ import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/admin_users_service.dart';
-import 'package:sport_platform/modules/admin/users/data/datasource/user_roles_service.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
-import 'package:sport_platform/modules/admin/users/presentation/providers/users_notifier.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/admin_users_service.dart';
+import 'package:de_rebote/modules/admin/users/data/datasource/user_roles_service.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/assignable_role_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_organization_browse.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_section.dart';
+import 'package:de_rebote/modules/admin/users/presentation/providers/users_notifier.dart';
 
 class _PageCall {
   final UserSection section;

@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
 
 /// Si un tramo del día de una cancha está libre o lo ocupa un partido.
 enum DayTimelineKind { free, busy }

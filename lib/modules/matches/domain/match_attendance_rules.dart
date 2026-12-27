@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/matches/data/models/match_attendance_model.dart';
 
 /// Por qué el backend rechaza una respuesta de asistencia (`MatchAttendanceError`), con la frase que se le muestra.
 enum MatchAttendanceError {

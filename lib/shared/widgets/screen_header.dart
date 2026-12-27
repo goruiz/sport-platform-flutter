@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/shared/widgets/header_icon_button.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/shared/widgets/header_icon_button.dart';
 
 /// El encabezado de una pantalla sin cabecera verde (Partidos, Torneos, Equipo): su título grande y, a la derecha, lo que se
 /// pida (el chip del equipo activo, un botón de búsqueda). Una pantalla a la que se llega desde otra (no está en la barra

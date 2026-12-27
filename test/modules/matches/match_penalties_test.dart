@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_theme.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_round_card.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_row.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/match_scoreboard.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_theme.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/championship_round_card.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_row.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/match_scoreboard.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 import '../../support/builders.dart';
 import '../../support/real_translations.dart';

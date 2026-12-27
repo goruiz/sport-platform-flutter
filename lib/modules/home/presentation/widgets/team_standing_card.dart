@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/home/domain/home_summaries.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/form_chip.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/home/domain/home_summaries.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/form_chip.dart';
 
 /// «Tu equipo en la liga»: en qué puesto va, con cuántos puntos, cuántos partidos jugó, cuánto le falta para el equipo de
 /// arriba, cómo le fue en los últimos partidos y el enlace a la tabla completa.

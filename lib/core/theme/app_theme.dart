@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_system_ui.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_system_ui.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// Los dos temas de la app, claro y oscuro, que `MaterialApp` alterna según la preferencia del usuario. Los dos se arman
 /// con el mismo código a partir de su [AppPalette]: lo único que cambia entre ellos son los colores. Define el aspecto por

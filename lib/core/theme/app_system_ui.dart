@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Cómo se pintan los iconos de la barra de estado del sistema. Sobre las cabeceras verdes (que son iguales en claro y en
 /// oscuro) los iconos son siempre claros; sobre una pantalla sin cabecera dependen del modo.

@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/events/data/models/schedule_config_model.dart';
-import 'package:sport_platform/modules/admin/events/data/models/schedule_holiday_model.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/events/data/models/schedule_config_model.dart';
+import 'package:de_rebote/modules/admin/events/data/models/schedule_holiday_model.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
 
 /// El calendario automático de un evento: cómo se arma (días, hora, duración…) y la generación de los partidos.
 class EventScheduleService {

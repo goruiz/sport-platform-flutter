@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
 
 /// El campeonato de un evento. Leerlo lo puede hacer cualquiera; las tres acciones son del organizador y cada una
 /// responde con el campeonato completo tal como quedó, así quien las llama solo tiene que mostrar la respuesta.

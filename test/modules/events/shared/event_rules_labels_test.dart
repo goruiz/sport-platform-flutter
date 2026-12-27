@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_format_rules.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_rule_kind.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/event_rules_labels.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_format_rules.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_rule_kind.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/event_rules_labels.dart';
 
 const _league = EventFormatRules(
   structure: EventFormatStructure.roundRobin,

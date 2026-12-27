@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Por qué no se pudo iniciar sesión. Un 403 trae en `message` el código del backend (`LoginError`) para que la
 /// app explique el motivo en su idioma; el resto se distingue por el estado de la respuesta o por el tipo de fallo.

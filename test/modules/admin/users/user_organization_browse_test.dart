@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_organization_browse.dart';
 
 void main() {
   const names = {'org-norte': 'Liga Norte', 'org-sur': 'Liga Sur', 'org-nueva': 'Álamo FC'};

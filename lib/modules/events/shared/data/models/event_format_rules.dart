@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/tiebreaker_criterion.dart';
 
 /// Las reglas de juego del formato de un evento. El backend manda `null` en cada regla que la estructura no usa
 /// (una eliminatoria no tiene puntos, un sistema suizo no tiene grupos…), así que un campo nulo es «no aplica».
