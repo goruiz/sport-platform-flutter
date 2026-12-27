@@ -2596,20 +2596,20 @@
         "title": "Mi plan",
         "subtitle": "Tu plan, cuánto te queda y tus pagos",
         "current_plan": "Plan actual",
-        "grace_notice": "Tu plan venció. Sigues con él hasta el {date}; paga para no volver a Gratis.",
+        "grace_notice": "Tu plan venció. Sigues con él hasta el {date}; renuévalo en el panel web para no volver a Gratis.",
         "covered_until": "Cubierto hasta",
         "days_left": "Días restantes",
         "unlimited": "Sin límite",
-        "renewal_hint": "Si pagas antes de que venza, los días se suman a los que te quedan.",
-        "forced_hint": "Tu plan lo definió el administrador de la plataforma, por eso no hace falta pagar.",
+        "renewal_hint": "Si renuevas antes de que venza, los días se suman a los que te quedan.",
+        "forced_hint": "Tu plan lo definió el administrador de la plataforma.",
         "payments_title": "Mis pagos",
         "payments_empty": "Todavía no tienes pagos.",
         "errors": {
           "load": "No se pudo leer tu plan."
         },
-        "trial_notice": "Estás en tu prueba gratis: tienes todo incluido hasta el {date}. Después pasas al plan Gratis, a menos que pagues un plan.",
-        "how_to_pay_title": "Cómo cambiar de plan o renovar",
-        "how_to_pay": "El pago se hace directamente con el administrador de la plataforma, por transferencia o en efectivo; el precio de cada plan está abajo. Cuando lo reciba, activará tu plan y verás aquí tus días."
+        "trial_notice": "Estás en tu prueba gratis: tienes todo incluido hasta el {date}. Después pasas al plan Gratis, a menos que cambies de plan en el panel web.",
+        "change_plan_title": "Cómo cambiar de plan o renovar",
+        "change_plan": "Para cambiar de plan o renovar, ingresa al panel web de De Rebote."
       },
       "overview": {
         "title": "Pagos y planes",
@@ -2766,7 +2766,7 @@
           },
           "grace": {
             "title": "Tu plan venció.",
-            "text": "Sigues con él hasta el {date}. Paga antes para no volver a Gratis y no perder el acceso a lo que ya tienes."
+            "text": "Sigues con él hasta el {date}. Renuévalo antes en el panel web para no volver a Gratis y no perder el acceso a lo que ya tienes."
           }
         },
         "errors": {

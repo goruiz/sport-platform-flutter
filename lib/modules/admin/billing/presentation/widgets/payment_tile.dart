@@ -8,24 +8,26 @@ import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
 import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
 import 'package:de_rebote/shared/widgets/app_card.dart';
 
-/// Un pago: el monto, el plan que compró, cómo se pagó, cuándo y, si la hay, la nota con que se registró. El propietario
-/// además ve de qué organización es ([showOrganization]).
+/// Un pago: el monto, el plan que compró y cuándo. El propietario además ve de qué organización es ([showOrganization]).
+/// Cómo se pagó y la nota ([showsHowItWasPaid]) no se le muestran a quien contrata: hablan de pagos hechos por fuera de
+/// la app y Google Play no lo permite.
 class PaymentTile extends StatelessWidget {
   final PaymentModel payment;
   final String locale;
   final bool showOrganization;
+  final bool showsHowItWasPaid;
 
-  const PaymentTile({super.key, required this.payment, required this.locale, this.showOrganization = false});
+  const PaymentTile({super.key, required this.payment, required this.locale, this.showOrganization = false, this.showsHowItWasPaid = true});
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
     final organizationName = payment.organizationName;
     final plan = payment.plan;
-    final note = payment.note;
+    final note = showsHowItWasPaid ? payment.note : null;
     final details = [
       if (plan != null) plan.translationKey.tr(),
-      describeProvider(payment),
+      if (showsHowItWasPaid) describeProvider(payment),
       describeDuration(payment.periodDays, DurationUnit.day),
       formatDateTime(payment.paidAt ?? payment.createdAt, locale),
     ];

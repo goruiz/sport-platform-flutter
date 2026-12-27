@@ -50,8 +50,6 @@ class MySubscriptionModel {
   /// Null en el plan Gratis, que no se paga.
   final PlanPriceModel? price;
 
-  /// Cómo pagar al propietario a mano (cuenta, contacto…), tal como él lo escribió; null si no puso nada.
-  final String? paymentInstructions;
   final List<PlanUsageModel> usage;
 
   /// Quien pregunta es un administrador fuera del límite del plan: solo puede leer.
@@ -68,7 +66,6 @@ class MySubscriptionModel {
     this.limits = const [],
     this.capabilities = const [],
     this.price,
-    this.paymentInstructions,
     this.usage = const [],
     this.callerLocked = false,
   });
@@ -87,7 +84,6 @@ class MySubscriptionModel {
       limits: reader.list('limits', PlanLimitModel.tryParse),
       capabilities: reader.capabilities('capabilities'),
       price: priceReader == null ? null : PlanPriceModel.fromReader(priceReader),
-      paymentInstructions: _blankToNull(reader.optionalString('paymentInstructions')),
       usage: reader.list('usage', PlanUsageModel.tryParse),
       callerLocked: reader.flag('callerLocked'),
     );
@@ -106,6 +102,4 @@ class MySubscriptionModel {
     }
     return null;
   }
-
-  static String? _blankToNull(String? text) => (text == null || text.trim().isEmpty) ? null : text;
 }

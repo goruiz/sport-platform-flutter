@@ -2596,20 +2596,20 @@
         "title": "My plan",
         "subtitle": "Your plan, what is left and your payments",
         "current_plan": "Current plan",
-        "grace_notice": "Your plan has expired. You keep it until {date}; pay to avoid going back to Free.",
+        "grace_notice": "Your plan has expired. You keep it until {date}; renew it on the web panel to avoid going back to Free.",
         "covered_until": "Covered until",
         "days_left": "Days left",
         "unlimited": "Unlimited",
-        "renewal_hint": "If you pay before it expires, the days are added to the ones you have left.",
-        "forced_hint": "Your plan was set by the platform administrator, so there is nothing to pay.",
+        "renewal_hint": "If you renew before it expires, the days are added to the ones you have left.",
+        "forced_hint": "Your plan was set by the platform administrator.",
         "payments_title": "My payments",
         "payments_empty": "You have no payments yet.",
         "errors": {
           "load": "Your plan could not be read."
         },
-        "trial_notice": "You are on your free trial: everything is included until {date}. After that you move to the Free plan unless you pay for a plan.",
-        "how_to_pay_title": "How to change plan or renew",
-        "how_to_pay": "The payment is made directly with the platform administrator, by bank transfer or in cash; the price of each plan is below. Once they receive it, they will activate your plan and you will see your days here."
+        "trial_notice": "You are on your free trial: everything is included until {date}. After that you move to the Free plan unless you change plan on the web panel.",
+        "change_plan_title": "How to change plan or renew",
+        "change_plan": "To change plan or renew, sign in to the De Rebote web panel."
       },
       "overview": {
         "title": "Payments & plans",
@@ -2766,7 +2766,7 @@
           },
           "grace": {
             "title": "Your plan has ended.",
-            "text": "You keep it until {date}. Pay before then to avoid going back to Free and losing access to what you already have."
+            "text": "You keep it until {date}. Renew it on the web panel before then to avoid going back to Free and losing access to what you already have."
           }
         },
         "errors": {

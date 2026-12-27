@@ -2343,8 +2343,8 @@ abstract class  LocaleKeys {
   static const admin_billing_my_plan_errors_load = 'admin.billing.my_plan.errors.load';
   static const admin_billing_my_plan_errors = 'admin.billing.my_plan.errors';
   static const admin_billing_my_plan_trial_notice = 'admin.billing.my_plan.trial_notice';
-  static const admin_billing_my_plan_how_to_pay_title = 'admin.billing.my_plan.how_to_pay_title';
-  static const admin_billing_my_plan_how_to_pay = 'admin.billing.my_plan.how_to_pay';
+  static const admin_billing_my_plan_change_plan_title = 'admin.billing.my_plan.change_plan_title';
+  static const admin_billing_my_plan_change_plan = 'admin.billing.my_plan.change_plan';
   static const admin_billing_my_plan = 'admin.billing.my_plan';
   static const admin_billing_overview_title = 'admin.billing.overview.title';
   static const admin_billing_overview_subtitle = 'admin.billing.overview.subtitle';

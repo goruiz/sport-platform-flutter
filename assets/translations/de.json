@@ -2596,20 +2596,20 @@
         "title": "Mein Tarif",
         "subtitle": "Dein Tarif, die verbleibende Zeit und deine Zahlungen",
         "current_plan": "Aktueller Tarif",
-        "grace_notice": "Dein Tarif ist abgelaufen. Du behältst ihn bis zum {date}; zahle, um nicht auf Kostenlos zurückzufallen.",
+        "grace_notice": "Dein Tarif ist abgelaufen. Du behältst ihn bis zum {date}; verlängere ihn im Web-Panel, um nicht auf Kostenlos zurückzufallen.",
         "covered_until": "Abgedeckt bis",
         "days_left": "Verbleibende Tage",
         "unlimited": "Unbegrenzt",
-        "renewal_hint": "Wenn du vor Ablauf zahlst, werden die Tage zu den verbleibenden addiert.",
-        "forced_hint": "Dein Tarif wurde vom Plattformadministrator festgelegt, du musst nichts zahlen.",
+        "renewal_hint": "Wenn du vor Ablauf verlängerst, werden die Tage zu den verbleibenden addiert.",
+        "forced_hint": "Dein Tarif wurde vom Plattformadministrator festgelegt.",
         "payments_title": "Meine Zahlungen",
         "payments_empty": "Du hast noch keine Zahlungen.",
         "errors": {
           "load": "Dein Tarif konnte nicht gelesen werden."
         },
-        "trial_notice": "Du bist in deiner kostenlosen Testphase: Alles ist bis zum {date} enthalten. Danach wechselst du in den kostenlosen Tarif, es sei denn, du zahlst einen Tarif.",
-        "how_to_pay_title": "So wechselst du den Tarif oder verlängerst",
-        "how_to_pay": "Die Zahlung erfolgt direkt beim Administrator der Plattform, per Überweisung oder bar; der Preis jedes Tarifs steht unten. Sobald er sie erhalten hat, aktiviert er deinen Tarif und du siehst hier deine Tage."
+        "trial_notice": "Du bist in deiner kostenlosen Testphase: Alles ist bis zum {date} enthalten. Danach wechselst du in den kostenlosen Tarif, es sei denn, du wechselst den Tarif im Web-Panel.",
+        "change_plan_title": "So wechselst du den Tarif oder verlängerst",
+        "change_plan": "Um den Tarif zu wechseln oder zu verlängern, melde dich im Web-Panel von De Rebote an."
       },
       "overview": {
         "title": "Zahlungen und Tarife",
@@ -2766,7 +2766,7 @@
           },
           "grace": {
             "title": "Dein Tarif ist abgelaufen.",
-            "text": "Du behältst ihn bis zum {date}. Zahle vorher, um nicht zu Kostenlos zurückzufallen und den Zugriff auf das Vorhandene nicht zu verlieren."
+            "text": "Du behältst ihn bis zum {date}. Verlängere ihn vorher im Web-Panel, um nicht zu Kostenlos zurückzufallen und den Zugriff auf das Vorhandene nicht zu verlieren."
           }
         },
         "errors": {

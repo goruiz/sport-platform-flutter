@@ -22,8 +22,8 @@ import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_screen
 import 'package:de_rebote/shared/widgets/app_card.dart';
 import 'package:de_rebote/shared/widgets/status_pill.dart';
 
-/// «Mi plan» (`/my-plan`): lo que ve quien contrata. Su plan y hasta cuándo lo tiene, cómo pagar al propietario, cuánto usa de
-/// cada límite, qué incluye cada plan y sus pagos. Es solo lectura: el plan lo activa el propietario cuando recibe el pago.
+/// «Mi plan» (`/my-plan`): lo que ve quien contrata. Su plan y hasta cuándo lo tiene, dónde cambiarlo, cuánto usa de
+/// cada límite, qué incluye cada plan y sus pagos. Es solo lectura: el plan lo activa el propietario de la plataforma.
 class MyPlanPage extends StatefulWidget {
   final MenuItemModel item;
 
@@ -79,7 +79,7 @@ class _MyPlanPageState extends State<MyPlanPage> {
         children: [
           _buildCurrentPlan(subscription, locale),
           const SizedBox(height: AppSpacing.md),
-          _buildHowToPay(subscription),
+          _buildChangePlan(),
           if (subscription.usage.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
             PlanUsageList(lines: buildPlanUsageLines(subscription)),
@@ -94,6 +94,7 @@ class _MyPlanPageState extends State<MyPlanPage> {
             failureMessage: LocaleKeys.admin_common_load_error.tr(),
             emptyMessage: LocaleKeys.admin_billing_my_plan_payments_empty.tr(),
             locale: locale,
+            showsHowItWasPaid: false,
             onRetry: () => _notifier.loadPayments(_notifier.paymentsPageIndex),
             onPrevious: () => _notifier.loadPayments(_notifier.paymentsPageIndex - 1),
             onNext: () => _notifier.loadPayments(_notifier.paymentsPageIndex + 1),
@@ -158,20 +159,17 @@ class _MyPlanPageState extends State<MyPlanPage> {
     ];
   }
 
-  Widget _buildHowToPay(MySubscriptionModel subscription) {
+  /// Solo dice dónde se cambia el plan: Google Play no deja que la app lleve a pagar por fuera de su sistema (ni enlaces
+  /// ni cómo hacer el pago).
+  Widget _buildChangePlan() {
     final palette = context.palette;
-    final instructions = subscription.paymentInstructions;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(LocaleKeys.admin_billing_my_plan_how_to_pay_title.tr(), style: AppTextStyles.cardTitle.copyWith(color: palette.ink)),
+          Text(LocaleKeys.admin_billing_my_plan_change_plan_title.tr(), style: AppTextStyles.cardTitle.copyWith(color: palette.ink)),
           const SizedBox(height: AppSpacing.xs),
-          Text(LocaleKeys.admin_billing_my_plan_how_to_pay.tr(), style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
-          if (instructions != null) ...[
-            const SizedBox(height: AppSpacing.md),
-            SelectableText(instructions, style: AppTextStyles.body.copyWith(color: palette.ink)),
-          ],
+          Text(LocaleKeys.admin_billing_my_plan_change_plan.tr(), style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
         ],
       ),
     );

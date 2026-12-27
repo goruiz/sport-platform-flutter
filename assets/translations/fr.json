@@ -2596,20 +2596,20 @@
         "title": "Mon forfait",
         "subtitle": "Votre forfait, le temps restant et vos paiements",
         "current_plan": "Forfait actuel",
-        "grace_notice": "Votre forfait a expiré. Vous le gardez jusqu'au {date} ; payez pour ne pas repasser à Gratuit.",
+        "grace_notice": "Votre forfait a expiré. Vous le gardez jusqu'au {date} ; renouvelez-le sur le panneau web pour ne pas repasser à Gratuit.",
         "covered_until": "Couvert jusqu'au",
         "days_left": "Jours restants",
         "unlimited": "Illimité",
-        "renewal_hint": "Si vous payez avant l'expiration, les jours s'ajoutent à ceux qu'il vous reste.",
-        "forced_hint": "Votre forfait a été défini par l'administrateur de la plateforme : rien à payer.",
+        "renewal_hint": "Si vous renouvelez avant l'expiration, les jours s'ajoutent à ceux qu'il vous reste.",
+        "forced_hint": "Votre forfait a été défini par l'administrateur de la plateforme.",
         "payments_title": "Mes paiements",
         "payments_empty": "Vous n'avez pas encore de paiement.",
         "errors": {
           "load": "Votre forfait n'a pas pu être lu."
         },
-        "trial_notice": "Vous êtes en essai gratuit : tout est inclus jusqu'au {date}. Ensuite, vous passez au forfait Gratuit, sauf si vous payez un forfait.",
-        "how_to_pay_title": "Comment changer de forfait ou renouveler",
-        "how_to_pay": "Le paiement se fait directement auprès de l'administrateur de la plateforme, par virement ou en espèces ; le prix de chaque forfait est ci-dessous. Dès qu'il le reçoit, il active votre forfait et vous voyez vos jours ici."
+        "trial_notice": "Vous êtes en essai gratuit : tout est inclus jusqu'au {date}. Ensuite, vous passez au forfait Gratuit, sauf si vous changez de forfait sur le panneau web.",
+        "change_plan_title": "Comment changer de forfait ou renouveler",
+        "change_plan": "Pour changer de forfait ou le renouveler, connectez-vous au panneau web De Rebote."
       },
       "overview": {
         "title": "Paiements et forfaits",
@@ -2766,7 +2766,7 @@
           },
           "grace": {
             "title": "Votre forfait a expiré.",
-            "text": "Vous le conservez jusqu'au {date}. Payez avant pour ne pas revenir au forfait Gratuit et ne pas perdre l'accès à ce que vous avez déjà."
+            "text": "Vous le conservez jusqu'au {date}. Renouvelez-le avant sur le panneau web pour ne pas revenir au forfait Gratuit et ne pas perdre l'accès à ce que vous avez déjà."
           }
         },
         "errors": {
