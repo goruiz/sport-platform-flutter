@@ -61,7 +61,7 @@ class AppConfig {
   );
 
   // Quien sirve las teselas pide que la app se identifique: debe ser el applicationId de Android.
-  static const String mapUserAgentPackageName = 'com.plataformadeportiva.app';
+  static const String mapUserAgentPackageName = 'app.derebote';
 
   static const String mapAttribution = '© OpenStreetMap';
 

@@ -23,7 +23,7 @@ kotlin {
 }
 
 configure<com.android.build.api.dsl.ApplicationExtension> {
-    namespace = "com.plataformadeportiva.app"
+    namespace = "app.derebote"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -34,7 +34,7 @@ configure<com.android.build.api.dsl.ApplicationExtension> {
 
     defaultConfig {
         // Definitive: the stores identify the app by it and it cannot change once published.
-        applicationId = "com.plataformadeportiva.app"
+        applicationId = "app.derebote"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

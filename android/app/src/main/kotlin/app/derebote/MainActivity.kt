@@ -1,4 +1,4 @@
-package com.plataformadeportiva.app
+package app.derebote
 
 import io.flutter.embedding.android.FlutterActivity
 
