@@ -2815,7 +2815,7 @@
       },
       "deletion": {
         "title": "Retention and account deletion",
-        "body": "We keep your data while your account exists or as needed for the purposes of this policy.\nTo delete it: in the app, Profile → Delete account. If you are an administrator or cannot use the app, write to {email} from your account email.\nOn deletion we erase your name, email, password, phone and photo, and remove you from your teams. We may keep sports history without your name, data that no longer identifies you (such as gender or date of birth), audit and payment records, backups for a limited time, and whatever the law requires us to keep."
+        "body": "We keep your data while your account exists or as needed for the purposes of this policy.\nTo delete it: in the app, Profile → Delete account, or on the web with the link below. If you are an administrator, write to us at {email} from your account email.\nOn deletion we erase your name, email, password, phone and photo, and remove you from your teams. We may keep sports history without your name, data that no longer identifies you (such as gender or date of birth), audit and payment records, backups for a limited time, and whatever the law requires us to keep."
       },
       "rights": {
         "title": "Your rights",
@@ -2858,6 +2858,7 @@
         "body": "We may update this policy. The current version is the one published here, and continuing to use the service means you accept it."
       }
     },
-    "consent_form_link": "View the consent form for minors"
+    "consent_form_link": "View the consent form for minors",
+    "delete_account_link": "Delete my account"
   }
 }

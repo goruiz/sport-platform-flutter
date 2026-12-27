@@ -371,3 +371,7 @@ Desde `frontend/usuario-flutter/`: `flutter pub get`, `flutter run` (entorno `de
 - Desde 13 años (`AppConstants.minAccountAgeYears`); con 13 y 14 se marca la autorización del representante (`guardianConsentAgeYears`). Las reglas están en `core/utils/account_age_rules.dart` y el backend las vuelve a aplicar (`AccountAgePolicy`): se cambian juntas.
 - Toda pantalla que cree o complete una cuenta usa `AccountAgeFields` (registro, registro por invitación y perfil).
 - El formato para firmar es una página del panel web (`AppConfig.guardianConsentFormUrl`).
+
+## Eliminar la cuenta (2026-12-27)
+
+- En la app: Perfil → Eliminar cuenta (pide contraseña y confirmación). Además, la política de privacidad enlaza la página web `AppConfig.accountDeletionUrl` (`--dart-define=ACCOUNT_DELETION_URL=...`), la misma que se declara en Google Play.

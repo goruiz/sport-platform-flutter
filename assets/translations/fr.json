@@ -2815,7 +2815,7 @@
       },
       "deletion": {
         "title": "Conservation et suppression du compte",
-        "body": "Nous conservons vos données tant que votre compte existe ou que les finalités de cette politique l'exigent.\nPour le supprimer : dans l'application, Profil → Supprimer le compte. Si vous êtes administrateur ou ne pouvez pas utiliser l'application, écrivez à {email} depuis l'e-mail de votre compte.\nÀ la suppression, nous effaçons nom, e-mail, mot de passe, téléphone et photo et vous retirons de vos équipes. Nous pouvons conserver l'historique sportif sans votre nom, des données qui ne vous identifient plus (comme le genre ou la date de naissance), les journaux d'audit et de paiement, des sauvegardes pendant une durée limitée et ce que la loi impose."
+        "body": "Nous conservons vos données tant que votre compte existe ou que les finalités de cette politique l'exigent.\nPour le supprimer : dans l’application, Profil → Supprimer le compte, ou sur le web avec le lien ci-dessous. Si vous êtes administrateur, écrivez-nous à {email} depuis l’e-mail de votre compte.\nÀ la suppression, nous effaçons nom, e-mail, mot de passe, téléphone et photo et vous retirons de vos équipes. Nous pouvons conserver l'historique sportif sans votre nom, des données qui ne vous identifient plus (comme le genre ou la date de naissance), les journaux d'audit et de paiement, des sauvegardes pendant une durée limitée et ce que la loi impose."
       },
       "rights": {
         "title": "Vos droits",
@@ -2858,6 +2858,7 @@
         "body": "Nous pouvons mettre à jour cette politique. La version en vigueur est celle publiée ici et continuer à utiliser le service vaut acceptation."
       }
     },
-    "consent_form_link": "Voir le formulaire d'autorisation pour les mineurs"
+    "consent_form_link": "Voir le formulaire d'autorisation pour les mineurs",
+    "delete_account_link": "Supprimer mon compte"
   }
 }

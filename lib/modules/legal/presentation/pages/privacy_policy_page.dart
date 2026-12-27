@@ -52,16 +52,20 @@ class PrivacyPolicyPage extends StatelessWidget {
       section.bodyKey.tr(namedArgs: {'owner': AppConfig.legalOwnerName, 'email': AppConfig.legalContactEmail}),
       style: AppTextStyles.secondary.copyWith(color: palette.ink2),
     ),
-    if (section == PrivacySection.minors) _consentFormLink(palette),
+    if (section == PrivacySection.deletion)
+      _webLink(palette, LocaleKeys.privacy_delete_account_link.tr(), AppConfig.accountDeletionUrl),
+    if (section == PrivacySection.minors)
+      _webLink(palette, LocaleKeys.privacy_consent_form_link.tr(), AppConfig.guardianConsentFormUrl),
   ];
 
-  Widget _consentFormLink(AppPalette palette) => Align(
+  /// Un enlace a una página pública del panel web.
+  Widget _webLink(AppPalette palette, String label, String url) => Align(
     alignment: Alignment.centerLeft,
     child: TextButton(
-      onPressed: () => ExternalLauncher.open(Uri.parse(AppConfig.guardianConsentFormUrl)),
+      onPressed: () => ExternalLauncher.open(Uri.parse(url)),
       style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, AppSizes.touchTarget)),
       child: Text(
-        LocaleKeys.privacy_consent_form_link.tr(),
+        label,
         style: AppTextStyles.secondary.copyWith(color: palette.actionInk, fontWeight: FontWeight.w700),
       ),
     ),

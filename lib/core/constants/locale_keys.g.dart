@@ -2552,6 +2552,7 @@ abstract class  LocaleKeys {
   static const privacy_sections_changes = 'privacy.sections.changes';
   static const privacy_sections = 'privacy.sections';
   static const privacy_consent_form_link = 'privacy.consent_form_link';
+  static const privacy_delete_account_link = 'privacy.delete_account_link';
   static const privacy = 'privacy';
 
 }

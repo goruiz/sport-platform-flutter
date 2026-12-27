@@ -79,6 +79,12 @@ class AppConfig {
     defaultValue: 'https://admin.derebote.app/guardian-consent',
   );
 
+  // Para eliminar la cuenta desde la web: la misma dirección que se le da a Google Play.
+  static const String accountDeletionUrl = String.fromEnvironment(
+    'ACCOUNT_DELETION_URL',
+    defaultValue: 'https://admin.derebote.app/delete-account',
+  );
+
   // Día de la última versión del texto de la política: cámbialo cuando cambie el texto.
   static const String privacyUpdatedOn = '2026-12-27';
 

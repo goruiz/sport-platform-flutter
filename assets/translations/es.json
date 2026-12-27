@@ -2815,7 +2815,7 @@
       },
       "deletion": {
         "title": "Conservación y eliminación de la cuenta",
-        "body": "Conservamos tus datos mientras tu cuenta exista o sea necesario para los fines de esta política.\nPara eliminarla: en la app, Perfil → Eliminar cuenta. Si eres administrador o no puedes usar la app, escríbenos a {email} desde el correo de tu cuenta.\nAl eliminarla borramos tu nombre, correo, contraseña, teléfono y foto, y te retiramos de tus equipos. Podemos conservar el historial deportivo sin tu nombre, datos que ya no te identifican (como género o fecha de nacimiento), registros de auditoría y de pagos, y copias de seguridad por un tiempo limitado, así como lo que la ley obligue a guardar."
+        "body": "Conservamos tus datos mientras tu cuenta exista o sea necesario para los fines de esta política.\nPara eliminarla: en la app, Perfil → Eliminar cuenta, o desde la web con el enlace de abajo. Si eres administrador, escríbenos a {email} desde el correo de tu cuenta.\nAl eliminarla borramos tu nombre, correo, contraseña, teléfono y foto, y te retiramos de tus equipos. Podemos conservar el historial deportivo sin tu nombre, datos que ya no te identifican (como género o fecha de nacimiento), registros de auditoría y de pagos, y copias de seguridad por un tiempo limitado, así como lo que la ley obligue a guardar."
       },
       "rights": {
         "title": "Tus derechos",
@@ -2858,6 +2858,7 @@
         "body": "Podemos actualizar esta política. La versión vigente es la publicada aquí y seguir usando el servicio significa que la aceptas."
       }
     },
-    "consent_form_link": "Ver formato de autorización para menores"
+    "consent_form_link": "Ver formato de autorización para menores",
+    "delete_account_link": "Eliminar mi cuenta"
   }
 }

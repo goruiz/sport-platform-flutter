@@ -2815,7 +2815,7 @@
       },
       "deletion": {
         "title": "Speicherung und Löschung des Kontos",
-        "body": "Wir speichern deine Daten, solange dein Konto besteht oder es die Zwecke dieser Erklärung erfordern.\nLöschen: in der App unter Profil → Konto löschen. Als Administrator oder ohne Zugriff auf die App schreibe von der E-Mail deines Kontos an {email}.\nBeim Löschen entfernen wir Name, E-Mail, Passwort, Telefon und Foto und nehmen dich aus deinen Teams. Wir können Sporthistorie ohne deinen Namen, nicht mehr identifizierende Daten (etwa Geschlecht oder Geburtsdatum), Prüf- und Zahlungsprotokolle, befristete Sicherungskopien und gesetzlich Vorgeschriebenes aufbewahren."
+        "body": "Wir speichern deine Daten, solange dein Konto besteht oder es die Zwecke dieser Erklärung erfordern.\nSo löschst du es: in der App unter Profil → Konto löschen oder im Web über den Link unten. Wenn du Administrator bist, schreib uns von der E-Mail deines Kontos an {email}.\nBeim Löschen entfernen wir Name, E-Mail, Passwort, Telefon und Foto und nehmen dich aus deinen Teams. Wir können Sporthistorie ohne deinen Namen, nicht mehr identifizierende Daten (etwa Geschlecht oder Geburtsdatum), Prüf- und Zahlungsprotokolle, befristete Sicherungskopien und gesetzlich Vorgeschriebenes aufbewahren."
       },
       "rights": {
         "title": "Deine Rechte",
@@ -2858,6 +2858,7 @@
         "body": "Wir können diese Erklärung ändern. Es gilt die hier veröffentlichte Fassung; die weitere Nutzung gilt als Zustimmung."
       }
     },
-    "consent_form_link": "Einverständniserklärung für Minderjährige ansehen"
+    "consent_form_link": "Einverständniserklärung für Minderjährige ansehen",
+    "delete_account_link": "Mein Konto löschen"
   }
 }
