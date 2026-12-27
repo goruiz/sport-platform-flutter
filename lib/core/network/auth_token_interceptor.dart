@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
 
 /// Adjunta el token de la sesión a cada petición, si hay uno guardado.
 class AuthTokenInterceptor extends Interceptor {

@@ -1,26 +1,26 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_edit_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/term_price_rules.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/billing_wording.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/widgets/confirm_change_panel.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_edit_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/term_price_rules.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/widgets/confirm_change_panel.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
 
 /// La edición de un plan (solo el propietario): los textos que se muestran, el precio y los precios por plazo (solo en un plan
 /// de pago), los límites que se marcan de una lista y lo que incluye. Lo que se guarda rige para todas las organizaciones, así

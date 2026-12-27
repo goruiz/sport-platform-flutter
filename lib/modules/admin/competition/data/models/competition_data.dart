@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/team_registration.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/team_registration.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Lo que leen juntas las pantallas de solo lectura: los eventos y, cuando la pantalla cuenta lo que hizo cada uno, sus
 /// equipos, inscripciones y partidos.

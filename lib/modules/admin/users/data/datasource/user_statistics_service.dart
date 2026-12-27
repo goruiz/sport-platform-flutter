@@ -1,9 +1,9 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_statistics_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_statistics_model.dart';
 
 /// Las estadísticas de una cuenta. Pertenecen al jugador, y una cuenta es su jugador por el correo que comparten: primero se
 /// busca al jugador y luego se leen sus totales.

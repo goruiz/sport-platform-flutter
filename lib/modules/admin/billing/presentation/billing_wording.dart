@@ -1,19 +1,19 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_price_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
-import 'package:sport_platform/modules/admin/billing/domain/local_date_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_kind.dart';
-import 'package:sport_platform/modules/admin/billing/domain/term_price_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_price_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/domain/local_date_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_kind.dart';
+import 'package:de_rebote/modules/admin/billing/domain/term_price_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
 
 /// La unidad de una duración escrita («30 días», «3 meses»).
 enum DurationUnit { day, month }

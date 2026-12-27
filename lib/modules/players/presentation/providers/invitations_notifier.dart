@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/modules/players/data/datasource/team_invitations_service.dart';
-import 'package:sport_platform/modules/players/data/models/team_invitation_model.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/modules/players/domain/enums/team_invitation_error.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/modules/players/data/datasource/team_invitations_service.dart';
+import 'package:de_rebote/modules/players/data/models/team_invitation_model.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/modules/players/domain/enums/team_invitation_error.dart';
 
 /// Las invitaciones pendientes del usuario. Lo comparten el inicio (tarjeta y campana con su
 /// contador) y la bandeja, por eso vive en GetIt y se reinicia al cerrar la sesión.

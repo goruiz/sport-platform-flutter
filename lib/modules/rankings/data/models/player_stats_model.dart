@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Lo que hizo un jugador, sumado por el backend: en todos los partidos de un evento o, si viene de sus totales
 /// (`GET /players/me/stats`), en todos los eventos en que jugó.

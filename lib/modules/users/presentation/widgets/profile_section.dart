@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Un bloque del perfil con su rótulo arriba (si lo lleva): las filas van juntas en una sola tarjeta, separadas por una
 /// línea fina.

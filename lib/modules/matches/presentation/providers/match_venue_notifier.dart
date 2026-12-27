@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
-import 'package:sport_platform/modules/courts/data/datasource/courts_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/sport_complexes/data/datasource/sport_complexes_service.dart';
-import 'package:sport_platform/modules/sport_complexes/data/models/sport_complex_model.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/courts/data/datasource/court_availability_service.dart';
+import 'package:de_rebote/modules/courts/data/datasource/courts_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/sport_complexes/data/datasource/sport_complexes_service.dart';
+import 'package:de_rebote/modules/sport_complexes/data/models/sport_complex_model.dart';
 
 /// Dónde se juega un partido: su cancha, el complejo con su ubicación y el horario de la cancha ese día. Cada dato se lee por
 /// separado: uno que falla solo deja esa línea fuera.

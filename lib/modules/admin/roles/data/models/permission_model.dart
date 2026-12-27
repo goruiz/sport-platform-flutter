@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un permiso de un rol: un nombre que el propietario escribe para decir qué puede hacer el rol. El backend los guarda por
 /// rol y nada los consulta todavía para autorizar; lo que cada rol ve lo decide su menú.

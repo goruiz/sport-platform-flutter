@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// La barra bajo una lista paginada: «Mostrando 21–40 de 1234» y los botones Anterior y Siguiente. Solo dibuja y avisa
 /// ([onPrevious], [onNext]); quien la usa lleva la página. Con [isBusy] se atenúa mientras llega la página pedida.

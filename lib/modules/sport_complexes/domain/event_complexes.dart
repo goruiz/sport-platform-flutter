@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/complex_overview.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/complex_overview.dart';
 
 /// Un evento con los complejos donde se juega, cada uno con sus canchas: lo que muestra el selector de eventos de «Mi equipo».
 class EventComplexes {

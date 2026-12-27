@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/services/theme_preference_storage.dart';
-import 'package:sport_platform/core/theme/theme_preference.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/core/services/theme_preference_storage.dart';
+import 'package:de_rebote/core/theme/theme_preference.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

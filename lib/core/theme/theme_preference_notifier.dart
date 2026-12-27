@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/services/theme_preference_storage.dart';
-import 'package:sport_platform/core/theme/theme_preference.dart';
+import 'package:de_rebote/core/services/theme_preference_storage.dart';
+import 'package:de_rebote/core/theme/theme_preference.dart';
 
 /// El aspecto que está usando la app. `MaterialApp` lo escucha para cambiar de tema al instante y el Perfil lo cambia con
 /// [select]; la elección se guarda en el dispositivo. A diferencia del equipo activo, no depende de la sesión: sigue

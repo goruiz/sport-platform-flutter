@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/organizations/data/datasource/organizations_service.dart';
-import 'package:sport_platform/modules/admin/organizations/data/models/organization_model.dart';
-import 'package:sport_platform/modules/admin/organizations/domain/organization_rules.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/organizations/data/datasource/organizations_service.dart';
+import 'package:de_rebote/modules/admin/organizations/data/models/organization_model.dart';
+import 'package:de_rebote/modules/admin/organizations/domain/organization_rules.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
 
 /// El estado de la pantalla de organizaciones: la lista, la búsqueda, el filtro de estado, la página y las acciones de crear,
 /// editar y borrar. Se crea en el `State` de la página. El backend no pagina esta lista, así que se corta en el teléfono.

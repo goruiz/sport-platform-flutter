@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// A qué se puede acotar la lista de descansos.
 enum HolidayScope {

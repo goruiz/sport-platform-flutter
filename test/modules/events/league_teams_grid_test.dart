@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/models/team_event_model.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/presentation/widgets/league_teams_grid.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/models/team_event_model.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/presentation/widgets/league_teams_grid.dart';
 
 import '../../support/real_translations.dart';
 

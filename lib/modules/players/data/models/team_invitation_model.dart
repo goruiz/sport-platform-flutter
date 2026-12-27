@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Una invitación a unirse a un equipo, vista por la persona invitada.
 class TeamInvitationModel {

@@ -8,7 +8,7 @@ import 'dart:developer' as developer;
 class AppLogger {
   AppLogger._();
 
-  static const _loggerName = 'sport_platform';
+  static const _loggerName = 'de_rebote';
 
   // Los niveles de `package:logging`: SEVERE y WARNING.
   static const _errorLevel = 1000;

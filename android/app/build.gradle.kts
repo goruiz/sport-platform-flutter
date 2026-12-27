@@ -16,8 +16,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
-    namespace = "com.plataformadeportiva.app"
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+configure<com.android.build.api.dsl.ApplicationExtension> {
+    namespace = "app.derebote"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -26,13 +32,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // Definitive: the stores identify the app by it and it cannot change once published.
-        applicationId = "com.plataformadeportiva.app"
+        applicationId = "app.derebote"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -52,11 +54,16 @@ android {
 
     buildTypes {
         release {
-            if (!keystorePropertiesFile.exists()) {
-                throw GradleException("android/key.properties is missing: the release must be signed with the upload key (see android/key.properties.example)")
-            }
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// Se comprueba con las tareas ya elegidas: este archivo se evalúa también al compilar en debug.
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any { it.project == project && it.name.endsWith("Release") }
+    if (buildsRelease && !keystorePropertiesFile.exists()) {
+        throw GradleException("android/key.properties is missing: the release must be signed with the upload key (see android/key.properties.example)")
     }
 }
 

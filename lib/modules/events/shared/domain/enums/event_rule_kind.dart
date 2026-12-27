@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 /// Cada regla que la pantalla «Reglas del torneo» puede mostrar. Su clave es el rótulo de la fila.
 enum EventRuleKind {
   structure(LocaleKeys.event_rules_kinds_structure),

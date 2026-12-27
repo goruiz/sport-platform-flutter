@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/court_availability_models.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/court_availability_models.dart';
 
 const int _minutesPerHour = 60;
 

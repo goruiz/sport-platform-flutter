@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué una foto de perfil no sirve. El backend rechaza lo mismo con un código (`PlayerPhotoError`); la app lo
 /// revisa antes de enviarla para no subir un archivo que se va a rechazar.

@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_model.dart';
 
 /// De quién son las reglas que se están editando, con el texto que lo explica: el propietario siempre edita los valores por
 /// defecto, y un administrador las de su organización (que hereda hasta que guarda una vez).

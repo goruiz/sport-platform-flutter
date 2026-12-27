@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/holidays/data/datasource/holidays_service.dart';
-import 'package:sport_platform/modules/admin/holidays/data/models/holiday_model.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/holiday_list_rules.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/holiday_scope.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/recurring_day.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/holidays/data/datasource/holidays_service.dart';
+import 'package:de_rebote/modules/admin/holidays/data/models/holiday_model.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/holiday_list_rules.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/holiday_scope.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/recurring_day.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
 
 /// El estado de la pantalla de descansos: la lista, la búsqueda, el alcance, la página y las acciones de crear, editar y
 /// borrar. Se crea en el `State` de la página. El backend no pagina esta lista, así que se corta en el teléfono.

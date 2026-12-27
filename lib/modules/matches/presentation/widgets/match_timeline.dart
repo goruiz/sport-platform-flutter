@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/enums/match_event_type.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
 
 /// La cronología de un partido: un eje en medio con el minuto de cada cosa que pasó, los eventos del local a la izquierda y
 /// los del visitante a la derecha. Cada uno lleva su icono (el balón, la tarjeta del árbitro, las flechas de un cambio), el

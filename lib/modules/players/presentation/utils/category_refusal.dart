@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/core/routes/app_pages.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/confirmation_dialog.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/confirmation_dialog.dart';
 
 /// Abre el formulario para editar el perfil. Devuelve true si la persona guardó cambios (el backend vuelve a juzgar su
 /// elegibilidad con los datos nuevos, así que quien la abrió debería volver a leer lo suyo).

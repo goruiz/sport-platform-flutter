@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
 
 void main() {
   group('initialsOf', () {

@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// La foto de perfil del encabezado, con su botón de cámara para cambiarla. Sin foto muestra las iniciales; mientras
 /// se sube o se quita, un indicador de progreso encima. Solo dibuja y avisa: quien la usa decide qué pasa al tocarla.

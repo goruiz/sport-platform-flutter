@@ -1,8 +1,8 @@
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/team_registration.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_progress.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/team_registration.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_progress.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// Lo que ha pasado en un evento, contado en el teléfono porque el backend no tiene un resumen.
 class EventActivity {

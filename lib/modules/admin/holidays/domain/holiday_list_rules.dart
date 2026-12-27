@@ -1,9 +1,9 @@
 import 'package:intl/intl.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/holidays/data/models/holiday_model.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/holiday_scope.dart';
-import 'package:sport_platform/modules/admin/holidays/domain/recurring_day.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/holidays/data/models/holiday_model.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/holiday_scope.dart';
+import 'package:de_rebote/modules/admin/holidays/domain/recurring_day.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
 
 /// Cuántos descansos caben en una página de la lista.
 const int holidaysPageSize = 10;

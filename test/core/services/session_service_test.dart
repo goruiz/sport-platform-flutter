@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

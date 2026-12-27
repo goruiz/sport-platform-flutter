@@ -1,20 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/players/data/datasource/join_team_service.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/modules/players/domain/enums/join_team_error.dart';
-import 'package:sport_platform/modules/players/presentation/utils/category_refusal.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/sport_text_field.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/players/data/datasource/join_team_service.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/modules/players/domain/enums/join_team_error.dart';
+import 'package:de_rebote/modules/players/presentation/utils/category_refusal.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/sport_text_field.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 /// Entrar a un equipo sin esperar una invitación: el administrador del equipo comparte un código y el jugador lo escribe.
 /// Se cierra con `true` cuando el jugador entró, para que quien la abrió vuelva a leer lo suyo.

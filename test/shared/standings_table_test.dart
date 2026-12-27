@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/shared/widgets/standings_table.dart';
+import 'package:de_rebote/shared/widgets/standings_table.dart';
 
 import '../support/real_translations.dart';
 

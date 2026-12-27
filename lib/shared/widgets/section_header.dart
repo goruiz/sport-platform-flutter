@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// El título de una sección de una pantalla, con un enlace de texto ([trailing]) o cualquier otro control ([action]) a la
 /// derecha. El espacio de arriba y de los lados lo pone quien la usa.

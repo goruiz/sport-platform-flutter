@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/config/app_config.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/config/app_config.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El mapa de un lugar (un complejo, la cancha de un partido): su ubicación marcada sobre teselas de OpenStreetMap. Se puede mover y
 /// acercar, pero no elegir otro punto: solo el organizador marca dónde queda.

@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Qué falta hacer con un partido, desde el punto de vista de quien lo administra (no sus ocho estados).
 enum MatchProgress {

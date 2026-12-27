@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los motivos con que el backend rechaza algo porque el plan no tiene lugar para lo que se crea o no incluye lo que se usa
 /// (`BillingError`): llegan como el `message` de un 400. Los ven varias pantallas (eventos, equipos de un evento, complejos y

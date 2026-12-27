@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Los colores de un escudo de equipo (o de las iniciales de una persona): cada nombre toma siempre el mismo matiz, sobre
 /// un fondo suave y con el texto del mismo matiz, oscuro en claro y claro en oscuro. Así un equipo se reconoce de un

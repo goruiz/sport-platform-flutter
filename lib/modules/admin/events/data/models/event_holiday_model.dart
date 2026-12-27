@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un día (o varios seguidos) sin partidos, que puede repetirse cada año. Solo lo que esta pantalla necesita del feriado: el
 /// calendario automático los omite y la lista marca los partidos que caen en uno.

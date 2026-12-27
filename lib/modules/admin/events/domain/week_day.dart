@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Un día de juego del calendario. El backend espera el nombre en inglés (`java.time.DayOfWeek`), por eso [apiValue]; el orden
 /// de los valores es el de la semana.

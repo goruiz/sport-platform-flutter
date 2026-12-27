@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/event_formats/data/datasource/event_formats_service.dart';
-import 'package:sport_platform/modules/admin/event_formats/data/models/event_format_model.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/event_format_list_rules.dart';
-import 'package:sport_platform/modules/admin/shared/domain/pagination.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/event_formats/data/datasource/event_formats_service.dart';
+import 'package:de_rebote/modules/admin/event_formats/data/models/event_format_model.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/event_format_list_rules.dart';
+import 'package:de_rebote/modules/admin/shared/domain/pagination.dart';
 
 /// El estado de la pantalla de formatos de evento: la lista, la búsqueda, la página y las acciones de crear, editar y borrar.
 /// Se crea en el `State` de la página. El backend no pagina este catálogo, así que la lista se corta en el teléfono.

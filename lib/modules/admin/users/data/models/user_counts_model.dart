@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Cuántas cuentas tiene cada pestaña para la búsqueda actual (`GET /users/counts`).
 class UserCountsModel {

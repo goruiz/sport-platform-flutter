@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:sport_platform/core/services/session_expired_listener.dart';
+import 'package:de_rebote/core/services/session_expired_listener.dart';
 import 'api_endpoints.dart';
 import 'auth_token_interceptor.dart';
 import 'key_format_interceptor.dart';

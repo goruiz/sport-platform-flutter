@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un rol tal como lo muestra una fila de la lista: lo justo para nombrarlo.
 class UserRoleSummary {

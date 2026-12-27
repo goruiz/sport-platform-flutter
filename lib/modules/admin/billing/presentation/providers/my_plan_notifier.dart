@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/billing/data/datasource/billing_service.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/my_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/payment_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/billing/data/datasource/billing_service.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/my_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/payment_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
 
 /// El estado de «Mi plan» (la pantalla del organizador): su plan, lo que incluye cada plan y sus pagos. Se crea en el `State`
 /// de la página.

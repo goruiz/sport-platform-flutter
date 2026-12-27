@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
 
 /// Las estructuras que todo plan puede usar (liga y eliminación directa); las demás piden un plan que incluya los formatos
 /// avanzados. Repite `EventFormatStructure.BASIC_STRUCTURES` del backend: si una cambia, cambia la otra.

@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/auth_token_interceptor.dart';
-import 'package:sport_platform/core/network/unauthorized_interceptor.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/auth_token_interceptor.dart';
+import 'package:de_rebote/core/network/unauthorized_interceptor.dart';
 
 /// Responde siempre con el mismo código HTTP, sin tocar la red.
 class _FixedStatusAdapter implements HttpClientAdapter {

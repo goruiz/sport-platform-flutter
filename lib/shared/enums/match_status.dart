@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// El estado de un partido (`MatchStatus` del backend), con el texto con que se lee y el tono con que se pinta (nunca solo el color: siempre con su nombre).
 ///

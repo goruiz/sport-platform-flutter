@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_rules.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/billing_wording.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_rules.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
 
 /// Hasta cuándo tiene su plan una organización: la frase («Vence dentro de 5 días») con el color de su urgencia y, debajo, el
 /// último día. El color nunca va solo: la urgencia siempre está en las palabras.

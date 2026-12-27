@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un tramo de tiempo de una cancha, con su hora de inicio y de fin.
 class CourtTimeSlot {

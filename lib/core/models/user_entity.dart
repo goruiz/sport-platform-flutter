@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/models/gender.dart';
+import 'package:de_rebote/core/models/gender.dart';
 
 class UserEntity {
   final String id;

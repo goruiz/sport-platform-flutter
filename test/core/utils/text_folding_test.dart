@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
 
 void main() {
   test('pasa a minúsculas y quita las tildes, la diéresis, la eñe y la cedilla', () {

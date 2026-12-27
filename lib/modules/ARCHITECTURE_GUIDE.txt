@@ -1,5 +1,5 @@
 ================================================================================
-  GUÍA DE ARQUITECTURA - PLATAFORMA DEPORTIVA (FRONTEND)
+  GUÍA DE ARQUITECTURA - DE REBOTE (FRONTEND)
   Framework: Flutter  |  Dart SDK: ^3.11.5
   Patrón: Feature-first + Clean Architecture + Module Registry
 ================================================================================
@@ -823,8 +823,8 @@ PASO 1 — Crear el archivo de la página
   lib/modules/teams/presentation/pages/team_detail_page.dart
 
   import 'package:flutter/material.dart';
-  import 'package:sport_platform/core/theme/app_colors.dart';
-  import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+  import 'package:de_rebote/core/theme/app_colors.dart';
+  import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
   class TeamDetailPage extends StatefulWidget {
     final TeamModel team;
@@ -913,7 +913,7 @@ PASO 3 — Agregar traducciones (si la pantalla tiene nuevas claves)
     }
 
 PASO 4 — Agregar importación al archivo que navega
-  import 'package:sport_platform/modules/teams/presentation/pages/team_detail_page.dart';
+  import 'package:de_rebote/modules/teams/presentation/pages/team_detail_page.dart';
 
 PASO 5 — flutter analyze
   Ejecutar y asegurarse de que no haya errores antes de continuar.
@@ -953,8 +953,8 @@ Se asume un módulo nuevo llamado "tournaments" con URL "/tournaments".
 ─── PASO 3: Crear el Service de datos ───────────────────────────────────────
 
   // tournament_service.dart
-  import 'package:sport_platform/core/constants/event_type_ids.dart';
-  import 'package:sport_platform/modules/events/shared/data/datasource/event_service.dart';
+  import 'package:de_rebote/core/constants/event_type_ids.dart';
+  import 'package:de_rebote/modules/events/shared/data/datasource/event_service.dart';
 
   class TournamentService extends EventService {
     TournamentService() : super(eventTypeId: EventTypeIds.tournament);
@@ -963,7 +963,7 @@ Se asume un módulo nuevo llamado "tournaments" con URL "/tournaments".
 ─── PASO 4: Registrar en GetIt ──────────────────────────────────────────────
 
   En lib/core/di/service_locator.dart:
-    import 'package:sport_platform/modules/events/tournaments/data/datasource/tournament_service.dart';
+    import 'package:de_rebote/modules/events/tournaments/data/datasource/tournament_service.dart';
 
     void setupServiceLocator() {
       // ... registros existentes ...
@@ -1012,7 +1012,7 @@ Se asume un módulo nuevo llamado "tournaments" con URL "/tournaments".
 ─── PASO 7: Registrar el módulo ─────────────────────────────────────────────
 
   En lib/core/modules/modules_setup.dart:
-    import 'package:sport_platform/modules/events/tournaments/presentation/pages/tournaments_page.dart';
+    import 'package:de_rebote/modules/events/tournaments/presentation/pages/tournaments_page.dart';
 
     void registerModules() {
       // ... registros existentes ...
@@ -1202,7 +1202,7 @@ NOMENCLATURA
 
 IMPORTS
   Siempre absolutos con el package name:
-    ✓  import 'package:sport_platform/core/theme/app_colors.dart';
+    ✓  import 'package:de_rebote/core/theme/app_colors.dart';
     ✗  import '../../../core/theme/app_colors.dart';
 
   Excepción: imports relativos dentro del mismo directorio inmediato son aceptables.
@@ -1277,5 +1277,5 @@ FLUTTER ANALYZE
 
 ================================================================================
   Última actualización: 2026-05-30
-  Proyecto: Plataforma Deportiva - Frontend
+  Proyecto: De Rebote - Frontend
 ================================================================================

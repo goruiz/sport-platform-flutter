@@ -1,11 +1,11 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/billing_json.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_price_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_state.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/billing_json.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_price_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_state.dart';
 
 /// Cuánto usa la organización de un límite de su plan. [limit] es null cuando el plan no lo tiene.
 class PlanUsageModel {

@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Los partidos de un equipo en un evento, repartidos entre los que faltan y los que ya tienen resultado.
 class TeamMatchesInEvent {

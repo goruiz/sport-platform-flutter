@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_action.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_entity_type.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_match_event_kind.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_action.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_entity_type.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_match_event_kind.dart';
 
 /// Un cambio de la auditoría, como lo responde `GET /audit`. Guarda los códigos tal cual llegan además de lo que la app
 /// entiende de ellos: un tipo o una acción nuevos del backend se muestran por su código en vez de fallar.

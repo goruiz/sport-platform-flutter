@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
-import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/modules/matches/domain/enums/match_event_type.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
 
 void main() {
   group('MatchEventModel.fromJson', () {

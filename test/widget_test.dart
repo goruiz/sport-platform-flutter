@@ -2,12 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/theme_preference.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
-import 'package:sport_platform/main.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/theme_preference.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/main.dart';
 
 /// Pinta la app y espera, fuera del reloj simulado, a que EasyLocalization termine de leer los diccionarios (E/S real).
 Future<void> _pumpApp(WidgetTester tester) async {

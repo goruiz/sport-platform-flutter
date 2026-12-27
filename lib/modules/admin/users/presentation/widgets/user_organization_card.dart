@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_organization_browse.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 /// Una opción del primer paso de la pantalla de usuarios: una organización (o las cuentas del propietario) y cuántas cuentas
 /// tiene la pestaña abierta.

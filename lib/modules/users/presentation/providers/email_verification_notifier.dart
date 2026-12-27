@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_error.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/users/data/datasource/account_service.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_error.dart';
 
 /// Si el correo de la cuenta ya fue confirmado. Lo comparten el aviso del inicio y el enlace que llega por correo, por eso
 /// vive en GetIt y se reinicia al cerrar la sesión.

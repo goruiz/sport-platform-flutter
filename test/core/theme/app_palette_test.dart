@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// El color opaco que se ve cuando [color] (con su transparencia) se pinta sobre [background].
 Color _over(Color color, Color background) => Color.alphaBlend(color, background);

@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// El plan que rige a una organización ahora (`PlanTier` del backend): Gratis es la base y cada plan de pago la mejora.
 enum PlanTier {

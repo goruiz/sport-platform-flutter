@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_node.dart';
-import 'package:sport_platform/modules/admin/menus/presentation/providers/menus_notifier.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_delete.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_screen.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_node.dart';
+import 'package:de_rebote/modules/admin/menus/presentation/providers/menus_notifier.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_delete.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_screen.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 
 class MenusPage extends StatefulWidget {
   final MenuItemModel item;

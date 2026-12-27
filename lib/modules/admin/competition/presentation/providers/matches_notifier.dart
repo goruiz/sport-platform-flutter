@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/admin/competition/domain/competition_activity.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_lines.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_progress.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/providers/competition_store.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/admin/competition/domain/competition_activity.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_lines.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_progress.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/providers/competition_store.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
 
 /// Los filtros de la pantalla Partidos (búsqueda, evento y avance) y la página de cada sección de administrador.
 class MatchesNotifier extends ChangeNotifier {

@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Lo que se sabe del evento elegido en el selector, de un vistazo: cuándo se juega y en qué estado está.
 class SelectedEventInfo extends StatelessWidget {

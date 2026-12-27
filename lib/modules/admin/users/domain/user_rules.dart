@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/name_rules.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
+import 'package:de_rebote/core/utils/name_rules.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/assignable_role_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_section.dart';
 
 /// Los límites de lo que se escribe en el formulario (los `@Size` del backend) y de la lista.
 class UserLimits {

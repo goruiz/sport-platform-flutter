@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
 
 /// Lo que muestra la lista de organizaciones: todas, las de un plan, o las que tienen un plan de pago por seguir.
 enum SubscriptionFilter {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/disputes/data/models/admin_dispute_model.dart';
+import 'package:de_rebote/modules/admin/disputes/data/models/admin_dispute_model.dart';
 
 void main() {
   test(

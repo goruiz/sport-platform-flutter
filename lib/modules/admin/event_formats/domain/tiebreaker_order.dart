@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
 
 /// Las reglas de la lista de desempates por prioridad. Ninguna modifica la lista que recibe: devuelven una nueva.
 

@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/billing/data/models/organization_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/local_date_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_kind.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_state.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/organization_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/local_date_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_kind.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_state.dart';
 
 /// Desde estos días restantes (o menos) un plan de pago que termina se marca para seguimiento.
 const int expiringSoonDays = 7;

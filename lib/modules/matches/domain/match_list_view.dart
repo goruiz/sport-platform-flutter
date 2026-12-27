@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_day_groups.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_day_groups.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
 
 /// Qué partidos muestra la lista de Partidos: los que vienen, los que ya tienen resultado o todos.
 enum MatchListFilter { upcoming, results, all }

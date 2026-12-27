@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
 
 /// Un texto traducible: la clave y los valores de sus `{}`. La UI lo resuelve con `tr(args: …)`, así
 /// la lógica sigue sin depender del idioma ni de Flutter.

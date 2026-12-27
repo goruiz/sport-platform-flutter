@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Pregunta «¿seguro?» antes de una acción. Devuelve true solo si la persona confirma.
 /// Con [destructive] (lo normal: eliminar, borrar) el botón de confirmar va en rojo; para acciones que

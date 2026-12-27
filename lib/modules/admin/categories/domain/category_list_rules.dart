@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/categories/data/models/category_model.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/categories/data/models/category_model.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Las categorías que coinciden con [query] (nombre y descripción, sin importar tildes ni mayúsculas), ordenadas por nombre.
 /// Siempre devuelve una lista nueva: ordenar no toca la original.

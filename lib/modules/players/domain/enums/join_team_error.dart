@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué el backend no dejó entrar al equipo con un código. Cada uno es el código estable que manda el backend
 /// y la app lo explica en el idioma del usuario (`join_team.errors.<código>`).

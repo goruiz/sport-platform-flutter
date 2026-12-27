@@ -1,7 +1,7 @@
-import 'package:sport_platform/modules/admin/competition/data/models/competition_data.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_progress.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_data.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_progress.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
 
 /// Un partido listo para dibujar: con los nombres resueltos, su avance y la organización de su evento.
 class MatchLine {

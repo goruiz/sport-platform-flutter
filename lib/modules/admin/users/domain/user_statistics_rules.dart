@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_statistics_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_statistics_model.dart';
 
 /// Las cifras de un jugador, en el orden en que se muestran.
 enum UserStatisticKey {

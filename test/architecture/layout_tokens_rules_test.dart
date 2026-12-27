@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// Un espacio, una esquina o un estilo de texto que ya tiene su token (`core/theme`) se pide por su nombre, no escribiendo
 /// el número: así cambiar el diseño es cambiar un solo valor. Solo se vigilan los números que coinciden con un token; los

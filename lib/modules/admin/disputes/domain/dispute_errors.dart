@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 enum DisputeErrorCode {
   noteRequired('NOTE_REQUIRED', LocaleKeys.admin_disputes_validation_note_required),

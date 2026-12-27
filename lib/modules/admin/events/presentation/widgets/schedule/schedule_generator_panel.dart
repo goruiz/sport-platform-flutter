@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 /// El calendario automático de un evento: configura los días y horas de juego y genera (o regenera) los partidos. **Contrato
 /// fijo** (lo usan la pestaña «Partidos» y la de «Campeonato»): quien lo implementa reemplaza el cuerpo de este archivo y

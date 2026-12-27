@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
 
 import '../../support/builders.dart';
 

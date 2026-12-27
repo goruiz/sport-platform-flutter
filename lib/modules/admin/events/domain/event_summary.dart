@@ -1,9 +1,9 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_list_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_status_rules.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_list_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_status_rules.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 /// Un partido del resumen que se comparte, ya con los nombres de sus equipos.
 class EventSummaryMatch {

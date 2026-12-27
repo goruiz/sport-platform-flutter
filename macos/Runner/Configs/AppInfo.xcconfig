@@ -8,7 +8,7 @@
 PRODUCT_NAME = De Rebote
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = com.plataformadeportiva.app
+PRODUCT_BUNDLE_IDENTIFIER = app.derebote
 
 // The copyright displayed in application information
 PRODUCT_COPYRIGHT = Copyright © 2026 De Rebote. All rights reserved.

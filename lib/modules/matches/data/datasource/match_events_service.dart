@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
 
 /// La cronología de un partido. El jugador solo la lee; quien registra los goles y las tarjetas es el organizador, desde
 /// el panel o desde el modo administrador de la app.

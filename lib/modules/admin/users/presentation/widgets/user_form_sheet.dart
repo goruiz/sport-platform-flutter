@@ -1,22 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/utils/name_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/assignable_role_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_rules.dart';
-import 'package:sport_platform/modules/admin/users/presentation/providers/users_notifier.dart';
-import 'package:sport_platform/shared/widgets/person_name_input.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/name_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/assignable_role_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_rules.dart';
+import 'package:de_rebote/modules/admin/users/presentation/providers/users_notifier.dart';
+import 'package:de_rebote/shared/widgets/person_name_input.dart';
 
 /// Los nombres de los campos tal como los reporta el backend en un 400, para ponerle el motivo bajo el campo correcto.
 class _UserField {

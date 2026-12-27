@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/crest_tone.dart';
-import 'package:sport_platform/shared/widgets/logo_image.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/crest_tone.dart';
+import 'package:de_rebote/shared/widgets/logo_image.dart';
 
 /// Un círculo con la imagen de una persona (su foto) y, si no la hay, sus iniciales sobre un color que siempre es el mismo
 /// para ese nombre. Los equipos usan `TeamCrest` (cuadrado redondeado); las personas, este círculo.

@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
 
 /// Los listados que se arman con las estadísticas de los jugadores de un evento.
 enum LeaderboardKind {

@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_error_code.dart';
-import 'package:sport_platform/modules/admin/teams/domain/team_status.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_error_code.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_status.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Un jugador de la plantilla de un equipo, listo para dibujar: lo que decide la fila ya viene calculado.
 class RosterRow {

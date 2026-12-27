@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_court_model.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_court_model.dart';
 
 final RegExp _digitsOrText = RegExp(r'\d+|\D+');
 

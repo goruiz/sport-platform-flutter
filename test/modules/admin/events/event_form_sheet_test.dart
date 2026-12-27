@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_format_option.dart';
-import 'package:sport_platform/modules/admin/events/presentation/widgets/event_form_sheet.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_format_option.dart';
+import 'package:de_rebote/modules/admin/events/presentation/widgets/event_form_sheet.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
 
 import '../../../support/real_translations.dart';
 

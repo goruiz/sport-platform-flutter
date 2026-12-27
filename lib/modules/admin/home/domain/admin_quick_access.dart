@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/modules/module_urls.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/module_urls.dart';
 
 /// Las pantallas que la barra inferior del administrador abre de un toque, en este orden: lo que más se gestiona día a día.
 /// Cambiar qué va en la barra es cambiar esta lista.

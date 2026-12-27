@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/widgets/plan_notice_banner.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 /// El marco de toda pantalla de gestión a la que se llega desde el menú: su título con el botón de volver y, debajo, el
 /// cuerpo. [floatingAction] es el «+» de crear, [headerAction] lo que va a la derecha del título. Entre los dos va el aviso

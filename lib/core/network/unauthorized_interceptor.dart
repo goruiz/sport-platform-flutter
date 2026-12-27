@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/auth_token_interceptor.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/auth_token_interceptor.dart';
 
 /// Detecta que el backend rechazó el token de la sesión (401) y avisa para cerrarla.
 ///

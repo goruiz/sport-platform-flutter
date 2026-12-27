@@ -1,9 +1,9 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_action.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/phase_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_action.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/phase_status.dart';
 
 /// Dónde está el campeonato de un evento: sus etapas, las tablas de puntos, las rondas con sus
 /// cruces y qué sigue. Todo lo calcula el backend a partir del formato del evento y sus partidos;

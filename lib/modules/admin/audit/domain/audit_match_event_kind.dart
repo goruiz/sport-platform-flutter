@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// El tipo de evento de partido con que una línea `MATCH_EVENT` precisa lo que cambió (su `kind`).
 enum AuditMatchEventKind {

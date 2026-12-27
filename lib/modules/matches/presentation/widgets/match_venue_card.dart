@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/matches/presentation/providers/match_venue_notifier.dart';
-import 'package:sport_platform/shared/widgets/location_map.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/matches/presentation/providers/match_venue_notifier.dart';
+import 'package:de_rebote/shared/widgets/location_map.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
 
 /// «El lugar»: el mapa del complejo, su nombre con la cancha y el horario de la cancha ese día. Lo que no se pudo leer (el
 /// mapa de un complejo sin ubicación, el horario) simplemente no sale.

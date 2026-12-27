@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// El género que una categoría exige (`CategoryGender` del backend). [any] es «sin condición»: también es lo que se envía
 /// para quitar una regla, porque el update del backend ignora los `null`.

@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/teams/data/models/team_join_code_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/teams/data/models/team_join_code_model.dart';
 
 /// El código de un equipo. Solo lo lee o cambia un administrador (o quien creó el equipo) y el backend nunca lo incluye en el
 /// propio equipo: por eso tiene sus propios endpoints.

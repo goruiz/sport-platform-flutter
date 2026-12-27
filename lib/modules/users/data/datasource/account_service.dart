@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_capability.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_capability.dart';
 
 /// Lo que la persona hace con su propia cuenta: contraseña, correo y eliminarla. Los rechazos del backend llegan como
 /// excepción de la petición; `AccountError.fromException` dice cuál fue.

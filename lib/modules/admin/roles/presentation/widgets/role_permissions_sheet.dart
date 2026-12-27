@@ -1,24 +1,24 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/permission_model.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/role_model.dart';
-import 'package:sport_platform/modules/admin/roles/domain/permission_rules.dart';
-import 'package:sport_platform/modules/admin/roles/domain/role_limits.dart';
-import 'package:sport_platform/modules/admin/roles/presentation/providers/roles_notifier.dart';
-import 'package:sport_platform/modules/admin/roles/presentation/widgets/permission_tile.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/sheet_handle.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/permission_model.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/role_model.dart';
+import 'package:de_rebote/modules/admin/roles/domain/permission_rules.dart';
+import 'package:de_rebote/modules/admin/roles/domain/role_limits.dart';
+import 'package:de_rebote/modules/admin/roles/presentation/providers/roles_notifier.dart';
+import 'package:de_rebote/modules/admin/roles/presentation/widgets/permission_tile.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/sheet_handle.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Los permisos de un rol: el propietario escribe lo que el rol puede hacer, renombra los que ya hay y quita los que no
 /// aplican. La lista vive en [RolesNotifier] (la pantalla necesita la cuenta de cada rol), así que la hoja le pide cada

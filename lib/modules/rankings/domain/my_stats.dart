@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
 
 /// Lo que hizo el propio jugador en el evento (goles, asistencias, tarjetas y faltas), o null si aún no tiene nada
 /// registrado ahí: el backend solo suma a quien tiene eventos de partido.

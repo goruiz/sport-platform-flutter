@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/team_report_line.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/users_report.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/team_report_line.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/users_report.dart';
 
 /// Los reportes de equipos y de usuarios. Los suma el backend (un reporte de todos los equipos no puede leer todos los
 /// partidos en el teléfono) y ya los limita a lo que quien llama puede ver: un administrador solo recibe lo de su organización.

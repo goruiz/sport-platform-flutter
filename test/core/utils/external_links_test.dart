@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/utils/external_links.dart';
+import 'package:de_rebote/core/utils/external_links.dart';
 
 void main() {
   group('ExternalLinks.calendarEvent', () {

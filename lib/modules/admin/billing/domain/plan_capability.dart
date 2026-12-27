@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Lo que un plan incluye o deja fuera (`PlanCapability` del backend): se marca o no, a diferencia de un límite, que lleva un
 /// número.

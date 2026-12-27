@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/authorized_image.dart';
+import 'package:de_rebote/core/network/authorized_image.dart';
 
 void main() {
   const apiBaseUrl = 'http://localhost:8080/api';

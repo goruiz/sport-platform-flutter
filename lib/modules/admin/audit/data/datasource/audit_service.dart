@@ -1,10 +1,10 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
 
 /// La auditoría (`GET /audit`), paginada por el servidor. El backend decide qué ve quien pregunta (el propietario todas las
 /// organizaciones, un administrador la suya): nada aquí filtra por organización.

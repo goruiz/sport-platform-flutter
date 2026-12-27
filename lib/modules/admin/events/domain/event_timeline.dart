@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Un texto traducido con sus argumentos: la clave y lo que rellena sus `{}`.
 class TimelineText {

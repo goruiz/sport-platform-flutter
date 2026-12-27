@@ -2,27 +2,27 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/presentation/pages/league_detail_page.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/data/providers/events_explorer_notifier.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/event_card.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
-import 'package:sport_platform/shared/widgets/app_search_field.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/filter_chips.dart';
-import 'package:sport_platform/shared/widgets/header_icon_button.dart';
-import 'package:sport_platform/shared/widgets/scope_segmented.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/presentation/pages/league_detail_page.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/data/providers/events_explorer_notifier.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/event_card.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/teams/presentation/widgets/active_team_pill.dart';
+import 'package:de_rebote/shared/widgets/app_search_field.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/filter_chips.dart';
+import 'package:de_rebote/shared/widgets/header_icon_button.dart';
+import 'package:de_rebote/shared/widgets/scope_segmented.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Explorar los eventos: por defecto los del equipo activo del jugador (el que eligió en «Equipo»; con varios equipos se
 /// cambia desde aquí) o, a elección, todos los que ve (los de su organización y los públicos). Se busca por texto, se filtra

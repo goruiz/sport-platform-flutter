@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/services/locale_storage.dart';
+import 'package:de_rebote/core/services/locale_storage.dart';
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));

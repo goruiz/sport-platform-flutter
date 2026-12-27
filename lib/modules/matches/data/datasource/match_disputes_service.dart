@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/matches/data/models/match_dispute_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/matches/data/models/match_dispute_model.dart';
 
 /// Los avisos de problema con el resultado de un partido. Solo el dirigente de equipo los abre y los ve; los rechazos
 /// del backend llegan como excepción de la petición: el notifier los lee.

@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/permission_model.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/role_model.dart';
-import 'package:sport_platform/modules/admin/roles/domain/role_kind.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/permission_model.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/role_model.dart';
+import 'package:de_rebote/modules/admin/roles/domain/role_kind.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
 
 /// Qué clase de rol es. El del propietario lo dice él mismo (`platformOwner`); el de los administradores de clientes es el
 /// que tiene el id configurado. Los nombres son editables: nada se decide por nombre.

@@ -1,8 +1,8 @@
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/payment_method.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/payment_method.dart';
 
 /// Activa un plan de pago a mano: cuál, cuánto entró (0 en una cortesía), cómo se pagó y el último día del plan (un
 /// `LocalDate`, `yyyy-MM-dd`). El plan vuelve a Gratis solo al día siguiente.

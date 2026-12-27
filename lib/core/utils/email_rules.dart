@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 // Lo mínimo que se le pide a un correo antes de mandarlo: que no esté vacío y que parezca uno. Función pura: la usan el
 // inicio de sesión, la recuperación de la contraseña y la invitación de jugadores. El backend es quien lo valida de verdad.

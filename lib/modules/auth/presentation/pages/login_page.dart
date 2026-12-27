@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/modules/auth/data/datasource/login_service.dart';
-import 'package:sport_platform/modules/auth/domain/enums/login_failure.dart';
-import 'package:sport_platform/modules/auth/presentation/pages/register_page.dart';
-import 'package:sport_platform/modules/auth/presentation/pages/password_recovery_page.dart';
-import 'package:sport_platform/modules/auth/presentation/widgets/auth_logo.dart';
-import 'package:sport_platform/modules/auth/presentation/widgets/login_body.dart';
-import 'package:sport_platform/core/routes/app_pages.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/auth_panel_layout.dart';
+import 'package:de_rebote/modules/auth/data/datasource/login_service.dart';
+import 'package:de_rebote/modules/auth/domain/enums/login_failure.dart';
+import 'package:de_rebote/modules/auth/presentation/pages/register_page.dart';
+import 'package:de_rebote/modules/auth/presentation/pages/password_recovery_page.dart';
+import 'package:de_rebote/modules/auth/presentation/widgets/auth_logo.dart';
+import 'package:de_rebote/modules/auth/presentation/widgets/login_body.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/auth_panel_layout.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

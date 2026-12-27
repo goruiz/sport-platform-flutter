@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/admin/billing/data/providers/plan_access_notifier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/admin/billing/data/providers/plan_access_notifier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
 
 /// Pide leer el plan otra vez después de un cambio que puede mover lo que está bloqueado (crear o borrar un evento, un
 /// complejo o un administrador), para que el aviso de arriba se ponga al día sin salir de la pantalla. No hace nada si la app

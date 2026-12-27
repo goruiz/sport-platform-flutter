@@ -1,8 +1,8 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/court_availability_models.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/court_availability_models.dart';
 
 /// Lo que lee la agenda de una cancha: sus horas libres y ocupadas de un día. Los partidos programados se leen con el
 /// `MatchesService` de los partidos (`getByCourt`), que es el mismo endpoint.

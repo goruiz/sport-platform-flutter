@@ -1,19 +1,19 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/reports/domain/team_report.dart';
-import 'package:sport_platform/modules/reports/presentation/providers/reports_notifier.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_balance_card.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_discipline_card.dart';
-import 'package:sport_platform/modules/reports/presentation/widgets/team_goals_row.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/section_header.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/reports/domain/team_report.dart';
+import 'package:de_rebote/modules/reports/presentation/providers/reports_notifier.dart';
+import 'package:de_rebote/modules/reports/presentation/widgets/team_balance_card.dart';
+import 'package:de_rebote/modules/reports/presentation/widgets/team_discipline_card.dart';
+import 'package:de_rebote/modules/reports/presentation/widgets/team_goals_row.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/section_header.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Cómo le va al equipo activo, con los partidos que ya tienen resultado: su balance, sus goles, su racha y disciplina y
 /// cómo le fue en cada evento. Es lo que antes era la pantalla Reportes y ahora vive en «Rendimiento» de Equipo. No se

@@ -1,6 +1,6 @@
-import 'package:sport_platform/modules/admin/event_formats/domain/format_rule.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_structure.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_rule.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_structure.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/tiebreaker_criterion.dart';
 
 /// Las reglas de un formato tal como las guarda el backend: las que su estructura no usa están en `null` (también todas las de
 /// un formato anterior a las reglas).

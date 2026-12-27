@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
-import 'package:sport_platform/modules/matches/data/datasource/match_attendance_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_attendance_rules.dart';
-import 'package:sport_platform/modules/matches/presentation/providers/match_attendance_notifier.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/matches/data/datasource/match_attendance_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_attendance_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_attendance_rules.dart';
+import 'package:de_rebote/modules/matches/presentation/providers/match_attendance_notifier.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 import '../../support/builders.dart';
 

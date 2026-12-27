@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué una persona no cumple lo que pide la categoría de un equipo (género y edad). Cada uno es el código estable que
 /// manda el backend (`CategoryEligibilityError`) y la app lo explica en el idioma del usuario.

@@ -1,11 +1,11 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/domain/enums/match_event_type.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
 
 /// Los límites del formulario de «Eventos del partido».
 class MatchEventLimits {

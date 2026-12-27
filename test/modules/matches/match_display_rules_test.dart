@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/matches/data/models/match_event_model.dart';
-import 'package:sport_platform/modules/matches/domain/enums/match_event_type.dart';
-import 'package:sport_platform/modules/matches/domain/match_display_rules.dart';
-import 'package:sport_platform/modules/matches/domain/match_rules.dart';
-import 'package:sport_platform/shared/enums/match_result.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/matches/data/models/match_event_model.dart';
+import 'package:de_rebote/modules/matches/domain/enums/match_event_type.dart';
+import 'package:de_rebote/modules/matches/domain/match_display_rules.dart';
+import 'package:de_rebote/modules/matches/domain/match_rules.dart';
+import 'package:de_rebote/shared/enums/match_result.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 import '../../support/builders.dart';
 

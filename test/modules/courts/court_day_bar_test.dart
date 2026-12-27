@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/domain/court_day_bar.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/domain/court_day_bar.dart';
 
 CourtBusySlot _busy(int fromHour, int fromMinute, int toHour, int toMinute) => CourtBusySlot(
       startsAt: DateTime(2026, 11, 28, fromHour, fromMinute),

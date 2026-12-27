@@ -1,13 +1,13 @@
-import 'package:sport_platform/modules/admin/events/data/models/event_holiday_model.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_match_group.dart';
-import 'package:sport_platform/modules/admin/events/domain/holiday_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_group_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_row_action.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_status_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/match_timing_rules.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/shared/enums/match_status.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_holiday_model.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_match_group.dart';
+import 'package:de_rebote/modules/admin/events/domain/holiday_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_group_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_row_action.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_status_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/match_timing_rules.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/shared/enums/match_status.dart';
 
 const _venueSeparator = ' · ';
 

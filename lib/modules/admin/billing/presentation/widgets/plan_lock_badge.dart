@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// La etiqueta de algo que el plan de la organización ya no cubre («Fuera de tu plan»). [hint] explica por qué, con las
 /// palabras de lo que es (un administrador, un evento, un complejo, un equipo); se lee como ayuda de la etiqueta.

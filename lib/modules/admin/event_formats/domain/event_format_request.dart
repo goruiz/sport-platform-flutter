@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/event_formats/domain/format_rules.dart';
-import 'package:sport_platform/modules/admin/event_formats/domain/format_structure.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_rules.dart';
+import 'package:de_rebote/modules/admin/event_formats/domain/format_structure.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size`): si uno cambia, cambia el otro.
 class EventFormatLimits {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
 
 /// Lo que se ve de un atajo, ya con su nombre, su icono y lo que hace al tocarlo (el Inicio lo arma a partir de un
 /// `HomeShortcut`). Lo comparten los cuadritos y la hoja «Más».

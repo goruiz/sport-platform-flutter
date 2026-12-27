@@ -2,15 +2,15 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/audit/data/datasource/audit_service.dart';
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/audit/data/datasource/audit_service.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
 
 /// Un administrador entre los que el propietario puede elegir para leer solo su auditoría.
 typedef AuditAdministrator = ({String id, String name});

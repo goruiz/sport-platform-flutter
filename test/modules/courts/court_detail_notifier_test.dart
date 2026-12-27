@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/presentation/providers/court_detail_notifier.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/modules/courts/data/datasource/court_availability_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/presentation/providers/court_detail_notifier.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 import '../../support/builders.dart';
 

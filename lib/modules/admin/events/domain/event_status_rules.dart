@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 /// El estado que dicen las fechas de un evento: antes del inicio está por iniciar, hasta su último día activo y después
 /// finalizado. Null mientras falte una fecha. Un evento cancelado nunca sale de aquí: solo un administrador lo cancela.

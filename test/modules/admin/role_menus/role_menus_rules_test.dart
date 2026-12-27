@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_role_models.dart';
-import 'package:sport_platform/modules/admin/role_menus/domain/menu_row.dart';
-import 'package:sport_platform/modules/admin/role_menus/domain/role_menus_rules.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_role_models.dart';
+import 'package:de_rebote/modules/admin/role_menus/domain/menu_row.dart';
+import 'package:de_rebote/modules/admin/role_menus/domain/role_menus_rules.dart';
 
 void main() {
   const owner = MenuRoleOption(id: 'owner', name: 'Owner', platformOwner: true);

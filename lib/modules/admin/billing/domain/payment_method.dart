@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Cómo se hizo un pago ya registrado (`PaymentProviderType` del backend). Los dos últimos solo existen en pagos guardados
 /// cuando el cobro en línea aún no se había quitado.

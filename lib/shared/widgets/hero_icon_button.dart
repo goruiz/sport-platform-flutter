@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/shared/widgets/brand_header.dart';
-import 'package:sport_platform/shared/widgets/tap_area.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/shared/widgets/brand_header.dart';
+import 'package:de_rebote/shared/widgets/tap_area.dart';
 
 /// Un botón de icono sobre una cabecera verde: un cuadro con el velo claro de la cabecera. Con [badgeCount] mayor que 0
 /// lleva el contador rojo de lo que está pendiente. Su zona táctil mide al menos 48 px.

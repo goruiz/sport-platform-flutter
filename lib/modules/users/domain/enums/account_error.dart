@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué el backend no dejó cambiar la contraseña, confirmar el correo o eliminar la cuenta. Cada uno es el código
 /// estable que manda el backend, y la app lo explica en el idioma del usuario (`account.errors.<código>`).

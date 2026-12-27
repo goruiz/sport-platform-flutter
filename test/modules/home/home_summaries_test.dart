@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/event_types/leagues/data/models/standing_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/event_progress.dart';
-import 'package:sport_platform/modules/home/domain/home_summaries.dart';
+import 'package:de_rebote/modules/events/event_types/leagues/data/models/standing_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/event_progress.dart';
+import 'package:de_rebote/modules/home/domain/home_summaries.dart';
 
 import '../../support/builders.dart';
 

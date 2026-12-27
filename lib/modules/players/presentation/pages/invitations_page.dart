@@ -1,17 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/players/data/models/team_invitation_model.dart';
-import 'package:sport_platform/shared/enums/category_eligibility_issue.dart';
-import 'package:sport_platform/modules/players/presentation/utils/category_refusal.dart';
-import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
-import 'package:sport_platform/modules/players/presentation/widgets/invitation_tile.dart';
-import 'package:sport_platform/shared/mixins/snack_mixin.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/players/data/models/team_invitation_model.dart';
+import 'package:de_rebote/shared/enums/category_eligibility_issue.dart';
+import 'package:de_rebote/modules/players/presentation/utils/category_refusal.dart';
+import 'package:de_rebote/modules/players/presentation/providers/invitations_notifier.dart';
+import 'package:de_rebote/modules/players/presentation/widgets/invitation_tile.dart';
+import 'package:de_rebote/shared/mixins/snack_mixin.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
 
 /// La bandeja de invitaciones a equipos: se aceptan o se rechazan desde aquí.
 class InvitationsPage extends StatefulWidget {

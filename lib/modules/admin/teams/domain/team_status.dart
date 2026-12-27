@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 
 /// Los estados que el backend acepta para un equipo (`TeamStatus`). La columna es texto libre: lo que escribió otro cliente y
 /// no está aquí se muestra tal cual ([parse] devuelve null).

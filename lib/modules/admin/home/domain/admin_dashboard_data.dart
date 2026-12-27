@@ -1,12 +1,12 @@
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/holidays/data/models/holiday_model.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_court_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_event.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/holidays/data/models/holiday_model.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_court_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_event.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Recursos usados por el panel. Eventos, equipos y partidos son esenciales; los demás adornan el resumen.
 class AdminDashboardData {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Lo que separa a dos equipos con los mismos puntos (`TiebreakerCriterion` del backend). Un formato los lista por prioridad.
 enum TiebreakerCriterion {

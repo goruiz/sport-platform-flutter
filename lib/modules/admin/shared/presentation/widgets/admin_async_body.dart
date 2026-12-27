@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Los cuatro estados de una lista de gestión: cargando (bloques grises), falló (con «Reintentar»), vacía (qué pasa y qué
 /// hacer) y con datos ([child]). Una pantalla vacía siempre dice por qué y qué hacer.

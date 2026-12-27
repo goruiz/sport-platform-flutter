@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Un complejo con sus canchas dentro, de un vistazo: el encabezado dice cuál es y dónde queda (y, si se toca, abre el
 /// complejo con su mapa) y debajo va cada cancha, que se toca para abrirla. Sin [onTapHeader] el encabezado solo rotula (es

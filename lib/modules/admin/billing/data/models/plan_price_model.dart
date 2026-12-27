@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
 
 /// Lo que cuesta un plazo largo entero de un plan de pago (en centavos) y cuántos meses cubre.
 class TermPriceModel {

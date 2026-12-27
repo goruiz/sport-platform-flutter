@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Por qué el backend no dejó aceptar, rechazar o usar una invitación (`TeamInvitationError`). Llega como
 /// el `message` de la respuesta de error, para que cada app lo explique en su idioma.

@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/network/api_error_codes.dart';
+import 'package:de_rebote/core/network/api_error_codes.dart';
 
 /// Por qué el backend rechazó una acción de gestión, ya separado en lo que cada pantalla necesita para explicarlo:
 ///

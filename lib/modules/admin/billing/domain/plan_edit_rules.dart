@@ -1,10 +1,10 @@
-import 'package:sport_platform/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
 
 /// Con lo que arranca el formulario cuando el plan aún no tiene precio.
 const int defaultPlanPeriodDays = 30;

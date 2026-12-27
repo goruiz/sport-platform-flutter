@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
 
 /// Los servicios gratuitos del selector de ubicación y por dónde abre el mapa. Las teselas salen de `AppConfig` (las mismas
 /// del mapa de los jugadores); aquí están el buscador de direcciones y los valores propios del selector.

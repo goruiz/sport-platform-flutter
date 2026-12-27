@@ -1,19 +1,19 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/rankings/data/datasource/player_stats_service.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/rankings/domain/leaderboards.dart';
-import 'package:sport_platform/modules/rankings/presentation/widgets/leader_row.dart';
-import 'package:sport_platform/modules/rankings/presentation/widgets/leaders_podium.dart';
-import 'package:sport_platform/modules/rankings/presentation/widgets/my_rank_card.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/filter_chips.dart';
-import 'package:sport_platform/shared/widgets/scope_segmented.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/rankings/data/datasource/player_stats_service.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/domain/leaderboards.dart';
+import 'package:de_rebote/modules/rankings/presentation/widgets/leader_row.dart';
+import 'package:de_rebote/modules/rankings/presentation/widgets/leaders_podium.dart';
+import 'package:de_rebote/modules/rankings/presentation/widgets/my_rank_card.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/filter_chips.dart';
+import 'package:de_rebote/shared/widgets/scope_segmented.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Los líderes de un torneo: goleadores, asistentes y tarjetas, en un podio con los tres primeros y una lista con el resto.
 /// Quien tiene equipo alterna entre todo el torneo y solo sus compañeros, y en «Todo el torneo» se ve en qué puesto está.

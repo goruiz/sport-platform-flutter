@@ -1,19 +1,19 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/modules/module_urls.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_menu_sections.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_role_label.dart';
-import 'package:sport_platform/shared/widgets/brand_header.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/module_urls.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_menu_sections.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_role_label.dart';
+import 'package:de_rebote/shared/widgets/brand_header.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// El menú lateral del administrador: quién es, las pantallas que el backend le da agrupadas como en el panel web y, fijo
 /// abajo, lo que es de su cuenta (idioma, contraseña y cerrar sesión). Solo dibuja y avisa: quien lo usa cierra el menú y

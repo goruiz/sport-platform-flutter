@@ -1,15 +1,15 @@
-import 'package:sport_platform/modules/admin/billing/data/models/organization_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/plan_price_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
-import 'package:sport_platform/modules/admin/billing/domain/local_date_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/money_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/payment_method.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_edit_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/term_price_rules.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/organization_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_price_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/domain/local_date_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/payment_method.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_edit_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/term_price_rules.dart';
 
 /// Lo que ofrecen los atajos de fecha, en orden: el período habitual (`null`) y cada plazo largo.
 final List<BillingTerm?> paymentShortcutTerms = [null, ...BillingTerm.values];

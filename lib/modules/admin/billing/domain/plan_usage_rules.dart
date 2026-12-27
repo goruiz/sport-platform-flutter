@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/billing/data/models/my_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/my_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
 
 /// Un límite del plan junto a lo que la organización usa de él.
 class PlanUsageLine {

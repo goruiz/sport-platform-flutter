@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
 
 /// Lo que ve el propietario de la plataforma: todo junto, y el panel lo separa por administrador (organización) con el
 /// `organizationId` de cada registro. Un registro sin organización es del propietario. Un administrador de organización ya

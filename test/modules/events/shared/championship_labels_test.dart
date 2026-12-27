@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/championship_labels.dart';
 
 TieModel _tie(MatchStage stage) => TieModel(tieNumber: 1, stage: stage);
 

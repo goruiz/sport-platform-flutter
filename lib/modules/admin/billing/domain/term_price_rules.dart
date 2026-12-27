@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/billing/data/models/plan_price_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_term.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/plan_price_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
 
 /// Lo que cuesta un plazo entero, en centavos: el precio que el propietario le fijó o, si no tiene, el precio habitual por
 /// los meses del plazo (sin descuento).

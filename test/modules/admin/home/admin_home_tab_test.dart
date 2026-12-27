@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/theme/app_theme.dart';
-import 'package:sport_platform/core/theme/theme_preference_notifier.dart';
-import 'package:sport_platform/modules/admin/home/data/admin_dashboard_service.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_dashboard_data.dart';
-import 'package:sport_platform/modules/admin/home/presentation/pages/admin_home_tab.dart';
-import 'package:sport_platform/shared/widgets/app_bottom_bar.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/theme/app_theme.dart';
+import 'package:de_rebote/core/theme/theme_preference_notifier.dart';
+import 'package:de_rebote/modules/admin/home/data/admin_dashboard_service.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_dashboard_data.dart';
+import 'package:de_rebote/modules/admin/home/presentation/pages/admin_home_tab.dart';
+import 'package:de_rebote/shared/widgets/app_bottom_bar.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
 
 import '../../../support/real_translations.dart';
 

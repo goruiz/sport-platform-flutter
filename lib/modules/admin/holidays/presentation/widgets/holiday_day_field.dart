@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
 
 /// Un campo que abre el selector de fechas y muestra el día elegido. Con [onClear] ofrece quitar el día (el fin del descanso es
 /// opcional). La pantalla es dueña del valor ([value]); el campo solo lo dibuja y avisa ([onChanged]).

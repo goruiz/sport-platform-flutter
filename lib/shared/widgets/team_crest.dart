@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/crest_tone.dart';
-import 'package:sport_platform/shared/widgets/initials_avatar.dart';
-import 'package:sport_platform/shared/widgets/logo_image.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/crest_tone.dart';
+import 'package:de_rebote/shared/widgets/initials_avatar.dart';
+import 'package:de_rebote/shared/widgets/logo_image.dart';
 
 /// El escudo de un equipo: un cuadrado redondeado con su logo o, si no tiene, sus iniciales sobre el color de su nombre
 /// (el mismo equipo siempre tiene el mismo color). Las personas van en un círculo (`InitialsAvatar`).

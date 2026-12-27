@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_filters.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_filters.dart';
 
 /// Si algo acota la lista (un filtro o la búsqueda), para ofrecer limpiarlo y redactar bien el «no hay resultados».
 bool hasActiveAuditFilters(AuditFilters filters, String search) => search.trim().isNotEmpty || filters.isActive;

@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/teams/domain/team_status.dart';
+import 'package:de_rebote/modules/admin/teams/domain/team_status.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size`): si uno cambia, cambia el otro.
 class TeamLimits {

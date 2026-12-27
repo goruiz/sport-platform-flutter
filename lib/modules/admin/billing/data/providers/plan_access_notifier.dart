@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/billing/data/datasource/billing_service.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/my_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_feature.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_state.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/billing/data/datasource/billing_service.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/my_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_state.dart';
 
 /// Qué incluye el plan de la organización de quien está en sesión y qué deja bloqueado, para que cada pantalla ofrezca solo lo
 /// que el plan permite y avise de lo que ya no cubre. Quien rechaza de verdad es el backend: esto solo evita ofrecer lo que

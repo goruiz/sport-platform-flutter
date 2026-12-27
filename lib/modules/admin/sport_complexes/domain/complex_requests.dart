@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
 
 /// El texto recortado, o null si queda vacío: al crear, lo que no se llena no se envía.
 String? _nullIfBlank(String text) {

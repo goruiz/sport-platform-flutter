@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/settings/domain/setting_key.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/settings/domain/setting_key.dart';
 
 /// Si la plataforma hace algo con una regla o solo se lo cuenta a los equipos. La pantalla lo dice en cada una.
 enum SettingEffect {

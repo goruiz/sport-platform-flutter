@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
 
 /// Un grupo del menú con las pantallas que contiene a cualquier profundidad; [group] es null para las pantallas sueltas
 /// que no están dentro de ningún grupo.

@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/teams/data/datasource/team_roster_service.dart';
-import 'package:sport_platform/modules/admin/teams/domain/roster_rules.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/teams/data/datasource/team_roster_service.dart';
+import 'package:de_rebote/modules/admin/teams/domain/roster_rules.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// En qué va la búsqueda de una persona por su correo.
 enum InviteLookupStatus {

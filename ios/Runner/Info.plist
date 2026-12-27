@@ -5,8 +5,8 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<!-- Custom URL scheme for invitation and password-reset links.
-	     Examples: sportplatform://register?inviteToken=<token>
-	               sportplatform://reset-password?token=<token>
+	     Examples: derebote://register?inviteToken=<token>
+	               derebote://reset-password?token=<token>
 	     For production, configure Universal Links (HTTPS + Associated Domains). -->
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -15,7 +15,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>sportplatform</string>
+				<string>derebote</string>
 			</array>
 		</dict>
 	</array>
@@ -30,7 +30,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>sport_platform</string>
+	<string>De Rebote</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

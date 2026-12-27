@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/users/data/datasource/account_service.dart';
-import 'package:sport_platform/modules/users/domain/enums/account_capability.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/users/data/datasource/account_service.dart';
+import 'package:de_rebote/modules/users/domain/enums/account_capability.dart';
 
 /// Lo extra que el rol de la cuenta le permite hacer (ver [AccountCapability]). Lo comparten todas las pantallas que
 /// ofrecen una acción así, por eso vive en GetIt: se lee una vez por sesión y se reinicia al cerrarla.

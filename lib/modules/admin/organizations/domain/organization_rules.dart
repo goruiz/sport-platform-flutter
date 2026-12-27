@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/organizations/data/models/organization_model.dart';
-import 'package:sport_platform/modules/admin/organizations/domain/organization_status.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/organizations/data/models/organization_model.dart';
+import 'package:de_rebote/modules/admin/organizations/domain/organization_status.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
 
 /// Los límites de lo que se escribe, repetidos del backend (`@Size`): si uno cambia, cambia el otro.
 class OrganizationLimits {

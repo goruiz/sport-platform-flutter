@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/events/data/models/event_holiday_model.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_holiday_model.dart';
 
 /// Qué días cubre un feriado. Debe coincidir con `HolidaysEntity` del backend, que es quien omite los feriados al generar el
 /// calendario: uno que se repite cada año cubre sus días en todos los años, y un 29 de febrero cae el 28 en los años sin 29.

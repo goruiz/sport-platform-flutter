@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/organization_subscription_model.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_expiry_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_filter.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/organization_subscription_model.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_expiry_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_filter.dart';
 
 /// Una organización lista para dibujar: su suscripción y dónde está frente a su fecha de fin.
 class SubscriptionRow {

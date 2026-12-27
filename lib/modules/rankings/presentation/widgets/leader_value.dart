@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_colors.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/rankings/data/models/player_stats_model.dart';
-import 'package:sport_platform/modules/rankings/domain/leaderboards.dart';
-import 'package:sport_platform/shared/widgets/card_glyph.dart';
+import 'package:de_rebote/core/theme/app_colors.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/rankings/data/models/player_stats_model.dart';
+import 'package:de_rebote/modules/rankings/domain/leaderboards.dart';
+import 'package:de_rebote/shared/widgets/card_glyph.dart';
 
 /// Lo que cuenta un jugador en el listado: el número de goles o asistencias, o sus tarjetas dibujadas con su cuenta.
 class LeaderValue extends StatelessWidget {

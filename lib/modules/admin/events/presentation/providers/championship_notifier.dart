@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_section.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/championship_service.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_section.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/championship_service.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
 
 /// El estado de la pestaña «Campeonato» de un evento: el campeonato que dice el backend, la vista elegida y las acciones. Cada
 /// acción responde con el campeonato completo y este lo reemplaza sin volver a leerlo. Se crea en el `State` del panel.

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 mixin SnackMixin<T extends StatefulWidget> on State<T> {
   void showSnack(

@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/billing/data/models/billing_json.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_tier.dart';
-import 'package:sport_platform/modules/admin/billing/domain/subscription_state.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/billing/data/models/billing_json.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
+import 'package:de_rebote/modules/admin/billing/domain/subscription_state.dart';
 
 /// Una fila del resumen del propietario (`GET /billing/organizations`): el plan de una organización y hasta cuándo lo tiene.
 /// Las fechas son `LocalDateTime` sin zona, guardadas como texto (ver `getLastCoveredDay`).

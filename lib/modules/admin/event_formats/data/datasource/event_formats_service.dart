@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/event_formats/data/models/event_format_model.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/event_formats/data/models/event_format_model.dart';
 
 /// El CRUD del catálogo de formatos de evento. Cada administrador recibe los de la plataforma y los suyos; editar o borrar uno
 /// de la plataforma es un 403 para quien no es el propietario. El backend rechaza con un 400 `IN_USE` borrar uno que un evento usa.

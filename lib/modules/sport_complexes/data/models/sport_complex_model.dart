@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un complejo deportivo: dónde queda y, si el organizador la marcó, su ubicación exacta en el mapa.
 class SportComplexModel {

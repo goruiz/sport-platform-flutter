@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/event_service.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/event_service.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
 
 class EventsNotifier extends ChangeNotifier {
   final EventService _service;

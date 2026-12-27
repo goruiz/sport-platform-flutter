@@ -1,13 +1,13 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/events/domain/admin_text.dart';
-import 'package:sport_platform/modules/admin/events/domain/championship_section.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_action.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/phase_status.dart';
-import 'package:sport_platform/modules/admin/events/domain/group_letter.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/events/domain/admin_text.dart';
+import 'package:de_rebote/modules/admin/events/domain/championship_section.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_action.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/phase_status.dart';
+import 'package:de_rebote/modules/admin/events/domain/group_letter.dart';
 
 /// Lo que la tarjeta del «siguiente paso» muestra y permite.
 class NextStepView {

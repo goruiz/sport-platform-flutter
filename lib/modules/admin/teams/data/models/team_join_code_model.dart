@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/teams/domain/join_code_rules.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/teams/domain/join_code_rules.dart';
 
 /// El código con que un equipo deja entrar a sus jugadores desde la app sin esperar una invitación. [joinCode] es null
 /// mientras el equipo no admite códigos.

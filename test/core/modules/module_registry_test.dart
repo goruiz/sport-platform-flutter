@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/modules/module_registry.dart';
-import 'package:sport_platform/core/modules/modules_setup.dart';
-import 'package:sport_platform/core/modules/placeholder_tab.dart';
-import 'package:sport_platform/core/models/user_entity.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/modules/admin/users/presentation/pages/admin_users_page.dart';
-import 'package:sport_platform/modules/admin/organizations/presentation/pages/organizations_page.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/modules/module_registry.dart';
+import 'package:de_rebote/core/modules/modules_setup.dart';
+import 'package:de_rebote/core/modules/placeholder_tab.dart';
+import 'package:de_rebote/core/models/user_entity.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/modules/admin/users/presentation/pages/admin_users_page.dart';
+import 'package:de_rebote/modules/admin/organizations/presentation/pages/organizations_page.dart';
 
 void main() {
   setUp(() async {

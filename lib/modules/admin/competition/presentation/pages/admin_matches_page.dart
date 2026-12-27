@@ -1,25 +1,25 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/competition/data/datasource/competition_data_service.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_lines.dart';
-import 'package:sport_platform/modules/admin/competition/domain/match_progress.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/providers/competition_store.dart';
-import 'package:sport_platform/modules/admin/competition/presentation/providers/matches_notifier.dart';
-import 'package:sport_platform/modules/admin/shared/domain/organization_groups.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_async_body.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_organization_header.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_row_card.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_screen.dart';
-import 'package:sport_platform/shared/widgets/app_search_field.dart';
-import 'package:sport_platform/shared/widgets/header_icon_button.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/competition_data_service.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_lines.dart';
+import 'package:de_rebote/modules/admin/competition/domain/match_progress.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/providers/competition_store.dart';
+import 'package:de_rebote/modules/admin/competition/presentation/providers/matches_notifier.dart';
+import 'package:de_rebote/modules/admin/shared/domain/organization_groups.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_organization_header.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_pagination_bar.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_row_card.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_screen.dart';
+import 'package:de_rebote/shared/widgets/app_search_field.dart';
+import 'package:de_rebote/shared/widgets/header_icon_button.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Read-only administrator match browser (`/matches`).
 class AdminMatchesPage extends StatefulWidget {

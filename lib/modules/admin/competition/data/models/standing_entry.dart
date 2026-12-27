@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Una línea de la tabla de posiciones de un evento (`GET /events/{id}/standings`). En una fase de grupos trae el grupo al
 /// que pertenece; en cualquier otra tabla, no.

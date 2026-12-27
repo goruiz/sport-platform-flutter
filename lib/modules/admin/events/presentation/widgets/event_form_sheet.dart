@@ -1,21 +1,21 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/modules/admin/billing/domain/advanced_format_rules.dart';
-import 'package:sport_platform/modules/admin/billing/domain/plan_capability.dart';
-import 'package:sport_platform/modules/admin/billing/presentation/plan_access_helpers.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_format_option.dart';
-import 'package:sport_platform/modules/admin/events/data/models/event_venue.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_error_code.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_form_rules.dart';
-import 'package:sport_platform/modules/admin/events/domain/event_status_rules.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_action.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
-import 'package:sport_platform/modules/events/shared/data/models/event_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_status.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/modules/admin/billing/domain/advanced_format_rules.dart';
+import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/plan_access_helpers.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_format_option.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_venue.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_error_code.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_form_rules.dart';
+import 'package:de_rebote/modules/admin/events/domain/event_status_rules.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_sheet.dart';
+import 'package:de_rebote/modules/events/shared/data/models/event_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_status.dart';
 
 class EventFormSheet extends StatefulWidget {
   final EventModel? event;

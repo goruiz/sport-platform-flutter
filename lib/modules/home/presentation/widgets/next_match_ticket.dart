@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/matches/data/datasource/match_attendance_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/presentation/providers/match_attendance_notifier.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/attendance_block.dart';
-import 'package:sport_platform/modules/matches/presentation/widgets/ticket_card.dart';
-import 'package:sport_platform/modules/players/data/datasource/players_service.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/matches/data/datasource/match_attendance_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/presentation/providers/match_attendance_notifier.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/attendance_block.dart';
+import 'package:de_rebote/modules/matches/presentation/widgets/ticket_card.dart';
+import 'package:de_rebote/modules/players/data/datasource/players_service.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 
 /// La entrada del próximo partido del Inicio, con el bloque «¿Vas al partido?» si el jugador juega en él. Lee la asistencia
 /// con el mismo `MatchAttendanceNotifier` del detalle del partido, así lo que se responde aquí se ve allá y al revés.

@@ -1,9 +1,9 @@
-import 'package:sport_platform/modules/admin/competition/data/datasource/competition_lists_service.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/competition_data.dart';
-import 'package:sport_platform/modules/admin/competition/data/models/team_registration.dart';
-import 'package:sport_platform/modules/admin/shared/data/organization_names_service.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/teams/data/models/team_model.dart';
+import 'package:de_rebote/modules/admin/competition/data/datasource/competition_lists_service.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/competition_data.dart';
+import 'package:de_rebote/modules/admin/competition/data/models/team_registration.dart';
+import 'package:de_rebote/modules/admin/shared/data/organization_names_service.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/teams/data/models/team_model.dart';
 
 /// Lee lo que muestran Partidos, Rankings y Reportes. Los eventos siempre se leen y, si fallan, falla todo. Los equipos,
 /// inscripciones y partidos solo se leen cuando la pantalla los cuenta. Los nombres de las organizaciones solo rotulan las

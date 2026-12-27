@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Lo que un jugador ha hecho en todos sus eventos (`GET /players/{id}/stats`).
 class PlayerTotalsModel {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/constants/app_constants.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
 
 /// Por qué una contraseña nueva no sirve, antes de preguntarle al backend.
 enum PasswordIssue {

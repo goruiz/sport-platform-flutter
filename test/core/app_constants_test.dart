@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
 
 void main() {
   group('AppConstants', () {

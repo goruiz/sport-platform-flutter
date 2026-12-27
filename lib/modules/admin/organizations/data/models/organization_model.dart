@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Un cliente de la plataforma (una liga, un estadio, un complejo): sus administradores solo ven y gestionan lo suyo.
 class OrganizationModel {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/core/network/json_reader.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
 
 /// Las cuentas creadas en un mes (`month` es `yyyy-MM`).
 class AccountsByMonth {

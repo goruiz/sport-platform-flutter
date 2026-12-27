@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/modules/events/shared/data/datasource/championship_service.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/presentation/utils/championship_labels.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_round_card.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_summary_card.dart';
-import 'package:sport_platform/modules/events/shared/presentation/widgets/championship_table_card.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/modules/events/shared/data/datasource/championship_service.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/presentation/utils/championship_labels.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/championship_round_card.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/championship_summary_card.dart';
+import 'package:de_rebote/modules/events/shared/presentation/widgets/championship_table_card.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El campeonato de un evento según su formato: la etapa en que va, las tablas de puntos y la llave.
 /// Solo se lee: las fases las genera el organizador desde el panel.

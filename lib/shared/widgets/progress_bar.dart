@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Una barra de avance: un carril hundido con el tramo recorrido en el color de acción. [value] va de 0 a 1.
 class ProgressBar extends StatelessWidget {

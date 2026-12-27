@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// El campo de texto de los formularios: icono a la izquierda y el aspecto que define el tema.
 /// Pensado para formularios rápidos: [textInputAction] y [onSubmitted] permiten avanzar de campo o enviar

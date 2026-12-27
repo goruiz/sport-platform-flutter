@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/shared/widgets/app_viewport.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/shared/widgets/app_viewport.dart';
 
 Future<double> _childWidthIn(WidgetTester tester, Size windowSize) async {
   tester.view.physicalSize = windowSize;

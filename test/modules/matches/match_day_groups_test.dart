@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/matches/domain/match_day_groups.dart';
+import 'package:de_rebote/modules/matches/domain/match_day_groups.dart';
 
 import '../../support/builders.dart';
 

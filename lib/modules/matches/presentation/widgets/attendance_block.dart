@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/matches/data/models/match_attendance_model.dart';
-import 'package:sport_platform/modules/matches/domain/match_attendance_rules.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/matches/data/models/match_attendance_model.dart';
+import 'package:de_rebote/modules/matches/domain/match_attendance_rules.dart';
 
 /// «¿Vas al partido?»: los botones «Voy / No voy» y, una vez respondido, la confirmación con cuántos de su equipo van y «Cambiar».
 /// Lo usan el Inicio (dentro de la entrada del próximo partido) y el detalle del partido, con el estado de

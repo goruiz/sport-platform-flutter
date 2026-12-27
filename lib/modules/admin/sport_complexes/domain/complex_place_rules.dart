@@ -1,10 +1,10 @@
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_court_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/data/models/complex_model.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_court_rules.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/complex_place.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_court_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/data/models/complex_model.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_court_rules.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/complex_place.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
 
 /// Un lugar por complejo, con sus canchas, más uno por administrador para las canchas sin complejo (así se siguen
 /// encontrando y se les puede dar uno). Las canchas van por nombre; los lugares también, y el de las canchas sin complejo

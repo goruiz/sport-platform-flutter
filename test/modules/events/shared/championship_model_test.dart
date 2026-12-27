@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/events/shared/data/models/championship_model.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_action.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/championship_phase.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/event_format_structure.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/match_stage.dart';
-import 'package:sport_platform/modules/events/shared/domain/enums/phase_status.dart';
+import 'package:de_rebote/modules/events/shared/data/models/championship_model.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_action.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/championship_phase.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/event_format_structure.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/match_stage.dart';
+import 'package:de_rebote/modules/events/shared/domain/enums/phase_status.dart';
 
 void main() {
   // La respuesta de GET /events/{id}/championship de un formato de grupos + eliminatoria.

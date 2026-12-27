@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/shared/widgets/tap_area.dart';
-import 'package:sport_platform/shared/widgets/team_crest.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/shared/widgets/tap_area.dart';
+import 'package:de_rebote/shared/widgets/team_crest.dart';
 
 /// El chip del equipo activo: su escudo, su nombre y una flecha que dice que se puede cambiar. Va en la cabecera de las
 /// pantallas que dependen del equipo; sobre una cabecera verde ([onHero]) se pinta con el velo claro de la cabecera.

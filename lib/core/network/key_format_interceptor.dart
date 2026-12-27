@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sport_platform/core/config/app_config.dart';
+import 'package:de_rebote/core/config/app_config.dart';
 
 class KeyFormatInterceptor extends Interceptor {
   @override

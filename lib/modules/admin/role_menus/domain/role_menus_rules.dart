@@ -1,7 +1,7 @@
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/menus/data/models/menu_role_models.dart';
-import 'package:sport_platform/modules/admin/role_menus/domain/menu_row.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/menus/data/models/menu_role_models.dart';
+import 'package:de_rebote/modules/admin/role_menus/domain/menu_row.dart';
 
 /// Qué puede hacer un rol con una opción del menú.
 enum MenuAvailability {

@@ -1,4 +1,4 @@
-import 'package:sport_platform/modules/admin/events/data/models/event_venue.dart';
+import 'package:de_rebote/modules/admin/events/data/models/event_venue.dart';
 
 /// Los complejos donde se puede jugar un evento de esa organización: los suyos (null es el propietario). Un administrador
 /// de organización ya recibe del backend solo los suyos, así que esto solo acota lo que ve el propietario.

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
 
 /// Un bloque gris que «respira» mientras llega el contenido real. Da la forma de lo que viene
 /// (tarjetas, listas) y se siente más rápido que un círculo de carga en medio de una pantalla vacía.

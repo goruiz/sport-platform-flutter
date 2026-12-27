@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/modules/players/data/datasource/team_invitations_service.dart';
-import 'package:sport_platform/modules/players/data/models/team_invitation_model.dart';
-import 'package:sport_platform/modules/players/domain/enums/team_invitation_error.dart';
-import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/modules/players/data/datasource/team_invitations_service.dart';
+import 'package:de_rebote/modules/players/data/models/team_invitation_model.dart';
+import 'package:de_rebote/modules/players/domain/enums/team_invitation_error.dart';
+import 'package:de_rebote/modules/players/presentation/providers/invitations_notifier.dart';
 
 class _FakeInvitationsService extends TeamInvitationsService {
   List<TeamInvitationModel> invitations = [];

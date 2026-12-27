@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/date_formatters.dart';
-import 'package:sport_platform/core/utils/birth_date_rules.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/date_formatters.dart';
+import 'package:de_rebote/core/utils/birth_date_rules.dart';
 
 /// La fecha de nacimiento en un formulario: un campo que abre el selector de fechas. Es obligatoria porque la categoría de
 /// un equipo puede pedir una edad.

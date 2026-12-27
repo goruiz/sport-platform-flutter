@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/courts/domain/court_day_bar.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/courts/domain/court_day_bar.dart';
 
 /// El día de una cancha de un vistazo: una barra con todo el horario de atención en verde (libre) y, encima, un tramo
 /// naranja por cada partido, con las horas rotuladas debajo. Solo dibuja: lo que ocupa cada partido se escribe aparte.

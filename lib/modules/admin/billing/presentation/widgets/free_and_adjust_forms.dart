@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_input_decoration.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_error_code.dart';
-import 'package:sport_platform/modules/admin/billing/domain/billing_requests.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_input_decoration.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_error_code.dart';
+import 'package:de_rebote/modules/admin/billing/domain/billing_requests.dart';
 
 /// Pasar a una organización al plan Gratis a mano. Pide una nota con el motivo y entrega el cambio ([onSubmit]); quien lo abrió
 /// pide la confirmación.

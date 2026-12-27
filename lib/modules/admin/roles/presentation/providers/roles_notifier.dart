@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/config/app_config.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/roles/data/datasource/role_permissions_service.dart';
-import 'package:sport_platform/modules/admin/roles/data/datasource/roles_service.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/permission_model.dart';
-import 'package:sport_platform/modules/admin/roles/data/models/role_model.dart';
-import 'package:sport_platform/modules/admin/roles/domain/permission_rules.dart';
-import 'package:sport_platform/modules/admin/roles/domain/role_rules.dart';
+import 'package:de_rebote/core/config/app_config.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/roles/data/datasource/role_permissions_service.dart';
+import 'package:de_rebote/modules/admin/roles/data/datasource/roles_service.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/permission_model.dart';
+import 'package:de_rebote/modules/admin/roles/data/models/role_model.dart';
+import 'package:de_rebote/modules/admin/roles/domain/permission_rules.dart';
+import 'package:de_rebote/modules/admin/roles/domain/role_rules.dart';
 
 /// El estado de la pantalla de roles: la lista, la búsqueda, crear, renombrar y eliminar roles, y los permisos de cada uno.
 /// Se crea en el `State` de la página. Los permisos viven aquí (y no en la hoja de permisos) porque la lista necesita contar

@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/services/active_team_storage.dart';
-import 'package:sport_platform/modules/players/data/models/player_model.dart';
-import 'package:sport_platform/modules/teams/domain/team_members.dart';
+import 'package:de_rebote/core/services/active_team_storage.dart';
+import 'package:de_rebote/modules/players/data/models/player_model.dart';
+import 'package:de_rebote/modules/teams/domain/team_members.dart';
 
 /// El equipo que el jugador está viendo. Quien juega en varios (uno por organización) elige uno y TODA la app (inicio,
 /// partidos, reportes, rankings) muestra lo de ese equipo; con uno solo, ese es siempre el activo.

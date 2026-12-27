@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/categories/domain/category_gender_rule.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/categories/domain/category_gender_rule.dart';
 
 /// Una categoría de equipos (juvenil, veteranos…) con lo que pide a quien juega en ella.
 class CategoryModel {

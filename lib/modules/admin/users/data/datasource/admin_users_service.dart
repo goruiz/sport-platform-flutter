@@ -1,12 +1,12 @@
-import 'package:sport_platform/core/network/api_endpoints.dart';
-import 'package:sport_platform/core/network/dio_client.dart';
-import 'package:sport_platform/core/network/response_parser.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
-import 'package:sport_platform/modules/admin/users/data/models/admin_user_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_counts_model.dart';
-import 'package:sport_platform/modules/admin/users/data/models/user_organization_count_model.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_organization_browse.dart';
-import 'package:sport_platform/modules/admin/users/domain/user_section.dart';
+import 'package:de_rebote/core/network/api_endpoints.dart';
+import 'package:de_rebote/core/network/dio_client.dart';
+import 'package:de_rebote/core/network/response_parser.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/modules/admin/users/data/models/admin_user_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_counts_model.dart';
+import 'package:de_rebote/modules/admin/users/data/models/user_organization_count_model.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_organization_browse.dart';
+import 'package:de_rebote/modules/admin/users/domain/user_section.dart';
 
 /// Las cuentas: la lista paginada de cada pestaña, sus conteos, el alta, la edición, la suspensión y el borrado.
 class AdminUsersService {

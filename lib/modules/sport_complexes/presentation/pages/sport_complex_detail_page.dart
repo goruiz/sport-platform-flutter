@@ -1,20 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/utils/external_links.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/core/theme/app_palette.dart';
-import 'package:sport_platform/core/theme/app_text_styles.dart';
-import 'package:sport_platform/core/services/external_launcher.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/modules/courts/presentation/pages/court_detail_page.dart';
-import 'package:sport_platform/modules/courts/presentation/widgets/court_day_card.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/complex_overview.dart';
-import 'package:sport_platform/shared/widgets/app_card.dart';
-import 'package:sport_platform/shared/widgets/app_snackbar.dart';
-import 'package:sport_platform/shared/widgets/location_map.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
-import 'package:sport_platform/shared/widgets/section_header.dart';
+import 'package:de_rebote/core/utils/external_links.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/core/theme/app_palette.dart';
+import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/services/external_launcher.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/modules/courts/presentation/pages/court_detail_page.dart';
+import 'package:de_rebote/modules/courts/presentation/widgets/court_day_card.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/complex_overview.dart';
+import 'package:de_rebote/shared/widgets/app_card.dart';
+import 'package:de_rebote/shared/widgets/app_snackbar.dart';
+import 'package:de_rebote/shared/widgets/location_map.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
+import 'package:de_rebote/shared/widgets/section_header.dart';
 
 /// Un complejo: primero el mapa (dónde queda), luego su dirección y, debajo, cada cancha con cómo está hoy. Tocar una cancha
 /// abre su agenda por días.

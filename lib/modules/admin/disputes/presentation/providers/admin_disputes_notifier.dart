@@ -2,12 +2,12 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/disputes/data/datasource/admin_disputes_service.dart';
-import 'package:sport_platform/modules/admin/disputes/data/models/admin_dispute_model.dart';
-import 'package:sport_platform/modules/admin/settings/data/datasource/settings_service.dart';
-import 'package:sport_platform/modules/admin/shared/data/admin_failure.dart';
-import 'package:sport_platform/modules/admin/shared/data/page_result.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/disputes/data/datasource/admin_disputes_service.dart';
+import 'package:de_rebote/modules/admin/disputes/data/models/admin_dispute_model.dart';
+import 'package:de_rebote/modules/admin/settings/data/datasource/settings_service.dart';
+import 'package:de_rebote/modules/admin/shared/data/admin_failure.dart';
+import 'package:de_rebote/modules/admin/shared/data/page_result.dart';
 
 class AdminDisputesNotifier extends ChangeNotifier {
   static const int pageSize = 10;

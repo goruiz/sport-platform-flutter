@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/theme/status_tone.dart';
-import 'package:sport_platform/modules/admin/audit/data/models/audit_entry_model.dart';
-import 'package:sport_platform/modules/admin/audit/domain/audit_elapsed.dart';
-import 'package:sport_platform/modules/admin/shared/presentation/widgets/admin_row_card.dart';
-import 'package:sport_platform/shared/widgets/status_pill.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/audit/data/models/audit_entry_model.dart';
+import 'package:de_rebote/modules/admin/audit/domain/audit_elapsed.dart';
+import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_row_card.dart';
+import 'package:de_rebote/shared/widgets/status_pill.dart';
 
 /// Un cambio de la auditoría: qué le pasó al registro (insignia), su nombre, dónde está, quién lo cambió y cuándo (la fecha y
 /// «hace 2 h»). El propietario ve además de qué organización es.

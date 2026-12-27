@@ -1,5 +1,5 @@
-import 'package:sport_platform/core/network/json_reader.dart';
-import 'package:sport_platform/modules/admin/settings/data/models/settings_values.dart';
+import 'package:de_rebote/core/network/json_reader.dart';
+import 'package:de_rebote/modules/admin/settings/data/models/settings_values.dart';
 
 /// Las reglas que rigen para la organización de quien pregunta.
 class SettingsModel {

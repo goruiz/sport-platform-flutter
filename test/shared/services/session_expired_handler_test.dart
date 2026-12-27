@@ -2,9 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sport_platform/core/services/auth_storage.dart';
-import 'package:sport_platform/core/services/session_service.dart';
-import 'package:sport_platform/shared/services/session_expired_handler.dart';
+import 'package:de_rebote/core/services/auth_storage.dart';
+import 'package:de_rebote/core/services/session_service.dart';
+import 'package:de_rebote/shared/services/session_expired_handler.dart';
 
 void main() {
   const homeText = 'home page';

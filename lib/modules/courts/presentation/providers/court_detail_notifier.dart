@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/core/constants/app_constants.dart';
-import 'package:sport_platform/modules/courts/data/datasource/court_availability_service.dart';
-import 'package:sport_platform/modules/courts/data/models/court_availability_model.dart';
-import 'package:sport_platform/modules/courts/domain/court_agenda.dart';
-import 'package:sport_platform/modules/matches/data/models/match_model.dart';
-import 'package:sport_platform/modules/matches/data/datasource/matches_service.dart';
-import 'package:sport_platform/shared/enums/summary_status.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/modules/courts/data/datasource/court_availability_service.dart';
+import 'package:de_rebote/modules/courts/data/models/court_availability_model.dart';
+import 'package:de_rebote/modules/courts/domain/court_agenda.dart';
+import 'package:de_rebote/modules/matches/data/models/match_model.dart';
+import 'package:de_rebote/modules/matches/data/datasource/matches_service.dart';
+import 'package:de_rebote/shared/enums/summary_status.dart';
 
 /// El detalle de una cancha: cómo está el día elegido (horarios libres y ocupados) y los partidos que vienen.
 /// Cada bloque se lee por su cuenta, así que uno puede fallar sin tapar al otro.

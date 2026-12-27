@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/modules/auth/domain/enums/login_failure.dart';
+import 'package:de_rebote/modules/auth/domain/enums/login_failure.dart';
 
 import '../../../../support/real_translations.dart';
 

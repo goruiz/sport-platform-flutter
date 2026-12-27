@@ -1,5 +1,5 @@
-import 'package:sport_platform/modules/admin/sport_complexes/domain/geo_point.dart';
-import 'package:sport_platform/modules/admin/sport_complexes/domain/map_defaults.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/geo_point.dart';
+import 'package:de_rebote/modules/admin/sport_complexes/domain/map_defaults.dart';
 
 /// Un lugar que encontró el buscador: su dirección tal como la redacta y su posición.
 class GeocodingResult {

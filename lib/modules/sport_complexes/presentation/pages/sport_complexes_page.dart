@@ -1,24 +1,24 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/theme/app_dimensions.dart';
-import 'package:sport_platform/modules/courts/presentation/pages/court_detail_page.dart';
-import 'package:sport_platform/modules/courts/data/models/court_model.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/sport_complexes/domain/complex_overview.dart';
-import 'package:sport_platform/modules/sport_complexes/presentation/pages/sport_complex_detail_page.dart';
-import 'package:sport_platform/modules/sport_complexes/presentation/providers/sport_complexes_notifier.dart';
-import 'package:sport_platform/modules/sport_complexes/presentation/widgets/complex_section_card.dart';
-import 'package:sport_platform/modules/sport_complexes/presentation/widgets/selected_event_info.dart';
-import 'package:sport_platform/modules/teams/presentation/widgets/active_team_pill.dart';
-import 'package:sport_platform/shared/widgets/app_search_field.dart';
-import 'package:sport_platform/shared/widgets/empty_state.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/option_picker_chip.dart';
-import 'package:sport_platform/shared/widgets/scope_segmented.dart';
-import 'package:sport_platform/shared/widgets/screen_header.dart';
-import 'package:sport_platform/shared/widgets/skeleton_box.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/theme/app_dimensions.dart';
+import 'package:de_rebote/modules/courts/presentation/pages/court_detail_page.dart';
+import 'package:de_rebote/modules/courts/data/models/court_model.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/sport_complexes/domain/complex_overview.dart';
+import 'package:de_rebote/modules/sport_complexes/presentation/pages/sport_complex_detail_page.dart';
+import 'package:de_rebote/modules/sport_complexes/presentation/providers/sport_complexes_notifier.dart';
+import 'package:de_rebote/modules/sport_complexes/presentation/widgets/complex_section_card.dart';
+import 'package:de_rebote/modules/sport_complexes/presentation/widgets/selected_event_info.dart';
+import 'package:de_rebote/modules/teams/presentation/widgets/active_team_pill.dart';
+import 'package:de_rebote/shared/widgets/app_search_field.dart';
+import 'package:de_rebote/shared/widgets/empty_state.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/option_picker_chip.dart';
+import 'package:de_rebote/shared/widgets/scope_segmented.dart';
+import 'package:de_rebote/shared/widgets/screen_header.dart';
+import 'package:de_rebote/shared/widgets/skeleton_box.dart';
 
 /// Los complejos deportivos con sus canchas dentro, en una sola pantalla: por defecto **según el evento elegido**, entre
 /// los eventos en que compite el equipo activo del jugador (el que eligió en «Equipo»; con varios equipos se cambia desde

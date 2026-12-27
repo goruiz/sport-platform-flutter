@@ -1,20 +1,20 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:sport_platform/core/constants/locale_keys.g.dart';
-import 'package:sport_platform/core/di/service_locator.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/core/routes/app_route_factory.dart';
-import 'package:sport_platform/core/services/user_session.dart';
-import 'package:sport_platform/core/utils/app_logger.dart';
-import 'package:sport_platform/modules/admin/home/presentation/pages/admin_home_tab.dart';
-import 'package:sport_platform/modules/home/data/datasource/menu_service.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/home_no_access_state.dart';
-import 'package:sport_platform/modules/home/presentation/widgets/home_tab.dart';
-import 'package:sport_platform/modules/players/presentation/providers/invitations_notifier.dart';
-import 'package:sport_platform/modules/users/presentation/providers/email_verification_notifier.dart';
-import 'package:sport_platform/shared/widgets/app_bottom_bar.dart';
-import 'package:sport_platform/shared/widgets/error_retry.dart';
-import 'package:sport_platform/shared/widgets/logout_flow.dart';
+import 'package:de_rebote/core/constants/locale_keys.g.dart';
+import 'package:de_rebote/core/di/service_locator.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/core/routes/app_route_factory.dart';
+import 'package:de_rebote/core/services/user_session.dart';
+import 'package:de_rebote/core/utils/app_logger.dart';
+import 'package:de_rebote/modules/admin/home/presentation/pages/admin_home_tab.dart';
+import 'package:de_rebote/modules/home/data/datasource/menu_service.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/home_no_access_state.dart';
+import 'package:de_rebote/modules/home/presentation/widgets/home_tab.dart';
+import 'package:de_rebote/modules/players/presentation/providers/invitations_notifier.dart';
+import 'package:de_rebote/modules/users/presentation/providers/email_verification_notifier.dart';
+import 'package:de_rebote/shared/widgets/app_bottom_bar.dart';
+import 'package:de_rebote/shared/widgets/error_retry.dart';
+import 'package:de_rebote/shared/widgets/logout_flow.dart';
 
 /// La pantalla principal: el cuerpo de la pestaña elegida y la barra inferior con las pantallas que el backend marca para
 /// ella (Inicio, Partidos, Torneos, Equipo y Perfil). La primera pestaña es siempre el Inicio. Cada pestaña trae su propia

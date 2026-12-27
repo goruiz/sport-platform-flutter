@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sport_platform/core/modules/menu_item_model.dart';
-import 'package:sport_platform/modules/admin/home/domain/admin_quick_access.dart';
+import 'package:de_rebote/core/modules/menu_item_model.dart';
+import 'package:de_rebote/modules/admin/home/domain/admin_quick_access.dart';
 
 void main() {
   const events = MenuItemModel(id: 'e', name: 'Eventos', url: '/events');

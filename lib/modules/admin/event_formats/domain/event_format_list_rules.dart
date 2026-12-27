@@ -1,6 +1,6 @@
-import 'package:sport_platform/core/utils/text_folding.dart';
-import 'package:sport_platform/modules/admin/event_formats/data/models/event_format_model.dart';
-import 'package:sport_platform/modules/admin/shared/domain/search_filter.dart';
+import 'package:de_rebote/core/utils/text_folding.dart';
+import 'package:de_rebote/modules/admin/event_formats/data/models/event_format_model.dart';
+import 'package:de_rebote/modules/admin/shared/domain/search_filter.dart';
 
 /// Cuántos formatos caben en una página de la lista (el catálogo trae 31 de la plataforma más los de cada organización).
 const int eventFormatsPageSize = 10;
