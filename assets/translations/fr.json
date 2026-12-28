@@ -2488,7 +2488,10 @@
         "free": "Gratuit",
         "pro": "Pro",
         "basic": "Basique",
-        "league": "Ligue"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "Sur mesure"
       },
       "state": {
         "trial": "Essai gratuit",
@@ -2513,10 +2516,11 @@
         "feature_duplicated": "Une limite est en double.",
         "invalid_payment_method": "Ce mode de paiement n'est pas valide.",
         "amount_out_of_range": "Saisissez un montant supérieur à 0.",
-        "until_out_of_range": "Choisissez un jour valide : pour un renouvellement, postérieur à celui déjà couvert (pour un changement de forfait, il peut être le même) et pas plus de deux ans à partir d'aujourd'hui.",
+        "until_out_of_range": "Choisissez un jour valide : pour un renouvellement, postérieur à celui déjà couvert (pour un changement de forfait ou du nombre d'équipes, il peut être le même) et pas plus de deux ans à partir d'aujourd'hui.",
         "unknown_capability": "Cet élément du forfait n'existe pas.",
         "unknown_term": "Cette période n'existe pas.",
-        "term_duplicated": "Une période est répétée."
+        "term_duplicated": "Une période est répétée.",
+        "team_limit_out_of_range": "Saisissez un nombre d'équipes entre 1 et 100000."
       },
       "payments": {
         "organization": "Organisation",
@@ -2573,13 +2577,15 @@
         "history_all": "Tout voir",
         "history_empty": "Aucun paiement pour l'instant.",
         "plan_hint": "Choisissez le dernier jour du forfait {plan}. Le lendemain, elle repasse à Gratuit toute seule, sans rien supprimer. C'est enregistré dans l'historique des paiements, y compris pour un geste commercial.",
-        "apply_plan": "Activer {plan}"
+        "apply_plan": "Activer {plan}",
+        "team_limit": "Nombre d'équipes incluses"
       },
       "confirm": {
         "activate": {
           "message": "Activer le forfait {plan} pour {organization} jusqu'au {date} ?",
           "detail": "Un paiement de {amount} ({method}) sera enregistré dans l'historique. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
           "detail_courtesy": "Il sera enregistré comme un geste commercial, sans paiement. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
+          "team_limit": "Équipes incluses : {count}.",
           "confirm": "Oui, activer le forfait"
         },
         "free": {
@@ -2645,6 +2651,8 @@
       "plans": {
         "title": "Ce que comprend chaque forfait",
         "free_price": "Gratuit",
+        "price_on_request": "Sur devis",
+        "agreed_limit": "À convenir",
         "per_period": "pour {period}",
         "current": "Votre forfait",
         "unlimited": "Illimité",
@@ -2665,8 +2673,18 @@
         "annual": "Annuel",
         "duration": "{months} mois"
       },
+      "plan_description": {
+        "free": "Pour découvrir la plateforme avec une petite compétition.",
+        "basic": "Pour organiser de petits tournois.",
+        "pro": "Pour qui organise plusieurs tournois à la fois.",
+        "league": "Pour les ligues avec beaucoup d'équipes et de sites.",
+        "national": "Pour les organisations qui gèrent de nombreux tournois à la fois.",
+        "national_plus": "Pour les plus grandes organisations.",
+        "custom": "Un forfait sur devis selon la taille de votre organisation."
+      },
       "plan_features": {
         "max_active_events": "Événements actifs",
+        "max_teams": "Équipes au total",
         "max_teams_per_event": "Équipes par événement",
         "max_sport_complexes": "Complexes sportifs",
         "max_administrators": "Administrateurs"
@@ -2694,7 +2712,8 @@
         },
         "capabilities_title": "Ce qui est inclus",
         "capabilities_hint": "Cochez ce que ce forfait inclut. Ce qui reste décoché ne sera pas disponible pour les organisations qui l'ont.",
-        "limit_value": "Valeur"
+        "limit_value": "Valeur",
+        "quoted_hint": "Ce forfait n'a pas de prix catalogue : il est établi sur devis pour chaque organisation, et ses équipes sont saisies à l'activation."
       },
       "payment_method": {
         "manual_transfer": "Virement",
@@ -2743,7 +2762,8 @@
         "complexes": "Votre forfait a atteint son maximum de complexes sportifs. Passez à un forfait supérieur pour en créer d'autres.",
         "administrators": "Votre forfait a atteint son maximum d'administrateurs. Si vous venez de créer le compte, il a été enregistré sans le rôle d'administrateur. Passez à un forfait supérieur pour en ajouter.",
         "format": "Ce format d'événement n'est pas inclus dans votre forfait. Passez à un forfait supérieur pour l'utiliser.",
-        "export": "Votre forfait n'inclut pas l'exportation des rapports (PDF et Excel). Passez à un forfait supérieur."
+        "export": "Votre forfait n'inclut pas l'exportation des rapports (PDF et Excel). Passez à un forfait supérieur.",
+        "total_teams": "Votre forfait a atteint son maximum d'équipes au total. Passez à un forfait supérieur pour avoir plus d'équipes actives."
       },
       "plan_lock": {
         "badge": "Hors de votre forfait",
@@ -2759,7 +2779,8 @@
           "badge_hint": "Votre forfait actuel couvre moins de complexes sportifs. Ce complexe ne peut pas être modifié tant que vous n'avez pas réactivé votre forfait."
         },
         "teams": {
-          "badge_hint": "Votre forfait actuel couvre moins d'équipes par événement. Le calendrier ne pourra pas être généré tant que cette équipe reste inscrite."
+          "badge_hint": "Votre forfait actuel ne couvre pas cette équipe (limite par événement ou totale). Le calendrier ne pourra pas être généré tant qu’elle reste inscrite.",
+          "team_badge_hint": "Votre forfait couvre moins d’équipes au total. Celle-ci ne peut pas être inscrite à des événements tant que le forfait ne la couvre pas."
         },
         "notice": {
           "action": "Voir mon forfait",
@@ -2779,7 +2800,7 @@
         "errors": {
           "admin_locked": "Votre compte est en lecture seule car le forfait de votre organisation couvre moins d'administrateurs. Réactivez le forfait ou supprimez les administrateurs en trop.",
           "item_locked": "Ceci est bloqué car votre forfait actuel ne le couvre plus. Réactivez votre forfait pour le gérer ; en attendant, vous pouvez seulement le supprimer.",
-          "teams_over_limit": "Cet événement a plus d'équipes que ce que couvre votre forfait. Retirez les équipes en trop (les dernières inscrites) ou passez à un forfait supérieur."
+          "teams_over_limit": "Cet événement contient des équipes non couvertes par votre forfait (limite par événement ou totale). Retirez-les ou passez à un forfait supérieur."
         }
       }
     }

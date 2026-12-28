@@ -2488,7 +2488,10 @@
         "free": "Free",
         "pro": "Pro",
         "basic": "Basic",
-        "league": "League"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "Custom"
       },
       "state": {
         "trial": "Free trial",
@@ -2513,10 +2516,11 @@
         "feature_duplicated": "A limit is repeated.",
         "invalid_payment_method": "That way of paying is not valid.",
         "amount_out_of_range": "Enter an amount greater than 0.",
-        "until_out_of_range": "Pick a valid day: when renewing, after the one already covered (when changing plan it may be the same) and no more than two years from today.",
+        "until_out_of_range": "Pick a valid day: when renewing, after the one already covered (when changing the plan or the teams included it may be the same) and no more than two years from today.",
         "unknown_capability": "That plan item does not exist.",
         "unknown_term": "That period does not exist.",
-        "term_duplicated": "A period is listed twice."
+        "term_duplicated": "A period is listed twice.",
+        "team_limit_out_of_range": "Enter a number of teams between 1 and 100000."
       },
       "payments": {
         "organization": "Organization",
@@ -2573,13 +2577,15 @@
         "history_all": "See all",
         "history_empty": "No payments yet.",
         "plan_hint": "Pick the last day of the {plan} plan. The day after, it goes back to Free by itself and nothing is deleted. It is recorded in the payment history, courtesies included.",
-        "apply_plan": "Activate {plan}"
+        "apply_plan": "Activate {plan}",
+        "team_limit": "Number of teams included"
       },
       "confirm": {
         "activate": {
           "message": "Activate the {plan} plan for {organization} until {date}?",
           "detail": "A payment of {amount} ({method}) will be recorded in the history. {date} is its last day: the day after, it goes back to Free by itself.",
           "detail_courtesy": "It will be recorded as a courtesy, with no charge. {date} is its last day: the day after, it goes back to Free by itself.",
+          "team_limit": "Teams included: {count}.",
           "confirm": "Yes, activate plan"
         },
         "free": {
@@ -2645,6 +2651,8 @@
       "plans": {
         "title": "What each plan includes",
         "free_price": "Free",
+        "price_on_request": "Price on request",
+        "agreed_limit": "As agreed",
         "per_period": "per {period}",
         "current": "Your plan",
         "unlimited": "Unlimited",
@@ -2665,8 +2673,18 @@
         "annual": "Annual",
         "duration": "{months} months"
       },
+      "plan_description": {
+        "free": "To get to know the platform with a small competition.",
+        "basic": "For running small tournaments.",
+        "pro": "For organizers running several tournaments at once.",
+        "league": "For leagues with many teams and venues.",
+        "national": "For organizations running many tournaments at once.",
+        "national_plus": "For the largest organizations.",
+        "custom": "A plan quoted for the size of your organization."
+      },
       "plan_features": {
         "max_active_events": "Active events",
+        "max_teams": "Total teams",
         "max_teams_per_event": "Teams per event",
         "max_sport_complexes": "Sport complexes",
         "max_administrators": "Administrators"
@@ -2694,7 +2712,8 @@
         },
         "capabilities_title": "What it includes",
         "capabilities_hint": "Tick what this plan includes. What you leave unticked will not be available to the organizations that have it.",
-        "limit_value": "Value"
+        "limit_value": "Value",
+        "quoted_hint": "This plan has no list price: it is quoted for each organization, and its teams are entered when you activate it."
       },
       "payment_method": {
         "manual_transfer": "Bank transfer",
@@ -2743,7 +2762,8 @@
         "complexes": "Your plan has reached its maximum of sport complexes. Upgrade to a higher plan to create more.",
         "administrators": "Your plan has reached its maximum of administrators. If you just created the account, it was saved without the administrator role. Upgrade to a higher plan to add more.",
         "format": "That event format is not included in your plan. Upgrade to a higher plan to use it.",
-        "export": "Your plan does not include exporting reports (PDF and Excel). Upgrade to a higher plan."
+        "export": "Your plan does not include exporting reports (PDF and Excel). Upgrade to a higher plan.",
+        "total_teams": "Your plan has reached its maximum of total teams. Upgrade to a higher plan to have more active teams."
       },
       "plan_lock": {
         "badge": "Outside your plan",
@@ -2759,7 +2779,8 @@
           "badge_hint": "Your current plan covers fewer sport complexes. This complex cannot be edited until you reactivate your plan."
         },
         "teams": {
-          "badge_hint": "Your current plan covers fewer teams per event. The calendar cannot be generated while this team stays registered."
+          "badge_hint": "Your current plan does not cover this team (per-event or total limit). The calendar cannot be generated while it stays registered.",
+          "team_badge_hint": "Your plan covers fewer teams in total. This one cannot be enrolled in events until the plan covers it or you remove teams."
         },
         "notice": {
           "action": "See my plan",
@@ -2779,7 +2800,7 @@
         "errors": {
           "admin_locked": "Your account is read-only because your organization's plan covers fewer administrators. Reactivate the plan or delete the extra administrators.",
           "item_locked": "This is locked because your current plan no longer covers it. Reactivate your plan to manage it; meanwhile you can only delete it.",
-          "teams_over_limit": "This event has more teams than your plan covers. Remove the extra ones (the last registered) or move to a higher plan."
+          "teams_over_limit": "This event has teams your plan does not cover (per-event or total limit). Remove the extra ones or move to a higher plan."
         }
       }
     }

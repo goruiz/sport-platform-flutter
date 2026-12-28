@@ -23,8 +23,8 @@ import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_form_s
 import 'package:de_rebote/shared/widgets/sheet_handle.dart';
 
 /// La edición de un plan (solo el propietario): los textos que se muestran, el precio y los precios por plazo (solo en un plan
-/// de pago), los límites que se marcan de una lista y lo que incluye. Lo que se guarda rige para todas las organizaciones, así
-/// que antes de enviar pregunta «¿Estás seguro?» dentro de la misma hoja. Se cierra con true al guardar.
+/// con precio de lista), los límites que se marcan de una lista y lo que incluye. Lo que se guarda rige para todas las
+/// organizaciones, así que antes de enviar pregunta «¿Estás seguro?» dentro de la misma hoja. Se cierra con true al guardar.
 class PlanEditSheet extends StatefulWidget {
   final PlanOfferModel offer;
   final String locale;
@@ -62,7 +62,13 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
   bool _isSaving = false;
   String? _errorMessage;
 
-  bool get _isPaid => widget.offer.plan.isPaid;
+  bool get _hasPrice => widget.offer.plan.hasListPrice;
+
+  /// El total de equipos de un plan que no lo fija se escribe al activarlo, así que aquí no tendría efecto.
+  late final List<PlanFeature> _editableLimits = [
+    for (final feature in PlanFeature.values)
+      if (feature != PlanFeature.maxTeams || !widget.offer.plan.needsTeamLimit) feature,
+  ];
 
   @override
   void dispose() {
@@ -90,11 +96,11 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
     capabilities: _capabilities,
   );
 
-  String? get _priceError => !_isPaid || isPlanPriceValid(parseAmount(_price.text)) ? null : BillingErrorCode.priceOutOfRange.translationKey.tr();
+  String? get _priceError => !_hasPrice || isPlanPriceValid(parseAmount(_price.text)) ? null : BillingErrorCode.priceOutOfRange.translationKey.tr();
 
-  String? get _currencyError => !_isPaid || isPlanCurrencyValid(_currency.text) ? null : BillingErrorCode.invalidCurrency.translationKey.tr();
+  String? get _currencyError => !_hasPrice || isPlanCurrencyValid(_currency.text) ? null : BillingErrorCode.invalidCurrency.translationKey.tr();
 
-  String? get _periodError => !_isPaid || isPlanPeriodValid(int.tryParse(_period.text.trim())) ? null : BillingErrorCode.periodOutOfRange.translationKey.tr();
+  String? get _periodError => !_hasPrice || isPlanPeriodValid(int.tryParse(_period.text.trim())) ? null : BillingErrorCode.periodOutOfRange.translationKey.tr();
 
   String? _termError(BillingTerm term) {
     final text = _termPrices[term]!.text.trim();
@@ -114,8 +120,8 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
       _priceError == null &&
       _currencyError == null &&
       _periodError == null &&
-      (!_isPaid || BillingTerm.values.every((term) => _termError(term) == null)) &&
-      PlanFeature.values.every((feature) => _limitError(feature) == null);
+      (!_hasPrice || BillingTerm.values.every((term) => _termError(term) == null)) &&
+      _editableLimits.every((feature) => _limitError(feature) == null);
 
   void _askToConfirm() {
     setState(() {
@@ -164,14 +170,16 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
           ),
           _section(LocaleKeys.admin_billing_plan_edit_texts_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_texts_hint.tr()),
           _textFields(),
-          if (_isPaid) ...[
+          if (widget.offer.plan.isPaid && !_hasPrice)
+            _section(LocaleKeys.admin_billing_plans_price_on_request.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_quoted_hint.tr()),
+          if (_hasPrice) ...[
             _section(LocaleKeys.admin_billing_plan_edit_price_title.tr(), palette),
             _priceFields(),
             _section(LocaleKeys.admin_billing_plan_edit_terms_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_terms_hint.tr()),
             for (final term in BillingTerm.values) _termField(term, palette),
           ],
           _section(LocaleKeys.admin_billing_plan_edit_limits_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_limits_hint.tr()),
-          for (final feature in PlanFeature.values) _limitRow(feature),
+          for (final feature in _editableLimits) _limitRow(feature),
           _section(LocaleKeys.admin_billing_plan_edit_capabilities_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_capabilities_hint.tr()),
           for (final capability in PlanCapability.values) _capabilityRow(capability, palette),
           const SizedBox(height: AppSpacing.lg),

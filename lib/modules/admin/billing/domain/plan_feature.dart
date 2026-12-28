@@ -4,6 +4,8 @@ import 'package:de_rebote/core/constants/locale_keys.g.dart';
 /// Un plan tiene un límite cuando guarda un valor para él y no lo tiene (sin límite) cuando no. Uno nuevo es un valor aquí,
 /// en el enum del backend y en su texto.
 enum PlanFeature {
+  /// El total de equipos activos de la organización.
+  maxTeams('MAX_TEAMS', LocaleKeys.admin_billing_plan_features_max_teams),
   maxActiveEvents('MAX_ACTIVE_EVENTS', LocaleKeys.admin_billing_plan_features_max_active_events),
   maxTeamsPerEvent('MAX_TEAMS_PER_EVENT', LocaleKeys.admin_billing_plan_features_max_teams_per_event),
   maxSportComplexes('MAX_SPORT_COMPLEXES', LocaleKeys.admin_billing_plan_features_max_sport_complexes),

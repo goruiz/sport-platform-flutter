@@ -22,7 +22,7 @@ class PlanLimitModel {
 }
 
 /// Un plan en oferta. [name] y [description] son lo que escribió el propietario (null muestra el texto por defecto);
-/// [price] es null en el plan Gratis.
+/// [price] es null en los planes sin precio de lista (Gratis y «A medida»).
 class PlanOfferModel {
   final PlanTier plan;
   final String? name;

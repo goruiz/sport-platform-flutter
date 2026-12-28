@@ -1,11 +1,12 @@
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 
 /// Los motivos con que el backend rechaza algo porque el plan no tiene lugar para lo que se crea o no incluye lo que se usa
-/// (`BillingError`): llegan como el `message` de un 400. Los ven varias pantallas (eventos, equipos de un evento, complejos y
-/// administradores), por eso viven aquí y no en cada una.
+/// (`BillingError`): llegan como el `message` de un 400. Los ven varias pantallas (equipos, eventos, equipos de un evento,
+/// complejos y administradores), por eso viven aquí y no en cada una.
 enum PlanLimitErrorCode {
   eventLimitReached('PLAN_EVENT_LIMIT_REACHED', LocaleKeys.admin_billing_plan_limit_events),
   teamLimitReached('PLAN_TEAM_LIMIT_REACHED', LocaleKeys.admin_billing_plan_limit_teams),
+  totalTeamsReached('PLAN_TOTAL_TEAMS_REACHED', LocaleKeys.admin_billing_plan_limit_total_teams),
   complexLimitReached('PLAN_COMPLEX_LIMIT_REACHED', LocaleKeys.admin_billing_plan_limit_complexes),
   adminLimitReached('PLAN_ADMIN_LIMIT_REACHED', LocaleKeys.admin_billing_plan_limit_administrators),
   formatNotIncluded('PLAN_FORMAT_NOT_INCLUDED', LocaleKeys.admin_billing_plan_limit_format),

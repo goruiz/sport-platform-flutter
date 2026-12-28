@@ -5,6 +5,7 @@ import 'package:de_rebote/core/modules/menu_item_model.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 import 'package:de_rebote/core/theme/status_tone.dart';
+import 'package:de_rebote/modules/admin/billing/presentation/widgets/plan_lock_badge.dart';
 import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_action.dart';
 import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_async_body.dart';
 import 'package:de_rebote/modules/admin/shared/presentation/widgets/admin_delete.dart';
@@ -236,7 +237,7 @@ class _TeamsPageState extends State<TeamsPage> {
   Widget _teamCard(TeamModel team) {
     final status = TeamStatus.parse(team.status);
     final category = _notifier.categoryNameOf(team);
-    return AdminRowCard(
+    final card = AdminRowCard(
       title: team.name,
       details: [
         category ??
@@ -251,6 +252,7 @@ class _TeamsPageState extends State<TeamsPage> {
               LocaleKeys.admin_teams_no_status.tr(),
           tone: status?.tone ?? StatusTone.mute,
         ),
+        if (team.isLockedByPlan) PlanLockBadge(hint: LocaleKeys.admin_billing_plan_lock_teams_team_badge_hint.tr()),
       ],
       leading: _TeamLogo(url: team.logoUrl),
       onTap: () => _open(TeamRosterPage(team: team)),
@@ -283,6 +285,7 @@ class _TeamsPageState extends State<TeamsPage> {
         ),
       ],
     );
+    return PlanLockedFade(isLocked: team.isLockedByPlan, child: card);
   }
 }
 

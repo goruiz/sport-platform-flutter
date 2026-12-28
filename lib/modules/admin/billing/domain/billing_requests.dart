@@ -5,15 +5,24 @@ import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
 import 'package:de_rebote/modules/admin/billing/domain/payment_method.dart';
 
 /// Activa un plan de pago a mano: cuál, cuánto entró (0 en una cortesía), cómo se pagó y el último día del plan (un
-/// `LocalDate`, `yyyy-MM-dd`). El plan vuelve a Gratis solo al día siguiente.
+/// `LocalDate`, `yyyy-MM-dd`). El plan vuelve a Gratis solo al día siguiente. [teamLimit] son los equipos acordados: solo
+/// viaja en un plan que no los fija (ver `PlanTier.needsTeamLimit`).
 class ManualPaymentRequest {
   final PlanTier plan;
   final ManualPaymentMethod method;
   final int amountCents;
   final String until;
   final String? note;
+  final int? teamLimit;
 
-  const ManualPaymentRequest({required this.plan, required this.method, required this.amountCents, required this.until, this.note});
+  const ManualPaymentRequest({
+    required this.plan,
+    required this.method,
+    required this.amountCents,
+    required this.until,
+    this.note,
+    this.teamLimit,
+  });
 
   Map<String, dynamic> toJson() => {
     'plan': plan.apiCode,
@@ -21,6 +30,7 @@ class ManualPaymentRequest {
     'amountCents': amountCents,
     'until': until,
     'note': note,
+    'teamLimit': ?teamLimit,
   };
 }
 
@@ -34,8 +44,8 @@ class CoverageAdjustmentRequest {
   Map<String, dynamic> toJson() => {'days': days, 'note': note};
 }
 
-/// Lo que el propietario cambia en un plan. El precio, la moneda, el período y los precios por plazo solo valen en un plan de
-/// pago (en Gratis van en null).
+/// Lo que el propietario cambia en un plan. El precio, la moneda, el período y los precios por plazo solo valen en un plan con
+/// precio de lista (en Gratis y en «A medida» van en null).
 class PlanUpdateRequest {
   final String? name;
   final String? description;
@@ -43,7 +53,7 @@ class PlanUpdateRequest {
   final String? currency;
   final int? periodDays;
 
-  /// Cada plazo con precio especial; uno que no está no tiene oferta. Null en el plan Gratis.
+  /// Cada plazo con precio especial; uno que no está no tiene oferta. Null en un plan sin precio de lista.
   final Map<BillingTerm, int>? termPriceCents;
 
   /// Todos los límites del plan; uno que falta es ilimitado.

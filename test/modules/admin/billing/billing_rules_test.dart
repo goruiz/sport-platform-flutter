@@ -306,8 +306,9 @@ void main() {
       );
       final lines = buildPlanUsageLines(subscription);
       expect(lines.map((line) => line.feature), PlanFeature.values);
-      expect(lines.first.usedFraction, 1);
-      expect(lines.first.hasLockedItems, isTrue);
+      final events = lines.firstWhere((line) => line.feature == PlanFeature.maxActiveEvents);
+      expect(events.usedFraction, 1);
+      expect(events.hasLockedItems, isTrue);
       expect(lines.last.used, 0);
       expect(lines.last.usedFraction, isNull);
     });

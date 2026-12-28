@@ -2237,6 +2237,9 @@ abstract class  LocaleKeys {
   static const admin_billing_plan_pro = 'admin.billing.plan.pro';
   static const admin_billing_plan_basic = 'admin.billing.plan.basic';
   static const admin_billing_plan_league = 'admin.billing.plan.league';
+  static const admin_billing_plan_national = 'admin.billing.plan.national';
+  static const admin_billing_plan_national_plus = 'admin.billing.plan.national_plus';
+  static const admin_billing_plan_custom = 'admin.billing.plan.custom';
   static const admin_billing_plan = 'admin.billing.plan';
   static const admin_billing_state_trial = 'admin.billing.state.trial';
   static const admin_billing_state_active = 'admin.billing.state.active';
@@ -2263,6 +2266,7 @@ abstract class  LocaleKeys {
   static const admin_billing_errors_unknown_capability = 'admin.billing.errors.unknown_capability';
   static const admin_billing_errors_unknown_term = 'admin.billing.errors.unknown_term';
   static const admin_billing_errors_term_duplicated = 'admin.billing.errors.term_duplicated';
+  static const admin_billing_errors_team_limit_out_of_range = 'admin.billing.errors.team_limit_out_of_range';
   static const admin_billing_errors = 'admin.billing.errors';
   static const admin_billing_payments_organization = 'admin.billing.payments.organization';
   static const admin_billing_payments_date = 'admin.billing.payments.date';
@@ -2316,10 +2320,12 @@ abstract class  LocaleKeys {
   static const admin_billing_manage_history_empty = 'admin.billing.manage.history_empty';
   static const admin_billing_manage_plan_hint = 'admin.billing.manage.plan_hint';
   static const admin_billing_manage_apply_plan = 'admin.billing.manage.apply_plan';
+  static const admin_billing_manage_team_limit = 'admin.billing.manage.team_limit';
   static const admin_billing_manage = 'admin.billing.manage';
   static const admin_billing_confirm_activate_message = 'admin.billing.confirm.activate.message';
   static const admin_billing_confirm_activate_detail = 'admin.billing.confirm.activate.detail';
   static const admin_billing_confirm_activate_detail_courtesy = 'admin.billing.confirm.activate.detail_courtesy';
+  static const admin_billing_confirm_activate_team_limit = 'admin.billing.confirm.activate.team_limit';
   static const admin_billing_confirm_activate_confirm = 'admin.billing.confirm.activate.confirm';
   static const admin_billing_confirm_activate = 'admin.billing.confirm.activate';
   static const admin_billing_confirm_free_message = 'admin.billing.confirm.free.message';
@@ -2377,6 +2383,8 @@ abstract class  LocaleKeys {
   static const admin_billing_overview = 'admin.billing.overview';
   static const admin_billing_plans_title = 'admin.billing.plans.title';
   static const admin_billing_plans_free_price = 'admin.billing.plans.free_price';
+  static const admin_billing_plans_price_on_request = 'admin.billing.plans.price_on_request';
+  static const admin_billing_plans_agreed_limit = 'admin.billing.plans.agreed_limit';
   static const admin_billing_plans_per_period = 'admin.billing.plans.per_period';
   static const admin_billing_plans_current = 'admin.billing.plans.current';
   static const admin_billing_plans_unlimited = 'admin.billing.plans.unlimited';
@@ -2396,7 +2404,16 @@ abstract class  LocaleKeys {
   static const admin_billing_terms_annual = 'admin.billing.terms.annual';
   static const admin_billing_terms_duration = 'admin.billing.terms.duration';
   static const admin_billing_terms = 'admin.billing.terms';
+  static const admin_billing_plan_description_free = 'admin.billing.plan_description.free';
+  static const admin_billing_plan_description_basic = 'admin.billing.plan_description.basic';
+  static const admin_billing_plan_description_pro = 'admin.billing.plan_description.pro';
+  static const admin_billing_plan_description_league = 'admin.billing.plan_description.league';
+  static const admin_billing_plan_description_national = 'admin.billing.plan_description.national';
+  static const admin_billing_plan_description_national_plus = 'admin.billing.plan_description.national_plus';
+  static const admin_billing_plan_description_custom = 'admin.billing.plan_description.custom';
+  static const admin_billing_plan_description = 'admin.billing.plan_description';
   static const admin_billing_plan_features_max_active_events = 'admin.billing.plan_features.max_active_events';
+  static const admin_billing_plan_features_max_teams = 'admin.billing.plan_features.max_teams';
   static const admin_billing_plan_features_max_teams_per_event = 'admin.billing.plan_features.max_teams_per_event';
   static const admin_billing_plan_features_max_sport_complexes = 'admin.billing.plan_features.max_sport_complexes';
   static const admin_billing_plan_features_max_administrators = 'admin.billing.plan_features.max_administrators';
@@ -2423,6 +2440,7 @@ abstract class  LocaleKeys {
   static const admin_billing_plan_edit_capabilities_title = 'admin.billing.plan_edit.capabilities_title';
   static const admin_billing_plan_edit_capabilities_hint = 'admin.billing.plan_edit.capabilities_hint';
   static const admin_billing_plan_edit_limit_value = 'admin.billing.plan_edit.limit_value';
+  static const admin_billing_plan_edit_quoted_hint = 'admin.billing.plan_edit.quoted_hint';
   static const admin_billing_plan_edit = 'admin.billing.plan_edit';
   static const admin_billing_payment_method_manual_transfer = 'admin.billing.payment_method.manual_transfer';
   static const admin_billing_payment_method_manual_cash = 'admin.billing.payment_method.manual_cash';
@@ -2465,6 +2483,7 @@ abstract class  LocaleKeys {
   static const admin_billing_plan_limit_administrators = 'admin.billing.plan_limit.administrators';
   static const admin_billing_plan_limit_format = 'admin.billing.plan_limit.format';
   static const admin_billing_plan_limit_export = 'admin.billing.plan_limit.export';
+  static const admin_billing_plan_limit_total_teams = 'admin.billing.plan_limit.total_teams';
   static const admin_billing_plan_limit = 'admin.billing.plan_limit';
   static const admin_billing_plan_lock_badge = 'admin.billing.plan_lock.badge';
   static const admin_billing_plan_lock_administrators_notice = 'admin.billing.plan_lock.administrators.notice';
@@ -2476,6 +2495,7 @@ abstract class  LocaleKeys {
   static const admin_billing_plan_lock_complexes_badge_hint = 'admin.billing.plan_lock.complexes.badge_hint';
   static const admin_billing_plan_lock_complexes = 'admin.billing.plan_lock.complexes';
   static const admin_billing_plan_lock_teams_badge_hint = 'admin.billing.plan_lock.teams.badge_hint';
+  static const admin_billing_plan_lock_teams_team_badge_hint = 'admin.billing.plan_lock.teams.team_badge_hint';
   static const admin_billing_plan_lock_teams = 'admin.billing.plan_lock.teams';
   static const admin_billing_plan_lock_notice_action = 'admin.billing.plan_lock.notice.action';
   static const admin_billing_plan_lock_notice_account_locked_title = 'admin.billing.plan_lock.notice.account_locked.title';

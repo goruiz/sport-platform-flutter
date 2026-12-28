@@ -2488,7 +2488,10 @@
         "free": "Kostenlos",
         "pro": "Pro",
         "basic": "Basis",
-        "league": "Liga"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "Individuell"
       },
       "state": {
         "trial": "Kostenlose Testphase",
@@ -2513,10 +2516,11 @@
         "feature_duplicated": "Ein Limit ist doppelt.",
         "invalid_payment_method": "Diese Zahlungsart ist nicht gültig.",
         "amount_out_of_range": "Gib einen Betrag größer als 0 ein.",
-        "until_out_of_range": "Wähle einen gültigen Tag: bei einer Verlängerung nach dem bereits abgedeckten (bei einem Tarifwechsel darf es derselbe sein) und höchstens zwei Jahre ab heute.",
+        "until_out_of_range": "Wähle einen gültigen Tag: bei einer Verlängerung nach dem bereits abgedeckten (bei einem Wechsel des Tarifs oder der Teamanzahl darf es derselbe sein) und höchstens zwei Jahre ab heute.",
         "unknown_capability": "Dieser Tarifbestandteil existiert nicht.",
         "unknown_term": "Dieser Zeitraum existiert nicht.",
-        "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt."
+        "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt.",
+        "team_limit_out_of_range": "Gib eine Anzahl von Teams zwischen 1 und 100000 ein."
       },
       "payments": {
         "organization": "Organisation",
@@ -2573,13 +2577,15 @@
         "history_all": "Alle anzeigen",
         "history_empty": "Noch keine Zahlungen.",
         "plan_hint": "Wähle den letzten Tag des Tarifs {plan}. Am Tag danach fällt sie von selbst auf Kostenlos zurück, ohne dass etwas gelöscht wird. Es wird im Zahlungsverlauf festgehalten, auch bei einer Kulanz.",
-        "apply_plan": "{plan} aktivieren"
+        "apply_plan": "{plan} aktivieren",
+        "team_limit": "Anzahl enthaltener Teams"
       },
       "confirm": {
         "activate": {
           "message": "Den Tarif {plan} für {organization} bis zum {date} aktivieren?",
           "detail": "Eine Zahlung von {amount} ({method}) wird im Verlauf erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
           "detail_courtesy": "Es wird als Kulanz ohne Kosten erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
+          "team_limit": "Enthaltene Teams: {count}.",
           "confirm": "Ja, Tarif aktivieren"
         },
         "free": {
@@ -2645,6 +2651,8 @@
       "plans": {
         "title": "Was jeder Tarif enthält",
         "free_price": "Kostenlos",
+        "price_on_request": "Preis auf Anfrage",
+        "agreed_limit": "Nach Vereinbarung",
         "per_period": "für {period}",
         "current": "Dein Tarif",
         "unlimited": "Unbegrenzt",
@@ -2665,8 +2673,18 @@
         "annual": "Jährlich",
         "duration": "{months} Monate"
       },
+      "plan_description": {
+        "free": "Um die Plattform mit einem kleinen Wettbewerb kennenzulernen.",
+        "basic": "Für kleine Turniere.",
+        "pro": "Für alle, die mehrere Turniere gleichzeitig organisieren.",
+        "league": "Für Ligen mit vielen Teams und Spielstätten.",
+        "national": "Für Organisationen mit vielen Turnieren gleichzeitig.",
+        "national_plus": "Für die größten Organisationen.",
+        "custom": "Ein Tarif mit Angebot, passend zur Größe deiner Organisation."
+      },
       "plan_features": {
         "max_active_events": "Aktive Events",
+        "max_teams": "Teams insgesamt",
         "max_teams_per_event": "Teams pro Event",
         "max_sport_complexes": "Sportanlagen",
         "max_administrators": "Administratoren"
@@ -2694,7 +2712,8 @@
         },
         "capabilities_title": "Was enthalten ist",
         "capabilities_hint": "Hake an, was dieser Tarif enthält. Was ohne Haken bleibt, steht den Organisationen mit diesem Tarif nicht zur Verfügung.",
-        "limit_value": "Wert"
+        "limit_value": "Wert",
+        "quoted_hint": "Dieser Tarif hat keinen Listenpreis: Er wird für jede Organisation angeboten, und seine Teams werden beim Aktivieren eingetragen."
       },
       "payment_method": {
         "manual_transfer": "Überweisung",
@@ -2743,7 +2762,8 @@
         "complexes": "Dein Tarif hat das Maximum an Sportanlagen erreicht. Wechsle zu einem höheren Tarif, um weitere zu erstellen.",
         "administrators": "Dein Tarif hat das Maximum an Administratoren erreicht. Wenn du das Konto gerade erstellt hast, wurde es ohne die Administratorrolle gespeichert. Wechsle zu einem höheren Tarif, um weitere hinzuzufügen.",
         "format": "Dieses Event-Format ist in deinem Tarif nicht enthalten. Wechsle zu einem höheren Tarif, um es zu nutzen.",
-        "export": "Dein Tarif enthält keinen Export von Berichten (PDF und Excel). Wechsle zu einem höheren Tarif."
+        "export": "Dein Tarif enthält keinen Export von Berichten (PDF und Excel). Wechsle zu einem höheren Tarif.",
+        "total_teams": "Dein Tarif hat das Maximum an Teams insgesamt erreicht. Wechsle zu einem höheren Tarif, um mehr aktive Teams zu haben."
       },
       "plan_lock": {
         "badge": "Außerhalb deines Tarifs",
@@ -2759,7 +2779,8 @@
           "badge_hint": "Dein aktueller Tarif deckt weniger Sportanlagen ab. Diese Anlage kann nicht bearbeitet werden, bis du deinen Tarif wieder aktivierst."
         },
         "teams": {
-          "badge_hint": "Dein aktueller Tarif deckt weniger Teams pro Veranstaltung ab. Der Spielplan kann nicht erzeugt werden, solange dieses Team angemeldet bleibt."
+          "badge_hint": "Dein aktueller Tarif deckt dieses Team nicht ab (Grenze pro Veranstaltung oder insgesamt). Der Spielplan kann nicht erzeugt werden, solange es angemeldet bleibt.",
+          "team_badge_hint": "Dein Tarif deckt insgesamt weniger Teams ab. Dieses Team kann erst wieder angemeldet werden, wenn der Tarif es abdeckt."
         },
         "notice": {
           "action": "Meinen Tarif ansehen",
@@ -2779,7 +2800,7 @@
         "errors": {
           "admin_locked": "Dein Konto ist schreibgeschützt, weil der Tarif deiner Organisation weniger Administratoren abdeckt. Aktiviere den Tarif wieder oder lösche überzählige Administratoren.",
           "item_locked": "Das ist gesperrt, weil dein aktueller Tarif es nicht mehr abdeckt. Aktiviere deinen Tarif wieder, um es zu verwalten; bis dahin kannst du es nur löschen.",
-          "teams_over_limit": "Diese Veranstaltung hat mehr Teams, als dein Tarif abdeckt. Entferne die überzähligen (die zuletzt angemeldeten) oder wechsle zu einem höheren Tarif."
+          "teams_over_limit": "Diese Veranstaltung enthält Teams, die dein Tarif nicht abdeckt (pro Veranstaltung oder insgesamt). Entferne sie oder wechsle in einen höheren Tarif."
         }
       }
     }

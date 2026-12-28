@@ -60,18 +60,18 @@ PlanEditDraft buildPlanEditDraft(PlanOfferModel offer) {
 }
 
 /// Solo viaja lo activado (el backend lee un límite que falta como ilimitado y una capacidad que falta como no incluida), y el
-/// precio, la moneda, el período y los plazos solo en un plan de pago. Los textos vacíos se envían como null: así se muestra
+/// precio, la moneda, el período y los plazos solo en un plan con precio de lista. Los textos vacíos se envían como null: así se muestra
 /// el texto por defecto.
 PlanUpdateRequest buildPlanUpdateRequest(PlanEditDraft draft, PlanTier plan) {
-  final isPaid = plan.isPaid;
+  final hasPrice = plan.hasListPrice;
   final price = draft.price;
   return PlanUpdateRequest(
     name: _blankToNull(draft.name),
     description: _blankToNull(draft.description),
-    priceCents: isPaid && price != null ? toCents(price) : null,
-    currency: isPaid ? draft.currency.trim().toUpperCase() : null,
-    periodDays: isPaid ? draft.periodDays : null,
-    termPriceCents: isPaid
+    priceCents: hasPrice && price != null ? toCents(price) : null,
+    currency: hasPrice ? draft.currency.trim().toUpperCase() : null,
+    periodDays: hasPrice ? draft.periodDays : null,
+    termPriceCents: hasPrice
         ? {
             for (final term in BillingTerm.values)
               if (draft.termPrices[term] != null) term: toCents(draft.termPrices[term]!),

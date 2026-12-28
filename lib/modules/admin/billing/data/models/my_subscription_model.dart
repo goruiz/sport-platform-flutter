@@ -47,7 +47,7 @@ class MySubscriptionModel {
   final List<PlanLimitModel> limits;
   final List<PlanCapability> capabilities;
 
-  /// Null en el plan Gratis, que no se paga.
+  /// Null en los planes sin precio de lista (Gratis y «A medida»).
   final PlanPriceModel? price;
 
   final List<PlanUsageModel> usage;
