@@ -68,6 +68,26 @@ class AppConfig {
   // Zoom con el que se abre el mapa de un complejo (el de calle, para ver dónde queda la entrada).
   static const double mapComplexZoom = 16;
 
+  // Quién responde por la política de privacidad y adónde escribirle: los mismos valores que en el panel web
+  // (`environment.legal`). `--dart-define=LEGAL_OWNER_NAME=...` y `LEGAL_CONTACT_EMAIL=...` los cambian.
+  static const String legalOwnerName = String.fromEnvironment('LEGAL_OWNER_NAME', defaultValue: 'De Rebote');
+  static const String legalContactEmail = String.fromEnvironment('LEGAL_CONTACT_EMAIL', defaultValue: 'contacto@derebote.app');
+
+  // El formato de autorización de representantes, para imprimir y firmar: una página pública del panel web.
+  static const String guardianConsentFormUrl = String.fromEnvironment(
+    'GUARDIAN_CONSENT_FORM_URL',
+    defaultValue: 'https://admin.derebote.app/guardian-consent',
+  );
+
+  // Para eliminar la cuenta desde la web: la misma dirección que se le da a Google Play.
+  static const String accountDeletionUrl = String.fromEnvironment(
+    'ACCOUNT_DELETION_URL',
+    defaultValue: 'https://admin.derebote.app/delete-account',
+  );
+
+  // Día de la última versión del texto de la política: cámbialo cuando cambie el texto.
+  static const String privacyUpdatedOn = '2026-12-27';
+
   // El rol «Administrador» de los clientes: debe coincidir con `app.security.admin-role-id` del backend (y con el
   // `adminRoleId` del panel web). Sirve para reconocer ese rol sin compararlo por nombre, que es editable.
   // `--dart-define=ADMIN_ROLE_ID=...` lo cambia sin tocar código.

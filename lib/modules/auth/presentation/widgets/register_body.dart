@@ -1,11 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:de_rebote/shared/widgets/privacy_notice.dart';
 import 'package:de_rebote/core/constants/app_constants.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 import 'package:de_rebote/core/theme/app_text_styles.dart';
 import 'package:de_rebote/shared/widgets/sport_text_field.dart';
+import 'package:de_rebote/shared/widgets/account_age_fields.dart';
 
 /// El contenido del panel de registro: el título, el correo, la contraseña (con sus reglas a la vista) y su confirmación, el
 /// botón de crear la cuenta y el enlace a iniciar sesión. No guarda estado: lo lleva la página.
@@ -18,6 +20,10 @@ class RegisterBody extends StatelessWidget {
   final TextEditingController emailController;
   final TextEditingController passwordController;
   final TextEditingController confirmPasswordController;
+  final DateTime? birthDate;
+  final ValueChanged<DateTime> onBirthDateChanged;
+  final bool hasGuardianConsent;
+  final ValueChanged<bool> onGuardianConsentChanged;
   final bool showPassword;
   final bool showConfirmPassword;
   final bool isLoading;
@@ -32,6 +38,10 @@ class RegisterBody extends StatelessWidget {
     required this.emailController,
     required this.passwordController,
     required this.confirmPasswordController,
+    required this.birthDate,
+    required this.onBirthDateChanged,
+    required this.hasGuardianConsent,
+    required this.onGuardianConsentChanged,
     required this.showPassword,
     required this.showConfirmPassword,
     required this.isLoading,
@@ -54,6 +64,8 @@ class RegisterBody extends StatelessWidget {
         _buildRegisterButton(context),
         const SizedBox(height: AppSpacing.md),
         _buildSignIn(context),
+        const SizedBox(height: AppSpacing.md),
+        const PrivacyNotice(messageKey: LocaleKeys.privacy_register_notice),
       ],
     );
   }
@@ -131,6 +143,13 @@ class RegisterBody extends StatelessWidget {
               if (value != passwordController.text) return LocaleKeys.register_passwords_do_not_match.tr();
               return null;
             },
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AccountAgeFields(
+            birthDate: birthDate,
+            onBirthDateChanged: onBirthDateChanged,
+            hasGuardianConsent: hasGuardianConsent,
+            onGuardianConsentChanged: onGuardianConsentChanged,
           ),
         ],
       ),

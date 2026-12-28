@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
 import 'package:de_rebote/core/constants/app_constants.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/di/service_locator.dart';
@@ -263,6 +264,11 @@ class _ProfilePageState extends State<ProfilePage> {
           label: LocaleKeys.mobile_profile_language.tr(),
           value: '${language.flag}  ${language.nativeName}',
           onTap: () => showLanguageSheet(context),
+        ),
+        ProfileActionRow(
+          icon: Icons.privacy_tip_outlined,
+          label: LocaleKeys.privacy_title.tr(),
+          onTap: () => _open(AppPages.privacyPolicy()),
         ),
       ],
     );

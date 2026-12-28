@@ -11,6 +11,9 @@ class TeamModel {
   /// backend que aún no la manda. Solo la usa la gestión del administrador.
   final String? organizationId;
 
+  /// Queda fuera del total de equipos del plan (se conservan los creados primero): no se puede inscribir en eventos.
+  final bool isLockedByPlan;
+
   const TeamModel({
     required this.id,
     required this.name,
@@ -18,6 +21,7 @@ class TeamModel {
     this.categoryId,
     this.status,
     this.organizationId,
+    this.isLockedByPlan = false,
   });
 
   factory TeamModel.fromJson(Map<String, dynamic> json) {
@@ -29,6 +33,7 @@ class TeamModel {
       categoryId: reader.optionalString('categoryId'),
       status: reader.optionalString('status'),
       organizationId: reader.optionalString('organizationId'),
+      isLockedByPlan: reader.flag('lockedByPlan'),
     );
   }
 
@@ -46,6 +51,7 @@ class TeamModel {
     String? categoryId,
     String? status,
     String? organizationId,
+    bool? isLockedByPlan,
   }) =>
       TeamModel(
         id: id ?? this.id,
@@ -54,5 +60,6 @@ class TeamModel {
         categoryId: categoryId ?? this.categoryId,
         status: status ?? this.status,
         organizationId: organizationId ?? this.organizationId,
+        isLockedByPlan: isLockedByPlan ?? this.isLockedByPlan,
       );
 }

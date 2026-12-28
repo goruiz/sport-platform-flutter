@@ -39,7 +39,7 @@ const PlanPriceModel proPrice = PlanPriceModel(
   amountCents: 1500,
   currency: 'USD',
   periodDays: 30,
-  termPrices: [TermPriceModel(term: BillingTerm.quarterly, months: 3, amountCents: 4100)],
+  termPrices: [TermPriceModel(term: BillingTerm.quarterly, months: 3, amountCents: 4100, discountPercent: 8)],
 );
 
 void main() {
@@ -122,10 +122,8 @@ void main() {
       expect(getTermAmountCents(proPrice, BillingTerm.annual), 1500 * 12);
     });
 
-    test('el ahorro es un entero y solo existe si abarata', () {
-      expect(getTermSavingPercent(termAmountCents: 4100, monthlyAmountCents: 1500, months: 3), 9);
-      expect(getTermSavingPercent(termAmountCents: 4500, monthlyAmountCents: 1500, months: 3), isNull);
-      expect(getTermSavingPercent(termAmountCents: 4490, monthlyAmountCents: 1500, months: 3), isNull);
+    test('un plazo sin precio propio no tiene descuento que mostrar', () {
+      expect(getTermDiscountPercent(proPrice, BillingTerm.annual), isNull);
     });
   });
 
@@ -232,7 +230,7 @@ void main() {
     test('el borrador refleja lo que ya tiene el plan', () {
       final draft = buildPlanEditDraft(offer);
       expect(draft.price, 15);
-      expect(draft.termPrices[BillingTerm.quarterly], 41);
+      expect(draft.termDiscounts[BillingTerm.quarterly], 8);
       expect(draft.limits, {PlanFeature.maxActiveEvents: 10});
       expect(draft.capabilities, {PlanCapability.exportReports});
     });
@@ -244,7 +242,7 @@ void main() {
         price: 20,
         currency: 'usd',
         periodDays: 30,
-        termPrices: const {BillingTerm.annual: 200},
+        termDiscounts: const {BillingTerm.annual: 20},
         limits: const {PlanFeature.maxTeamsPerEvent: 32},
         capabilities: const {PlanCapability.advancedFormats},
       );
@@ -253,8 +251,8 @@ void main() {
       expect(json['description'], 'Todo incluido');
       expect(json['priceCents'], 2000);
       expect(json['currency'], 'USD');
-      expect(json['termPrices'], [
-        {'term': 'ANNUAL', 'priceCents': 20000},
+      expect(json['termDiscounts'], [
+        {'term': 'ANNUAL', 'discountPercent': 20},
       ]);
       expect(json['limits'], [
         {'feature': 'MAX_TEAMS_PER_EVENT', 'value': 32},
@@ -269,7 +267,7 @@ void main() {
         price: 5,
         currency: 'USD',
         periodDays: 30,
-        termPrices: const {BillingTerm.annual: 50},
+        termDiscounts: const {BillingTerm.annual: 50},
         limits: const {},
         capabilities: const {},
       );
@@ -277,7 +275,7 @@ void main() {
       expect(json['priceCents'], isNull);
       expect(json['currency'], isNull);
       expect(json['periodDays'], isNull);
-      expect(json['termPrices'], isNull);
+      expect(json['termDiscounts'], isNull);
     });
 
     test('valida moneda, precio, período y límite', () {
@@ -290,6 +288,24 @@ void main() {
       expect(isPlanLimitValid(0), isFalse);
       expect(isPlanLimitValid(100000), isTrue);
       expect(isPlanLimitValid(100001), isFalse);
+    });
+  });
+
+  group('precio con descuento', () {
+    test('aplica el descuento a los meses del plazo y lo baja a un importe terminado en .99', () {
+      expect(getDiscountedTermCents(monthlyAmountCents: 799, months: 12, discountPercent: 20), 7599);
+      expect(getDiscountedTermCents(monthlyAmountCents: 1499, months: 3, discountPercent: 10), 3999);
+      expect(getDiscountedTermCents(monthlyAmountCents: 1999, months: 12, discountPercent: 20), 19099);
+    });
+
+    test('se muestra el descuento escrito, aunque el precio en .99 ahorre un poco más', () {
+      const price = PlanPriceModel(
+        amountCents: 799,
+        currency: 'USD',
+        periodDays: 30,
+        termPrices: [TermPriceModel(term: BillingTerm.quarterly, months: 3, amountCents: 2099, discountPercent: 10)],
+      );
+      expect(getTermDiscountPercent(price, BillingTerm.quarterly), 10);
     });
   });
 
@@ -306,8 +322,9 @@ void main() {
       );
       final lines = buildPlanUsageLines(subscription);
       expect(lines.map((line) => line.feature), PlanFeature.values);
-      expect(lines.first.usedFraction, 1);
-      expect(lines.first.hasLockedItems, isTrue);
+      final events = lines.firstWhere((line) => line.feature == PlanFeature.maxActiveEvents);
+      expect(events.usedFraction, 1);
+      expect(events.hasLockedItems, isTrue);
       expect(lines.last.used, 0);
       expect(lines.last.usedFraction, isNull);
     });
@@ -328,8 +345,8 @@ void main() {
           'currency': 'USD',
           'periodDays': 30,
           'termPrices': [
-            {'term': 'ANNUAL', 'months': 12, 'amountCents': 15000},
-            {'term': 'DECADE', 'months': 120, 'amountCents': 1},
+            {'term': 'ANNUAL', 'months': 12, 'amountCents': 15000, 'discountPercent': 16},
+            {'term': 'DECADE', 'months': 120, 'amountCents': 1, 'discountPercent': 1},
           ],
         },
       });

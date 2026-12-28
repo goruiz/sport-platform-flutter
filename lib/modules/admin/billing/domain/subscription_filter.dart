@@ -8,6 +8,9 @@ enum SubscriptionFilter {
   basic(PlanTier.basic),
   pro(PlanTier.pro),
   league(PlanTier.league),
+  national(PlanTier.national),
+  nationalPlus(PlanTier.nationalPlus),
+  custom(PlanTier.custom),
 
   /// Un plan de pago que termina en pocos días, o que ya terminó y está en días de gracia.
   expiringSoon(null);

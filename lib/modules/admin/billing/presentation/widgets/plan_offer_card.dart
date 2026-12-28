@@ -4,8 +4,8 @@ import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
-import 'package:de_rebote/modules/admin/billing/domain/money_rules.dart';
 import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
 import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
 import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
@@ -26,7 +26,6 @@ class PlanOfferCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final price = offer.price;
-    final description = offer.description;
     return AppCard(
       accent: isCurrent ? palette.action : null,
       child: Column(
@@ -39,16 +38,9 @@ class PlanOfferCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            price == null
-                ? LocaleKeys.admin_billing_plans_free_price.tr()
-                : '${formatMoney(price.amountCents, price.currency, locale)} ${LocaleKeys.admin_billing_plans_per_period.tr(namedArgs: {'period': describeDuration(price.periodDays, DurationUnit.day)})}',
-            style: AppTextStyles.sectionTitle.copyWith(color: palette.ink),
-          ),
-          if (description != null && description.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(description, style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
-          ],
+          Text(describePlanPrice(offer, locale), style: AppTextStyles.sectionTitle.copyWith(color: palette.ink)),
+          const SizedBox(height: AppSpacing.xs),
+          Text(describePlanDescription(offer), style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
           if (price != null && price.termPrices.isNotEmpty) ..._terms(palette),
           ..._limits(palette),
           ..._capabilities(palette),
@@ -63,13 +55,23 @@ class PlanOfferCard extends StatelessWidget {
 
   List<Widget> _terms(AppPalette palette) => [
     _sectionTitle(LocaleKeys.admin_billing_plans_section_terms.tr(), palette),
-    for (final line in describeTerms(offer.price!, locale)) Text(line, style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
+    for (final term in describeTerms(offer.price!, locale)) _term(term, palette),
   ];
+
+  Widget _term(PlanTermText term, AppPalette palette) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+    child: Column(
+      children: [
+        _line(label: term.name, value: term.price, palette: palette),
+        if (term.saving != null) Align(alignment: Alignment.centerLeft, child: StatusPill(label: term.saving!, tone: StatusTone.ok)),
+      ],
+    ),
+  );
 
   List<Widget> _limits(AppPalette palette) => [
     _sectionTitle(LocaleKeys.admin_billing_plans_section_limits.tr(), palette),
     for (final feature in PlanFeature.values)
-      _line(label: feature.translationKey.tr(), value: describeLimit(offer.limitOf(feature)), palette: palette),
+      _line(label: feature.translationKey.tr(), value: describeOfferLimit(offer, feature), palette: palette),
   ];
 
   List<Widget> _capabilities(AppPalette palette) => [

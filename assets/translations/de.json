@@ -369,9 +369,16 @@
       "MALE": "Männlich",
       "FEMALE": "Weiblich"
     },
+    "birth_date_below_minimum": "Du musst mindestens {} Jahre alt sein, um ein Konto zu nutzen.",
+    "guardian_consent": "Ich habe die Erlaubnis meiner Mutter, meines Vaters oder meines gesetzlichen Vertreters.",
+    "guardian_consent_hint": "Dein Vertreter muss außerdem die Einverständniserklärung unterschreiben und dem Veranstalter geben.",
+    "guardian_consent_form": "Einverständniserklärung ansehen",
+    "guardian_consent_missing": "Zum Fortfahren brauchst du die Erlaubnis deines Vertreters.",
     "errors": {
       "INVALID_GENDER": "Wählen Sie eines der angebotenen Geschlechter.",
-      "INVALID_BIRTH_DATE": "Das Geburtsdatum ist ungültig."
+      "INVALID_BIRTH_DATE": "Das Geburtsdatum ist ungültig.",
+      "BELOW_MINIMUM_AGE": "Du bist nicht alt genug, um ein Konto zu nutzen.",
+      "GUARDIAN_CONSENT_REQUIRED": "Die Erlaubnis deiner Mutter, deines Vaters oder deines gesetzlichen Vertreters fehlt."
     }
   },
   "settings": {
@@ -2481,7 +2488,10 @@
         "free": "Kostenlos",
         "pro": "Pro",
         "basic": "Basis",
-        "league": "Liga"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "Individuell"
       },
       "state": {
         "trial": "Kostenlose Testphase",
@@ -2506,10 +2516,12 @@
         "feature_duplicated": "Ein Limit ist doppelt.",
         "invalid_payment_method": "Diese Zahlungsart ist nicht gültig.",
         "amount_out_of_range": "Gib einen Betrag größer als 0 ein.",
-        "until_out_of_range": "Wähle einen gültigen Tag: bei einer Verlängerung nach dem bereits abgedeckten (bei einem Tarifwechsel darf es derselbe sein) und höchstens zwei Jahre ab heute.",
+        "until_out_of_range": "Wähle einen gültigen Tag: bei einer Verlängerung nach dem bereits abgedeckten (bei einem Wechsel des Tarifs oder der Teamanzahl darf es derselbe sein) und höchstens zwei Jahre ab heute.",
         "unknown_capability": "Dieser Tarifbestandteil existiert nicht.",
         "unknown_term": "Dieser Zeitraum existiert nicht.",
-        "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt."
+        "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt.",
+        "discount_out_of_range": "Geben Sie eine ganze Prozentzahl von 1 bis 90 ein oder lassen Sie das Feld leer.",
+        "team_limit_out_of_range": "Gib eine Anzahl von Teams zwischen 1 und 100000 ein."
       },
       "payments": {
         "organization": "Organisation",
@@ -2555,6 +2567,7 @@
         "shortcuts_label": "Zum Datum addieren:",
         "shortcut": "+{period}",
         "shortcut_with_price": "{label} · {price}",
+        "shortcut_with_saving": "{label} · {price} · {percent} % weniger",
         "courtesy_hint": "Kostenlos: ohne Betrag.",
         "courtesy_note": "Grund der Kulanz (Pflicht)",
         "courtesy_note_placeholder": "Warum der Tarif kostenlos gewährt wird…",
@@ -2566,13 +2579,15 @@
         "history_all": "Alle anzeigen",
         "history_empty": "Noch keine Zahlungen.",
         "plan_hint": "Wähle den letzten Tag des Tarifs {plan}. Am Tag danach fällt sie von selbst auf Kostenlos zurück, ohne dass etwas gelöscht wird. Es wird im Zahlungsverlauf festgehalten, auch bei einer Kulanz.",
-        "apply_plan": "{plan} aktivieren"
+        "apply_plan": "{plan} aktivieren",
+        "team_limit": "Anzahl enthaltener Teams"
       },
       "confirm": {
         "activate": {
           "message": "Den Tarif {plan} für {organization} bis zum {date} aktivieren?",
           "detail": "Eine Zahlung von {amount} ({method}) wird im Verlauf erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
           "detail_courtesy": "Es wird als Kulanz ohne Kosten erfasst. Der {date} ist der letzte Tag: am Tag danach kehrt sie von selbst zu Kostenlos zurück.",
+          "team_limit": "Enthaltene Teams: {count}.",
           "confirm": "Ja, Tarif aktivieren"
         },
         "free": {
@@ -2596,20 +2611,20 @@
         "title": "Mein Tarif",
         "subtitle": "Dein Tarif, die verbleibende Zeit und deine Zahlungen",
         "current_plan": "Aktueller Tarif",
-        "grace_notice": "Dein Tarif ist abgelaufen. Du behältst ihn bis zum {date}; zahle, um nicht auf Kostenlos zurückzufallen.",
+        "grace_notice": "Dein Tarif ist abgelaufen. Du behältst ihn bis zum {date}; verlängere ihn im Web-Panel, um nicht auf Kostenlos zurückzufallen.",
         "covered_until": "Abgedeckt bis",
         "days_left": "Verbleibende Tage",
         "unlimited": "Unbegrenzt",
-        "renewal_hint": "Wenn du vor Ablauf zahlst, werden die Tage zu den verbleibenden addiert.",
-        "forced_hint": "Dein Tarif wurde vom Plattformadministrator festgelegt, du musst nichts zahlen.",
+        "renewal_hint": "Wenn du vor Ablauf verlängerst, werden die Tage zu den verbleibenden addiert.",
+        "forced_hint": "Dein Tarif wurde vom Plattformadministrator festgelegt.",
         "payments_title": "Meine Zahlungen",
         "payments_empty": "Du hast noch keine Zahlungen.",
         "errors": {
           "load": "Dein Tarif konnte nicht gelesen werden."
         },
-        "trial_notice": "Du bist in deiner kostenlosen Testphase: Alles ist bis zum {date} enthalten. Danach wechselst du in den kostenlosen Tarif, es sei denn, du zahlst einen Tarif.",
-        "how_to_pay_title": "So wechselst du den Tarif oder verlängerst",
-        "how_to_pay": "Die Zahlung erfolgt direkt beim Administrator der Plattform, per Überweisung oder bar; der Preis jedes Tarifs steht unten. Sobald er sie erhalten hat, aktiviert er deinen Tarif und du siehst hier deine Tage."
+        "trial_notice": "Du bist in deiner kostenlosen Testphase: Alles ist bis zum {date} enthalten. Danach wechselst du in den kostenlosen Tarif, es sei denn, du wechselst den Tarif im Web-Panel.",
+        "change_plan_title": "So wechselst du den Tarif oder verlängerst",
+        "change_plan": "Um den Tarif zu wechseln oder zu verlängern, melde dich im Web-Panel von De Rebote an."
       },
       "overview": {
         "title": "Zahlungen und Tarife",
@@ -2638,6 +2653,8 @@
       "plans": {
         "title": "Was jeder Tarif enthält",
         "free_price": "Kostenlos",
+        "price_on_request": "Preis auf Anfrage",
+        "agreed_limit": "Nach Vereinbarung",
         "per_period": "für {period}",
         "current": "Dein Tarif",
         "unlimited": "Unbegrenzt",
@@ -2646,8 +2663,8 @@
         "edit": "Tarif bearbeiten",
         "included": "Enthalten",
         "not_included": "Nicht enthalten",
-        "term_line": "{term} ({duration}): {price}",
-        "term_line_saving": "{term} ({duration}): {price} · {percent} % sparen",
+        "term_name": "{term} ({duration})",
+        "term_saving": "{percent} % weniger",
         "section_terms": "Preise nach Laufzeit",
         "section_limits": "Limits",
         "section_includes": "Enthält"
@@ -2658,8 +2675,18 @@
         "annual": "Jährlich",
         "duration": "{months} Monate"
       },
+      "plan_description": {
+        "free": "Um die Plattform mit einem kleinen Wettbewerb kennenzulernen.",
+        "basic": "Für kleine Turniere.",
+        "pro": "Für alle, die mehrere Turniere gleichzeitig organisieren.",
+        "league": "Für Ligen mit vielen Teams und Spielstätten.",
+        "national": "Für Organisationen mit vielen Turnieren gleichzeitig.",
+        "national_plus": "Für die größten Organisationen.",
+        "custom": "Ein Tarif mit Angebot, passend zur Größe deiner Organisation."
+      },
       "plan_features": {
         "max_active_events": "Aktive Events",
+        "max_teams": "Teams insgesamt",
         "max_teams_per_event": "Teams pro Event",
         "max_sport_complexes": "Sportanlagen",
         "max_administrators": "Administratoren"
@@ -2674,11 +2701,10 @@
         "price": "Preis pro Zahlung",
         "currency": "Währung (3 Buchstaben)",
         "period_days": "Tage, die eine Zahlung abdeckt",
-        "terms_title": "Preis nach Zeitraum",
-        "terms_hint": "Biete einen Sonderpreis für alle, die mehrere Monate auf einmal zahlen. Lässt du einen Zeitraum leer, gibt es kein Angebot: Er kostet den üblichen Preis mal seine Monate.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Entspricht {monthly} pro Monat",
-        "term_equivalent_saving": "Entspricht {monthly} pro Monat · {percent} % sparen",
+        "terms_title": "Rabatt je Zeitraum",
+        "terms_hint": "Geben Sie den Rabatt auf den Monatspreis in Prozent ein: Der Preis wird berechnet und endet auf ,99. Ein leeres Feld nutzt den Standard: vierteljährlich {quarterly} %, halbjährlich {semiannual} % und jährlich {annual} %.",
+        "term_discount": "{term} ({duration}): Rabatt in %",
+        "term_equivalent": "Preis: {price} · {percent} % weniger",
         "limits_title": "Limits",
         "limits_hint": "Hake die Limits dieses Tarifs an und gib ihren Wert ein. Ein Limit ohne Haken ist unbegrenzt.",
         "save": "Tarif speichern",
@@ -2687,7 +2713,8 @@
         },
         "capabilities_title": "Was enthalten ist",
         "capabilities_hint": "Hake an, was dieser Tarif enthält. Was ohne Haken bleibt, steht den Organisationen mit diesem Tarif nicht zur Verfügung.",
-        "limit_value": "Wert"
+        "limit_value": "Wert",
+        "quoted_hint": "Dieser Tarif hat keinen Listenpreis: Er wird für jede Organisation angeboten, und seine Teams werden beim Aktivieren eingetragen."
       },
       "payment_method": {
         "manual_transfer": "Überweisung",
@@ -2736,7 +2763,8 @@
         "complexes": "Dein Tarif hat das Maximum an Sportanlagen erreicht. Wechsle zu einem höheren Tarif, um weitere zu erstellen.",
         "administrators": "Dein Tarif hat das Maximum an Administratoren erreicht. Wenn du das Konto gerade erstellt hast, wurde es ohne die Administratorrolle gespeichert. Wechsle zu einem höheren Tarif, um weitere hinzuzufügen.",
         "format": "Dieses Event-Format ist in deinem Tarif nicht enthalten. Wechsle zu einem höheren Tarif, um es zu nutzen.",
-        "export": "Dein Tarif enthält keinen Export von Berichten (PDF und Excel). Wechsle zu einem höheren Tarif."
+        "export": "Dein Tarif enthält keinen Export von Berichten (PDF und Excel). Wechsle zu einem höheren Tarif.",
+        "total_teams": "Dein Tarif hat das Maximum an Teams insgesamt erreicht. Wechsle zu einem höheren Tarif, um mehr aktive Teams zu haben."
       },
       "plan_lock": {
         "badge": "Außerhalb deines Tarifs",
@@ -2752,7 +2780,8 @@
           "badge_hint": "Dein aktueller Tarif deckt weniger Sportanlagen ab. Diese Anlage kann nicht bearbeitet werden, bis du deinen Tarif wieder aktivierst."
         },
         "teams": {
-          "badge_hint": "Dein aktueller Tarif deckt weniger Teams pro Veranstaltung ab. Der Spielplan kann nicht erzeugt werden, solange dieses Team angemeldet bleibt."
+          "badge_hint": "Dein aktueller Tarif deckt dieses Team nicht ab (Grenze pro Veranstaltung oder insgesamt). Der Spielplan kann nicht erzeugt werden, solange es angemeldet bleibt.",
+          "team_badge_hint": "Dein Tarif deckt insgesamt weniger Teams ab. Dieses Team kann erst wieder angemeldet werden, wenn der Tarif es abdeckt."
         },
         "notice": {
           "action": "Meinen Tarif ansehen",
@@ -2766,13 +2795,13 @@
           },
           "grace": {
             "title": "Dein Tarif ist abgelaufen.",
-            "text": "Du behältst ihn bis zum {date}. Zahle vorher, um nicht zu Kostenlos zurückzufallen und den Zugriff auf das Vorhandene nicht zu verlieren."
+            "text": "Du behältst ihn bis zum {date}. Verlängere ihn vorher im Web-Panel, um nicht zu Kostenlos zurückzufallen und den Zugriff auf das Vorhandene nicht zu verlieren."
           }
         },
         "errors": {
           "admin_locked": "Dein Konto ist schreibgeschützt, weil der Tarif deiner Organisation weniger Administratoren abdeckt. Aktiviere den Tarif wieder oder lösche überzählige Administratoren.",
           "item_locked": "Das ist gesperrt, weil dein aktueller Tarif es nicht mehr abdeckt. Aktiviere deinen Tarif wieder, um es zu verwalten; bis dahin kannst du es nur löschen.",
-          "teams_over_limit": "Diese Veranstaltung hat mehr Teams, als dein Tarif abdeckt. Entferne die überzähligen (die zuletzt angemeldeten) oder wechsle zu einem höheren Tarif."
+          "teams_over_limit": "Diese Veranstaltung enthält Teams, die dein Tarif nicht abdeckt (pro Veranstaltung oder insgesamt). Entferne sie oder wechsle in einen höheren Tarif."
         }
       }
     }
@@ -2781,5 +2810,77 @@
     "title": "Veranstaltung nicht verfügbar",
     "badge": "Nicht verfügbar",
     "EVENT_UNAVAILABLE": "Auf diese Veranstaltung kannst du vorübergehend nicht zugreifen, weil die verantwortliche Organisation ein Problem hat. Bitte versuche es später erneut."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "link": "Datenschutzerklärung",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "back": "Zurück",
+    "register_notice": "Mit der Registrierung akzeptierst du unsere",
+    "use_notice": "Mit der Nutzung der App akzeptierst du unsere",
+    "sections": {
+      "acceptance": {
+        "title": "Zustimmung",
+        "body": "Diese Erklärung beschreibt, wie {owner} („De Rebote“, „wir“) deine Daten verarbeitet, und regelt die Nutzung der App und der Website.\nMit Registrierung, Anmeldung oder jeder Nutzung von De Rebote, auch ohne Konto, akzeptierst du diese Erklärung und willigst in die beschriebene Verarbeitung ein. Andernfalls nutze den Dienst nicht."
+      },
+      "data": {
+        "title": "Verarbeitete Daten",
+        "body": "• Konto: Vor- und Nachnamen, E-Mail, verschlüsseltes Passwort, Geschlecht und Geburtsdatum.\n• Kinder unter 15 Jahren: das Datum, an dem sie erklärt haben, die Erlaubnis ihres Vertreters zu haben.\n• Spielerprofil: Telefon und Foto, wenn du sie angibst.\n• Sportliche Aktivität: Teams, Kategorien, Spiele, Anwesenheit, Tore, Karten, Fouls, Statistiken und Einsprüche.\n• Veranstalter: Daten der Organisation, Standorte der Plätze, gebuchte Tarife und Änderungsprotokoll.\n• Technische Daten: IP-Adresse, Zugriffsdatum und Serverprotokolle.\nKamera oder Galerie werden nur genutzt, wenn du ein Foto wählst. Die mobile App greift nicht auf deinen Standort zu. Sitzung und Einstellungen werden auf deinem Gerät gespeichert."
+      },
+      "usage": {
+        "title": "Zwecke",
+        "body": "Konto anlegen und schützen, Meisterschaften durchführen, Ergebnisse und Statistiken zeigen, Kategorievorgaben prüfen, Service-E-Mails senden, Missbrauch verhindern, die Plattform verbessern, Gesetze einhalten und unsere Rechte verteidigen.\nWir verkaufen deine Daten nicht und zeigen keine Werbung Dritter."
+      },
+      "sharing": {
+        "title": "Empfänger",
+        "body": "• Veranstalter, Teamverantwortliche und Mitglieder deines Teams können Name, Foto, Kontaktdaten und sportliche Aktivität sehen.\n• Bei öffentlichen Veranstaltungen können andere Nutzer Name und Statistiken sehen.\n• Dienstleister: Hosting (Railway und Cloudflare), E-Mail und Karten (OpenStreetMap, erhält deine IP-Adresse).\n• Behörden, wenn Gesetz oder Anordnung es verlangen.\n• Wer das Projekt übernimmt oder fortführt, mit demselben Schutz.\nDiese Dienstleister können außerhalb Ecuadors sitzen. Mit der Nutzung stimmst du dieser Übermittlung zu."
+      },
+      "deletion": {
+        "title": "Speicherung und Löschung des Kontos",
+        "body": "Wir speichern deine Daten, solange dein Konto besteht oder es die Zwecke dieser Erklärung erfordern.\nSo löschst du es: in der App unter Profil → Konto löschen oder im Web über den Link unten. Wenn du Administrator bist, schreib uns von der E-Mail deines Kontos an {email}.\nBeim Löschen entfernen wir Name, E-Mail, Passwort, Telefon und Foto und nehmen dich aus deinen Teams. Wir können Sporthistorie ohne deinen Namen, nicht mehr identifizierende Daten (etwa Geschlecht oder Geburtsdatum), Prüf- und Zahlungsprotokolle, befristete Sicherungskopien und gesetzlich Vorgeschriebenes aufbewahren."
+      },
+      "rights": {
+        "title": "Deine Rechte",
+        "body": "Du kannst Auskunft, Berichtigung, Aktualisierung, Löschung, Widerspruch, Einschränkung und Übertragbarkeit unter {email} verlangen. Wir können einen Identitätsnachweis erbitten. Wir antworten innerhalb der gesetzlichen Fristen.\nDu kannst dich auch bei der Datenschutzbehörde deines Landes beschweren."
+      },
+      "security": {
+        "title": "Sicherheit",
+        "body": "Wir treffen angemessene Maßnahmen wie verschlüsselte Verbindungen und geschützte Passwörter. Kein System ist völlig sicher; unbefugte Zugriffe können wir nicht ausschließen.\nDu bist für dein Passwort, deine Geräte und alles verantwortlich, was über dein Konto geschieht."
+      },
+      "minors": {
+        "title": "Minderjährige",
+        "body": "De Rebote richtet sich an Personen ab 13 Jahren. Kinder unter 13 Jahren dürfen weder ein Konto haben noch die Anwendung nutzen.\nWer 13 oder 14 Jahre alt ist, braucht die Erlaubnis der Mutter, des Vaters oder des gesetzlichen Vertreters: Sie wird bei der Registrierung erklärt, und der Vertreter unterschreibt die Einverständniserklärung.\nAn Meisterschaften dürfen Minderjährige teilnehmen. Vor ihrer Anmeldung muss dem Veranstalter die vom Vertreter unterschriebene Einverständniserklärung vorliegen; er allein ist dafür verantwortlich, sie einzuholen, aufzubewahren und auf Verlangen vorzulegen.\nWer einen Minderjährigen registriert oder einlädt, erklärt, diese Erlaubnis zu haben, und übernimmt dafür die Verantwortung."
+      },
+      "conduct": {
+        "title": "Zulässige Nutzung",
+        "body": "Verboten sind das Auftreten als andere Person, falsche, beleidigende oder rechtswidrige Inhalte, die zweckfremde Nutzung fremder Daten, Angriffe auf die Plattform, ihr Kopieren und die Schädigung Dritter.\nFür deine Inhalte und deine Nutzung bist allein du verantwortlich. Bei Verstößen oder Risiken können wir ohne Vorankündigung Inhalte entfernen und Konten sperren oder löschen."
+      },
+      "organizers": {
+        "title": "Verantwortung der Veranstalter",
+        "body": "Jeder Veranstalter verantwortet seine Meisterschaften: Regeln, Anmeldungen, Ergebnisse, Strafen, Gebühren, Preise, Anlagen und Sicherheit der Teilnehmenden.\nEr verantwortet auch die Daten anderer, die er erfasst oder einsieht, und deren Einwilligung. De Rebote stellt nur das Werkzeug bereit und organisiert oder überwacht keine Veranstaltungen."
+      },
+      "liability": {
+        "title": "Haftungsbeschränkung",
+        "body": "Der Dienst wird „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne Gewähr für ununterbrochene, richtige oder fehlerfreie Funktion.\nSoweit gesetzlich zulässig, haftet {owner} nicht für:\n• Verletzungen, Unfälle, Auseinandersetzungen, Diebstahl oder Schäden bei Spielen, Veranstaltungen oder auf Anlagen;\n• Missbrauch des Dienstes oder Handlungen von Nutzern, Veranstaltern oder Dritten;\n• falsche Angaben, Ergebnisse oder Tabellen sowie Streitigkeiten oder Absprachen zwischen Nutzern;\n• Zahlungen, Gebühren oder Preise zwischen Veranstaltern und Teilnehmenden;\n• Ausfälle, Datenverlust, Störungen bei Dienstleistern oder unbefugte Zugriffe;\n• mittelbare Schäden, entgangenen Gewinn oder entgangene Chancen.\nBesteht dennoch eine Haftung, ist sie auf deine Zahlungen der letzten 3 Monate begrenzt, ohne Zahlungen auf null. Sofern das Gesetz nichts anderes bestimmt, werden bezahlte Tarife nicht erstattet."
+      },
+      "indemnity": {
+        "title": "Freistellung",
+        "body": "Du stellst {owner} von Ansprüchen, Bußgeldern, Schäden und Kosten frei, die aus deiner Nutzung, von dir erfassten Daten oder Inhalten, von dir organisierten Veranstaltungen oder deinem Verstoß gegen diese Erklärung oder das Gesetz entstehen."
+      },
+      "service": {
+        "title": "Änderung und Einstellung des Dienstes",
+        "body": "Wir können den Dienst, seine Funktionen oder Tarife jederzeit ändern, aussetzen oder einstellen. Bewahre eine eigene Kopie wichtiger Informationen auf."
+      },
+      "law": {
+        "title": "Anwendbares Recht",
+        "body": "Es gilt das Recht der Republik Ecuador einschließlich des Datenschutzgesetzes (Ley Orgánica de Protección de Datos Personales). Streitigkeiten entscheiden nach einem Einigungsversuch die Gerichte in Quito.\nUnabdingbare gesetzliche Rechte bleiben unberührt. Ist ein Teil unwirksam, gilt der Rest weiter."
+      },
+      "changes": {
+        "title": "Änderungen dieser Erklärung",
+        "body": "Wir können diese Erklärung ändern. Es gilt die hier veröffentlichte Fassung; die weitere Nutzung gilt als Zustimmung."
+      }
+    },
+    "consent_form_link": "Einverständniserklärung für Minderjährige ansehen",
+    "delete_account_link": "Mein Konto löschen"
   }
 }

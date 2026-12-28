@@ -20,6 +20,7 @@ class PaymentsList extends StatelessWidget {
   final String emptyMessage;
   final String locale;
   final bool showOrganization;
+  final bool showsHowItWasPaid;
   final VoidCallback onRetry;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
@@ -33,6 +34,7 @@ class PaymentsList extends StatelessWidget {
     required this.emptyMessage,
     required this.locale,
     this.showOrganization = false,
+    this.showsHowItWasPaid = true,
     required this.onRetry,
     required this.onPrevious,
     required this.onNext,
@@ -51,7 +53,12 @@ class PaymentsList extends StatelessWidget {
         for (final payment in current.content)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-            child: PaymentTile(payment: payment, locale: locale, showOrganization: showOrganization),
+            child: PaymentTile(
+              payment: payment,
+              locale: locale,
+              showOrganization: showOrganization,
+              showsHowItWasPaid: showsHowItWasPaid,
+            ),
           ),
         AdminPaginationBar(
           firstNumber: current.firstNumber,

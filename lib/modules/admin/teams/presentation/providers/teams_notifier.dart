@@ -122,14 +122,31 @@ class TeamsNotifier extends ChangeNotifier {
 
   Future<TeamModel> update(String id, Map<String, dynamic> request) async {
     final updated = await _teams.update(id, request);
+    final hadLockedTeams = _hasLockedTeams;
     _items = [for (final item in _items) item.id == id ? updated : item];
     notifyListeners();
+    if (hadLockedTeams) await _rereadLocks();
     return updated;
   }
 
   Future<void> delete(String id) async {
     await _teams.delete(id);
+    final hadLockedTeams = _hasLockedTeams;
     _items = _items.where((item) => item.id != id).toList();
     notifyListeners();
+    if (hadLockedTeams) await _rereadLocks();
+  }
+
+  bool get _hasLockedTeams => _items.any((team) => team.isLockedByPlan);
+
+  /// Cuál queda fuera del plan solo lo dice la lista, y cambia al borrar un equipo o desactivarlo. Se relee sin mostrar la
+  /// carga; si falla, la acción ya se hizo y la lista se queda como está.
+  Future<void> _rereadLocks() async {
+    try {
+      _items = await _teams.getAll();
+      notifyListeners();
+    } catch (error) {
+      AppLogger.warning('TeamsNotifier._rereadLocks', error);
+    }
   }
 }

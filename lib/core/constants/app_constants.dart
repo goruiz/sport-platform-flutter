@@ -37,7 +37,12 @@ enum AppConstants<T extends Object> {
   // La edad más alta que puede tener una persona (`app.people.max-age-years` del backend: una fecha de nacimiento más
   // antigua se rechaza) y la edad con la que abre el selector de la fecha de nacimiento.
   maxPersonAgeYears<int>(120),
-  birthDatePickerInitialAgeYears<int>(18);
+  birthDatePickerInitialAgeYears<int>(18),
+
+  // Desde qué edad se puede tener una cuenta y hasta cuál hace falta la autorización de un representante
+  // (`app.accounts.minimum-age` y `app.accounts.guardian-consent-age` del backend: si cambian allá, cambian aquí).
+  minAccountAgeYears<int>(13),
+  guardianConsentAgeYears<int>(15);
 
   const AppConstants(this.value);
 

@@ -1,5 +1,6 @@
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/constants/app_constants.dart';
+import 'package:de_rebote/core/utils/account_age_rules.dart';
 
 // Reglas de la fecha de nacimiento. Funciones puras: las usan el formulario de perfil y el registro por invitación.
 //
@@ -12,13 +13,15 @@ import 'package:de_rebote/core/constants/app_constants.dart';
 enum BirthDateIssue {
   empty,
   inTheFuture,
-  tooOld;
+  tooOld,
+  belowMinimumAge;
 
   /// La clave de traducción del motivo. Que esté vacía lo dice cada pantalla con su propio texto («Requerido»).
   String? get translationKey => switch (this) {
     BirthDateIssue.empty => null,
     BirthDateIssue.inTheFuture => LocaleKeys.profile_birth_date_future,
     BirthDateIssue.tooOld => LocaleKeys.profile_birth_date_too_old,
+    BirthDateIssue.belowMinimumAge => LocaleKeys.profile_birth_date_below_minimum,
   };
 }
 
@@ -41,6 +44,7 @@ BirthDateIssue? checkBirthDate(DateTime? value, {required DateTime today}) {
   final day = dateOnly(value);
   if (day.isAfter(dateOnly(today))) return BirthDateIssue.inTheFuture;
   if (day.isBefore(oldestBirthDate(dateOnly(today)))) return BirthDateIssue.tooOld;
+  if (isBelowMinimumAccountAge(day, today: dateOnly(today))) return BirthDateIssue.belowMinimumAge;
   return null;
 }
 

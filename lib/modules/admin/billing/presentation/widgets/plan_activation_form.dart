@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_input_decoration.dart';
@@ -20,14 +21,14 @@ import 'package:de_rebote/modules/admin/billing/domain/plan_tier.dart';
 import 'package:de_rebote/modules/admin/billing/presentation/billing_wording.dart';
 import 'package:de_rebote/modules/admin/billing/domain/billing_error_code.dart';
 
-/// El formulario para activar un plan de pago a mano: forma de pago, monto, último día del plan (con atajos), nota y un
-/// resumen de lo que va a pasar. No envía nada: al pulsar el botón entrega el cambio ([onSubmit]) y quien lo abrió pide la
-/// confirmación. Se recrea (con otra `key`) al cambiar de plan, porque el precio y la fecha mínima dependen de él.
+/// El formulario para activar un plan de pago a mano: los equipos incluidos (solo en «A medida»), forma de pago, monto, último
+/// día del plan (con atajos), nota y un resumen de lo que va a pasar. No envía nada: al pulsar el botón entrega el cambio
+/// ([onSubmit]) y quien lo abrió pide la confirmación. Se recrea (con otra `key`) al cambiar de plan, porque el precio y la fecha mínima dependen de él.
 class PlanActivationForm extends StatefulWidget {
   final OrganizationSubscriptionModel subscription;
   final PlanTier plan;
 
-  /// El precio del plan elegido; null si no se pudo leer el catálogo.
+  /// El precio del plan elegido; null si el plan no lo tiene o si no se pudo leer el catálogo.
   final PlanPriceModel? price;
   final String today;
   final int graceDays;
@@ -54,11 +55,22 @@ class PlanActivationForm extends StatefulWidget {
 class _PlanActivationFormState extends State<PlanActivationForm> {
   final _amount = TextEditingController();
   final _note = TextEditingController();
+  late final _teamLimit = TextEditingController(text: _agreedTeamLimit);
   ManualPaymentMethod _method = ManualPaymentMethod.transfer;
   late String _until;
-  late final String _earliest = getEarliestUntilDay(widget.subscription, widget.today, widget.plan);
   late final String _latest = getLatestUntilDay(widget.today);
   bool _showErrors = false;
+
+  /// Los equipos que ya tiene acordados la organización, para no volver a escribirlos al renovar.
+  String get _agreedTeamLimit {
+    final isSamePlan = widget.subscription.plan == widget.plan;
+    return isSamePlan ? '${widget.subscription.customTeamLimit ?? ''}' : '';
+  }
+
+  int? get _typedTeamLimit => int.tryParse(_teamLimit.text.trim());
+
+  /// Depende de los equipos escritos: acordar otro número permite conservar el último día.
+  String get _earliest => getEarliestUntilDay(widget.subscription, widget.today, widget.plan, teamLimit: _typedTeamLimit);
 
   @override
   void initState() {
@@ -70,6 +82,7 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
   void dispose() {
     _amount.dispose();
     _note.dispose();
+    _teamLimit.dispose();
     super.dispose();
   }
 
@@ -101,6 +114,9 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
     return BillingErrorCode.amountOutOfRange.translationKey.tr();
   }
 
+  String? get _teamLimitError =>
+      !widget.plan.needsTeamLimit || isTeamLimitValid(_typedTeamLimit) ? null : BillingErrorCode.teamLimitOutOfRange.translationKey.tr();
+
   String? get _untilError =>
       isUntilDayValid(_until, earliest: _earliest, latest: _latest) ? null : BillingErrorCode.untilOutOfRange.translationKey.tr();
 
@@ -109,10 +125,17 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
 
   void _submit() {
     setState(() => _showErrors = true);
-    if (_amountError != null || _untilError != null || _noteError != null) return;
+    if (_teamLimitError != null || _amountError != null || _untilError != null || _noteError != null) return;
     widget.onSubmit(
       ActivatePlanChange(
-        buildManualPaymentRequest(plan: widget.plan, method: _method, amount: parseAmount(_amount.text), until: _until, note: _note.text),
+        buildManualPaymentRequest(
+          plan: widget.plan,
+          method: _method,
+          amount: parseAmount(_amount.text),
+          until: _until,
+          note: _note.text,
+          teamLimit: _typedTeamLimit,
+        ),
       ),
     );
   }
@@ -124,7 +147,10 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
         : term.translationKey.tr();
     if (price == null) return label;
     final cents = term == null ? price.amountCents : getTermAmountCents(price, term);
-    return LocaleKeys.admin_billing_manage_shortcut_with_price.tr(namedArgs: {'label': label, 'price': formatMoney(cents, price.currency, widget.locale)});
+    final namedArgs = {'label': label, 'price': formatMoney(cents, price.currency, widget.locale)};
+    final percent = term == null ? null : getTermDiscountPercent(price, term);
+    if (percent == null) return LocaleKeys.admin_billing_manage_shortcut_with_price.tr(namedArgs: namedArgs);
+    return LocaleKeys.admin_billing_manage_shortcut_with_saving.tr(namedArgs: {...namedArgs, 'percent': '$percent'});
   }
 
   @override
@@ -138,6 +164,18 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
       children: [
         Text(LocaleKeys.admin_billing_manage_plan_hint.tr(namedArgs: {'plan': planName}), style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
         const SizedBox(height: AppSpacing.md),
+        if (widget.plan.needsTeamLimit) ...[
+          TextField(
+            controller: _teamLimit,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            decoration: AppInputDecoration.standard(
+              LocaleKeys.admin_billing_manage_team_limit.tr(),
+            ).copyWith(errorText: _showErrors ? _teamLimitError : null),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         DropdownButtonFormField<ManualPaymentMethod>(
           initialValue: _method,
           decoration: AppInputDecoration.standard(LocaleKeys.admin_billing_manage_payment_method.tr()),

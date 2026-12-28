@@ -20,7 +20,9 @@ enum BillingErrorCode {
   featureDuplicated('FEATURE_DUPLICATED', LocaleKeys.admin_billing_errors_feature_duplicated),
   unknownCapability('UNKNOWN_CAPABILITY', LocaleKeys.admin_billing_errors_unknown_capability),
   unknownTerm('UNKNOWN_TERM', LocaleKeys.admin_billing_errors_unknown_term),
-  termDuplicated('TERM_DUPLICATED', LocaleKeys.admin_billing_errors_term_duplicated);
+  termDuplicated('TERM_DUPLICATED', LocaleKeys.admin_billing_errors_term_duplicated),
+  discountOutOfRange('DISCOUNT_OUT_OF_RANGE', LocaleKeys.admin_billing_errors_discount_out_of_range),
+  teamLimitOutOfRange('TEAM_LIMIT_OUT_OF_RANGE', LocaleKeys.admin_billing_errors_team_limit_out_of_range);
 
   const BillingErrorCode(this.apiCode, this.translationKey);
 

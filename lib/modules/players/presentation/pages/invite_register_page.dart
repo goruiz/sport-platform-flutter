@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:de_rebote/shared/widgets/privacy_notice.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_text_styles.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
@@ -15,7 +16,8 @@ import 'package:de_rebote/core/models/gender.dart';
 import 'package:de_rebote/core/utils/name_rules.dart';
 import 'package:de_rebote/modules/users/domain/profile_field_errors.dart';
 import 'package:de_rebote/shared/widgets/person_name_input.dart';
-import 'package:de_rebote/shared/widgets/birth_date_field.dart';
+import 'package:de_rebote/shared/widgets/account_age_fields.dart';
+import 'package:de_rebote/core/utils/account_age_rules.dart';
 import 'package:de_rebote/shared/widgets/gender_field.dart';
 import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 import 'package:de_rebote/shared/widgets/auth_panel_layout.dart';
@@ -43,6 +45,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
   // El género y la fecha de nacimiento no son de texto: la categoría del equipo que invita puede pedirlos.
   Gender? _gender;
   DateTime? _birthDate;
+  bool _hasGuardianConsent = false;
 
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
@@ -76,6 +79,7 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
         phone: _phoneCtrl.text.trim().isEmpty ? null : _phoneCtrl.text.trim(),
         gender: _gender,
         birthDate: _birthDate,
+        guardianConsent: _declaresGuardianConsent,
       );
       final isSignedIn = await _signInWithNewAccount();
       if (!mounted) return;
@@ -91,6 +95,10 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
       if (mounted) setState(() => _isLoading = false);
     }
   }
+
+  /// Solo cuenta lo marcado si la edad la sigue exigiendo (la casilla se oculta al cambiar de fecha).
+  bool get _declaresGuardianConsent =>
+      _hasGuardianConsent && _birthDate != null && needsGuardianConsent(_birthDate!, today: DateTime.now());
 
   // El backend explica por qué rechaza el enlace con un código; sin código, un 409 es que el correo ya tiene cuenta.
   // La categoría del equipo puede no admitir a quien se registra (género, edad): se juzga antes de crear la cuenta, así que
@@ -149,6 +157,8 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
             _buildRegisterButton(),
             const SizedBox(height: AppSpacing.md),
             _buildSignIn(),
+            const SizedBox(height: AppSpacing.md),
+            const PrivacyNotice(messageKey: LocaleKeys.privacy_register_notice),
           ],
         ),
       ),
@@ -236,7 +246,12 @@ class _InviteRegisterPageState extends State<InviteRegisterPage> {
           const SizedBox(height: AppSpacing.lg),
           GenderField(value: _gender, onChanged: (gender) => setState(() => _gender = gender)),
           const SizedBox(height: AppSpacing.lg),
-          BirthDateField(value: _birthDate, onChanged: (date) => setState(() => _birthDate = date)),
+          AccountAgeFields(
+            birthDate: _birthDate,
+            onBirthDateChanged: (date) => setState(() => _birthDate = date),
+            hasGuardianConsent: _hasGuardianConsent,
+            onGuardianConsentChanged: (checked) => setState(() => _hasGuardianConsent = checked),
+          ),
           const SizedBox(height: AppSpacing.lg),
           SportTextField(
             controller: _emailCtrl,

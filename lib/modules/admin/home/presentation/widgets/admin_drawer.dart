@@ -31,6 +31,7 @@ class AdminDrawer extends StatelessWidget {
   final ValueChanged<MenuItemModel> onOpenScreen;
   final VoidCallback onChangeLanguage;
   final VoidCallback onChangePassword;
+  final VoidCallback onOpenPrivacy;
   final VoidCallback onLogOut;
 
   const AdminDrawer({
@@ -42,6 +43,7 @@ class AdminDrawer extends StatelessWidget {
     required this.onOpenScreen,
     required this.onChangeLanguage,
     required this.onChangePassword,
+    required this.onOpenPrivacy,
     required this.onLogOut,
   });
 
@@ -56,7 +58,7 @@ class AdminDrawer extends StatelessWidget {
         children: [
           _DrawerHeader(user: UserSession.current),
           Expanded(child: _buildMenu()),
-          _AccountFooter(onChangeLanguage: onChangeLanguage, onChangePassword: onChangePassword, onLogOut: onLogOut),
+          _AccountFooter(onChangeLanguage: onChangeLanguage, onChangePassword: onChangePassword, onOpenPrivacy: onOpenPrivacy, onLogOut: onLogOut),
         ],
       ),
     );
@@ -259,9 +261,15 @@ class _MenuSkeleton extends StatelessWidget {
 class _AccountFooter extends StatelessWidget {
   final VoidCallback onChangeLanguage;
   final VoidCallback onChangePassword;
+  final VoidCallback onOpenPrivacy;
   final VoidCallback onLogOut;
 
-  const _AccountFooter({required this.onChangeLanguage, required this.onChangePassword, required this.onLogOut});
+  const _AccountFooter({
+    required this.onChangeLanguage,
+    required this.onChangePassword,
+    required this.onOpenPrivacy,
+    required this.onLogOut,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -276,6 +284,7 @@ class _AccountFooter extends StatelessWidget {
             children: [
               _AccountTile(icon: Icons.language, label: LocaleKeys.admin_home_language.tr(), onTap: onChangeLanguage),
               _AccountTile(icon: Icons.lock_outline, label: LocaleKeys.admin_home_change_password.tr(), onTap: onChangePassword),
+              _AccountTile(icon: Icons.privacy_tip_outlined, label: LocaleKeys.privacy_title.tr(), onTap: onOpenPrivacy),
               _AccountTile(icon: Icons.logout, label: LocaleKeys.admin_home_log_out.tr(), onTap: onLogOut, isDestructive: true),
             ],
           ),

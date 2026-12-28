@@ -7,7 +7,13 @@ enum ProfileDataError {
   invalidGender('INVALID_GENDER'),
 
   /// La fecha es futura o de alguien de más años de los que puede tener una persona.
-  invalidBirthDate('INVALID_BIRTH_DATE');
+  invalidBirthDate('INVALID_BIRTH_DATE'),
+
+  /// No llega a la edad desde la que se puede tener una cuenta.
+  belowMinimumAge('BELOW_MINIMUM_AGE'),
+
+  /// Por su edad hace falta la autorización de un representante y no se declaró.
+  guardianConsentRequired('GUARDIAN_CONSENT_REQUIRED');
 
   const ProfileDataError(this.code);
 

@@ -369,9 +369,16 @@
       "MALE": "Masculino",
       "FEMALE": "Femenino"
     },
+    "birth_date_below_minimum": "Debes tener al menos {} años para usar una cuenta.",
+    "guardian_consent": "Tengo autorización de mi madre, padre o representante legal.",
+    "guardian_consent_hint": "Tu representante también debe firmar el formato de autorización y entregarlo al organizador.",
+    "guardian_consent_form": "Ver formato de autorización",
+    "guardian_consent_missing": "Para continuar necesitas la autorización de tu representante.",
     "errors": {
       "INVALID_GENDER": "Elige uno de los géneros disponibles.",
-      "INVALID_BIRTH_DATE": "La fecha de nacimiento no es válida."
+      "INVALID_BIRTH_DATE": "La fecha de nacimiento no es válida.",
+      "BELOW_MINIMUM_AGE": "No tienes la edad mínima para usar una cuenta.",
+      "GUARDIAN_CONSENT_REQUIRED": "Falta la autorización de tu madre, padre o representante legal."
     }
   },
   "settings": {
@@ -2481,7 +2488,10 @@
         "free": "Gratis",
         "pro": "Pro",
         "basic": "Básico",
-        "league": "Liga"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "A medida"
       },
       "state": {
         "trial": "Prueba gratis",
@@ -2506,10 +2516,12 @@
         "feature_duplicated": "Un límite está repetido.",
         "invalid_payment_method": "Esa forma de pago no es válida.",
         "amount_out_of_range": "Escribe un monto mayor que 0.",
-        "until_out_of_range": "Elige un día válido: al renovar, posterior al que ya tiene cubierto (al cambiar de plan puede ser el mismo) y no más de dos años desde hoy.",
+        "until_out_of_range": "Elige un día válido: al renovar, posterior al que ya tiene cubierto (al cambiar de plan o de equipos incluidos puede ser el mismo) y no más de dos años desde hoy.",
         "unknown_capability": "Ese elemento del plan no existe.",
         "unknown_term": "Ese período no existe.",
-        "term_duplicated": "Un período está repetido."
+        "term_duplicated": "Un período está repetido.",
+        "discount_out_of_range": "Escribe un porcentaje entero entre 1 y 90, o deja el campo vacío.",
+        "team_limit_out_of_range": "Escribe un número de equipos entre 1 y 100000."
       },
       "payments": {
         "organization": "Organización",
@@ -2555,6 +2567,7 @@
         "shortcuts_label": "Sumar a la fecha:",
         "shortcut": "+{period}",
         "shortcut_with_price": "{label} · {price}",
+        "shortcut_with_saving": "{label} · {price} · {percent} % menos",
         "courtesy_hint": "Sin cobro: no lleva monto.",
         "courtesy_note": "Motivo de la cortesía (obligatorio)",
         "courtesy_note_placeholder": "Por qué se le da el plan sin cobro…",
@@ -2566,13 +2579,15 @@
         "history_all": "Ver todos",
         "history_empty": "Todavía no tiene pagos.",
         "plan_hint": "Elige hasta qué día tendrá el plan {plan}. Ese día es el último: al siguiente vuelve a Gratis solo, sin borrar nada. Queda registrado en el historial de pagos, también si es una cortesía.",
-        "apply_plan": "Activar {plan}"
+        "apply_plan": "Activar {plan}",
+        "team_limit": "Equipos incluidos"
       },
       "confirm": {
         "activate": {
           "message": "¿Activar el plan {plan} para {organization} hasta el {date}?",
           "detail": "Se registrará un pago de {amount} ({method}) en el historial. El {date} es su último día: al siguiente vuelve a Gratis solo.",
           "detail_courtesy": "Se registrará como una cortesía, sin cobro. El {date} es su último día: al siguiente vuelve a Gratis solo.",
+          "team_limit": "Equipos incluidos: {count}.",
           "confirm": "Sí, activar plan"
         },
         "free": {
@@ -2596,20 +2611,20 @@
         "title": "Mi plan",
         "subtitle": "Tu plan, cuánto te queda y tus pagos",
         "current_plan": "Plan actual",
-        "grace_notice": "Tu plan venció. Sigues con él hasta el {date}; paga para no volver a Gratis.",
+        "grace_notice": "Tu plan venció. Sigues con él hasta el {date}; renuévalo en el panel web para no volver a Gratis.",
         "covered_until": "Cubierto hasta",
         "days_left": "Días restantes",
         "unlimited": "Sin límite",
-        "renewal_hint": "Si pagas antes de que venza, los días se suman a los que te quedan.",
-        "forced_hint": "Tu plan lo definió el administrador de la plataforma, por eso no hace falta pagar.",
+        "renewal_hint": "Si renuevas antes de que venza, los días se suman a los que te quedan.",
+        "forced_hint": "Tu plan lo definió el administrador de la plataforma.",
         "payments_title": "Mis pagos",
         "payments_empty": "Todavía no tienes pagos.",
         "errors": {
           "load": "No se pudo leer tu plan."
         },
-        "trial_notice": "Estás en tu prueba gratis: tienes todo incluido hasta el {date}. Después pasas al plan Gratis, a menos que pagues un plan.",
-        "how_to_pay_title": "Cómo cambiar de plan o renovar",
-        "how_to_pay": "El pago se hace directamente con el administrador de la plataforma, por transferencia o en efectivo; el precio de cada plan está abajo. Cuando lo reciba, activará tu plan y verás aquí tus días."
+        "trial_notice": "Estás en tu prueba gratis: tienes todo incluido hasta el {date}. Después pasas al plan Gratis, a menos que cambies de plan en el panel web.",
+        "change_plan_title": "Cómo cambiar de plan o renovar",
+        "change_plan": "Para cambiar de plan o renovar, ingresa al panel web de De Rebote."
       },
       "overview": {
         "title": "Pagos y planes",
@@ -2638,6 +2653,8 @@
       "plans": {
         "title": "Qué incluye cada plan",
         "free_price": "Gratis",
+        "price_on_request": "A cotizar",
+        "agreed_limit": "A convenir",
         "per_period": "por {period}",
         "current": "Tu plan",
         "unlimited": "Sin límite",
@@ -2646,8 +2663,8 @@
         "edit": "Editar plan",
         "included": "Incluido",
         "not_included": "No incluido",
-        "term_line": "{term} ({duration}): {price}",
-        "term_line_saving": "{term} ({duration}): {price} · ahorras {percent} %",
+        "term_name": "{term} ({duration})",
+        "term_saving": "{percent} % menos",
         "section_terms": "Precios por período",
         "section_limits": "Límites",
         "section_includes": "Incluye"
@@ -2658,8 +2675,18 @@
         "annual": "Anual",
         "duration": "{months} meses"
       },
+      "plan_description": {
+        "free": "Para conocer la plataforma con una competición pequeña.",
+        "basic": "Para organizar torneos pequeños.",
+        "pro": "Para quien organiza varios torneos a la vez.",
+        "league": "Para ligas con muchos equipos y sedes.",
+        "national": "Para organizaciones con muchos torneos a la vez.",
+        "national_plus": "Para las organizaciones más grandes.",
+        "custom": "Un plan cotizado según el tamaño de tu organización."
+      },
       "plan_features": {
         "max_active_events": "Eventos activos",
+        "max_teams": "Equipos en total",
         "max_teams_per_event": "Equipos por evento",
         "max_sport_complexes": "Complejos deportivos",
         "max_administrators": "Administradores"
@@ -2674,11 +2701,10 @@
         "price": "Precio por pago",
         "currency": "Moneda (3 letras)",
         "period_days": "Días que cubre un pago",
-        "terms_title": "Precio por período",
-        "terms_hint": "Ofrece un precio especial a quien paga varios meses de una vez. Si dejas un período vacío, no hay oferta: costará el precio habitual por sus meses.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Equivale a {monthly} al mes",
-        "term_equivalent_saving": "Equivale a {monthly} al mes · ahorras {percent} %",
+        "terms_title": "Descuento por período",
+        "terms_hint": "Escribe el porcentaje de descuento sobre el precio mensual: el precio se calcula solo y termina en .99. Si dejas uno vacío se usa el de siempre: trimestral {quarterly} %, semestral {semiannual} % y anual {annual} %.",
+        "term_discount": "{term} ({duration}): % de descuento",
+        "term_equivalent": "Precio: {price} · {percent} % menos",
         "limits_title": "Límites",
         "limits_hint": "Marca los límites que tiene este plan y escribe su valor. Un límite sin marcar es ilimitado.",
         "save": "Guardar plan",
@@ -2687,7 +2713,8 @@
         },
         "capabilities_title": "Qué incluye",
         "capabilities_hint": "Marca lo que incluye este plan. Lo que dejes sin marcar no estará disponible para las organizaciones que lo tengan.",
-        "limit_value": "Valor"
+        "limit_value": "Valor",
+        "quoted_hint": "Este plan no tiene precio de lista: se cotiza con cada organización y sus equipos se escriben al activarlo."
       },
       "payment_method": {
         "manual_transfer": "Transferencia",
@@ -2736,7 +2763,8 @@
         "complexes": "Tu plan llegó al máximo de complejos deportivos. Pásate a un plan superior para crear más.",
         "administrators": "Tu plan llegó al máximo de administradores. Si acabas de crear la cuenta, se guardó sin el rol de administrador. Pásate a un plan superior para sumar más.",
         "format": "Ese formato de evento no está incluido en tu plan. Pásate a un plan superior para usarlo.",
-        "export": "Tu plan no incluye exportar reportes (PDF y Excel). Pásate a un plan superior."
+        "export": "Tu plan no incluye exportar reportes (PDF y Excel). Pásate a un plan superior.",
+        "total_teams": "Tu plan llegó al máximo de equipos en total. Pásate a un plan superior para tener más equipos activos."
       },
       "plan_lock": {
         "badge": "Fuera de tu plan",
@@ -2752,7 +2780,8 @@
           "badge_hint": "Tu plan actual cubre menos complejos deportivos. Este complejo no se puede editar hasta que reactives tu plan."
         },
         "teams": {
-          "badge_hint": "Tu plan actual cubre menos equipos por evento. No se podrá generar el calendario mientras este equipo siga inscrito."
+          "badge_hint": "Tu plan actual no cubre este equipo (por el tope de equipos por evento o en total). No se podrá generar el calendario mientras siga inscrito.",
+          "team_badge_hint": "Tu plan cubre menos equipos en total. No se puede inscribir en eventos hasta que el plan lo cubra o quites equipos."
         },
         "notice": {
           "action": "Ver mi plan",
@@ -2766,13 +2795,13 @@
           },
           "grace": {
             "title": "Tu plan venció.",
-            "text": "Sigues con él hasta el {date}. Paga antes para no volver a Gratis y no perder el acceso a lo que ya tienes."
+            "text": "Sigues con él hasta el {date}. Renuévalo antes en el panel web para no volver a Gratis y no perder el acceso a lo que ya tienes."
           }
         },
         "errors": {
           "admin_locked": "Tu cuenta está en modo solo lectura porque el plan de tu organización cubre menos administradores. Reactiva el plan o elimina administradores sobrantes.",
           "item_locked": "Esto está bloqueado porque tu plan actual ya no lo cubre. Reactiva tu plan para gestionarlo; mientras tanto solo puedes eliminarlo.",
-          "teams_over_limit": "Este evento tiene más equipos de los que cubre tu plan. Quita los sobrantes (los últimos inscritos) o pasa a un plan superior."
+          "teams_over_limit": "Este evento tiene equipos que tu plan no cubre (por el tope por evento o en total). Quita los sobrantes o pasa a un plan superior."
         }
       }
     }
@@ -2781,5 +2810,77 @@
     "title": "Evento no disponible",
     "badge": "No disponible",
     "EVENT_UNAVAILABLE": "No puedes acceder a este evento temporalmente porque la organización propietaria tiene un inconveniente. Vuelve a intentarlo más tarde."
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "link": "política de privacidad",
+    "updated": "Última actualización: {date}",
+    "back": "Volver",
+    "register_notice": "Al registrarte estás aceptando nuestra",
+    "use_notice": "Al usar la app estás aceptando nuestra",
+    "sections": {
+      "acceptance": {
+        "title": "Aceptación",
+        "body": "Esta política explica cómo {owner} («De Rebote», «nosotros») trata tus datos y las condiciones de uso de la aplicación y del sitio web.\nAl registrarte, iniciar sesión o usar De Rebote en cualquier forma, aun sin una cuenta, aceptas esta política y autorizas el tratamiento de tus datos como se describe aquí. Si no estás de acuerdo, no uses el servicio."
+      },
+      "data": {
+        "title": "Datos que tratamos",
+        "body": "• Cuenta: nombres, apellidos, correo, contraseña cifrada, género y fecha de nacimiento.\n• Menores de 15 años: la fecha en que declararon tener autorización de su representante.\n• Perfil de jugador: teléfono y foto, si decides darlos.\n• Actividad deportiva: equipos, categorías, partidos, asistencia, goles, tarjetas, faltas, estadísticas y reclamos.\n• Organizadores: datos de la organización, ubicación de canchas, planes contratados y registro de cambios.\n• Datos técnicos: dirección IP, fecha de acceso y registros del servidor.\nLa cámara o la galería se usan solo cuando eliges una foto. La app móvil no accede a tu ubicación. En tu dispositivo se guardan la sesión y tus preferencias."
+      },
+      "usage": {
+        "title": "Para qué usamos tus datos",
+        "body": "Para crear y proteger tu cuenta, organizar campeonatos, mostrar resultados y estadísticas, comprobar si cumples una categoría, enviarte correos del servicio, prevenir abusos, mejorar la plataforma, cumplir la ley y defender nuestros derechos.\nNo vendemos tus datos ni mostramos publicidad de terceros."
+      },
+      "sharing": {
+        "title": "Con quién se comparten",
+        "body": "• Los organizadores, dirigentes e integrantes de tu equipo pueden ver tu nombre, foto, datos de contacto y actividad deportiva.\n• En los eventos públicos, otros usuarios pueden ver tu nombre y tus estadísticas.\n• Proveedores que hacen funcionar el servicio: alojamiento (Railway y Cloudflare), correo electrónico y mapas (OpenStreetMap, que recibe tu dirección IP).\n• Autoridades, cuando la ley o una orden lo exija.\n• Quien adquiera o continúe el proyecto, con las mismas protecciones.\nEstos proveedores pueden estar fuera de Ecuador. Al usar el servicio autorizas esa transferencia."
+      },
+      "deletion": {
+        "title": "Conservación y eliminación de la cuenta",
+        "body": "Conservamos tus datos mientras tu cuenta exista o sea necesario para los fines de esta política.\nPara eliminarla: en la app, Perfil → Eliminar cuenta, o desde la web con el enlace de abajo. Si eres administrador, escríbenos a {email} desde el correo de tu cuenta.\nAl eliminarla borramos tu nombre, correo, contraseña, teléfono y foto, y te retiramos de tus equipos. Podemos conservar el historial deportivo sin tu nombre, datos que ya no te identifican (como género o fecha de nacimiento), registros de auditoría y de pagos, y copias de seguridad por un tiempo limitado, así como lo que la ley obligue a guardar."
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "body": "Puedes pedir acceso, rectificación, actualización, eliminación, oposición, suspensión y portabilidad de tus datos escribiendo a {email}. Podemos pedirte que confirmes tu identidad. Respondemos en los plazos que fija la ley.\nTambién puedes reclamar ante la autoridad de protección de datos de tu país."
+      },
+      "security": {
+        "title": "Seguridad",
+        "body": "Aplicamos medidas razonables, como conexiones cifradas y contraseñas protegidas. Ningún sistema es completamente seguro y no garantizamos que nunca ocurra un acceso no autorizado.\nEres responsable de cuidar tu contraseña, tus dispositivos y todo lo que se haga desde tu cuenta."
+      },
+      "minors": {
+        "title": "Menores de edad",
+        "body": "De Rebote está dirigida a personas de 13 años o más. Los menores de 13 años no pueden tener una cuenta ni usar la aplicación.\nQuienes tengan 13 o 14 años necesitan la autorización de su madre, padre o representante legal: la declaran al registrarse y el representante firma el formato de autorización.\nEn los campeonatos pueden participar menores. Antes de inscribirlos, el organizador debe tener el formato de autorización firmado por su representante; es el único responsable de pedirlo, conservarlo y presentarlo si se le solicita.\nQuien registre o invite a un menor declara que cuenta con esa autorización y asume la responsabilidad por ello."
+      },
+      "conduct": {
+        "title": "Uso permitido",
+        "body": "No puedes suplantar a otra persona, subir datos falsos o contenido ofensivo o ilegal, usar datos ajenos para otros fines, atacar o copiar la plataforma ni usarla para perjudicar a terceros.\nEres el único responsable de lo que publiques y del uso que hagas del servicio. Podemos retirar contenido y suspender o eliminar cuentas, sin previo aviso, ante un incumplimiento o un riesgo."
+      },
+      "organizers": {
+        "title": "Responsabilidad de los organizadores",
+        "body": "Cada organizador es el responsable de sus campeonatos: reglas, inscripciones, resultados, sanciones, cobros, premios, instalaciones y seguridad de los participantes.\nTambién es responsable de los datos que registre o consulte de otras personas y de tener su autorización. De Rebote solo ofrece la herramienta y no organiza ni supervisa los eventos."
+      },
+      "liability": {
+        "title": "Limitación de responsabilidad",
+        "body": "El servicio se ofrece «tal cual» y «según disponibilidad», sin garantías de que sea continuo, exacto o libre de errores.\nEn la máxima medida que permita la ley, {owner} no responde por:\n• lesiones, accidentes, peleas, robos o daños en partidos, eventos o instalaciones;\n• mal uso del servicio o actos de usuarios, organizadores o terceros;\n• información, resultados o tablas incorrectos, y disputas o acuerdos entre usuarios;\n• pagos, cobros o premios entre organizadores y participantes;\n• interrupciones, pérdida de datos, fallas de proveedores o accesos no autorizados;\n• daños indirectos, lucro cesante o pérdida de oportunidades.\nSi aun así existiera responsabilidad, se limitará a lo que nos hayas pagado en los 3 meses anteriores, o a cero si no pagaste nada. Salvo que la ley disponga otra cosa, los planes pagados no son reembolsables."
+      },
+      "indemnity": {
+        "title": "Indemnidad",
+        "body": "Aceptas defender y mantener indemne a {owner} frente a reclamos, multas, daños y gastos que provengan de tu uso del servicio, de los datos o contenidos que hayas ingresado, de los eventos que organices o de tu incumplimiento de esta política o de la ley."
+      },
+      "service": {
+        "title": "Cambios y suspensión del servicio",
+        "body": "Podemos modificar, suspender o terminar el servicio, sus funciones o sus planes en cualquier momento. Te recomendamos conservar tu propia copia de la información importante."
+      },
+      "law": {
+        "title": "Ley aplicable",
+        "body": "Esta política se rige por las leyes de la República del Ecuador, incluida la Ley Orgánica de Protección de Datos Personales. Cualquier controversia se resolverá ante los jueces de Quito, después de intentar un acuerdo directo.\nNada de esta política limita derechos que la ley declare irrenunciables. Si una parte no fuera válida, las demás siguen vigentes."
+      },
+      "changes": {
+        "title": "Cambios a esta política",
+        "body": "Podemos actualizar esta política. La versión vigente es la publicada aquí y seguir usando el servicio significa que la aceptas."
+      }
+    },
+    "consent_form_link": "Ver formato de autorización para menores",
+    "delete_account_link": "Eliminar mi cuenta"
   }
 }

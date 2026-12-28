@@ -6,7 +6,7 @@ import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/models/gender.dart';
 import 'package:de_rebote/core/utils/name_rules.dart';
 import 'package:de_rebote/shared/widgets/person_name_input.dart';
-import 'package:de_rebote/shared/widgets/birth_date_field.dart';
+import 'package:de_rebote/shared/widgets/account_age_fields.dart';
 import 'package:de_rebote/shared/widgets/gender_field.dart';
 import 'package:de_rebote/shared/widgets/sport_text_field.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
@@ -24,6 +24,9 @@ class CompleteProfileBody extends StatelessWidget {
   final ValueChanged<Gender> onGenderChanged;
   final DateTime? birthDate;
   final ValueChanged<DateTime> onBirthDateChanged;
+  final bool hasGuardianConsent;
+  final ValueChanged<bool> onGuardianConsentChanged;
+  final bool asksGuardianConsent;
 
   /// Lo que el backend dijo de cada uno, ya traducido (null si no dijo nada).
   final String? genderServerError;
@@ -45,6 +48,9 @@ class CompleteProfileBody extends StatelessWidget {
     required this.onGenderChanged,
     required this.birthDate,
     required this.onBirthDateChanged,
+    required this.hasGuardianConsent,
+    required this.onGuardianConsentChanged,
+    required this.asksGuardianConsent,
     this.genderServerError,
     this.birthDateServerError,
     required this.isLoading,
@@ -235,7 +241,14 @@ class CompleteProfileBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           GenderField(value: gender, onChanged: onGenderChanged, serverError: genderServerError),
           const SizedBox(height: AppSpacing.lg),
-          BirthDateField(value: birthDate, onChanged: onBirthDateChanged, serverError: birthDateServerError),
+          AccountAgeFields(
+            birthDate: birthDate,
+            onBirthDateChanged: onBirthDateChanged,
+            hasGuardianConsent: hasGuardianConsent,
+            onGuardianConsentChanged: onGuardianConsentChanged,
+            asksGuardianConsent: asksGuardianConsent,
+            serverError: birthDateServerError,
+          ),
         ],
       ),
     );

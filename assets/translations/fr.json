@@ -369,9 +369,16 @@
       "MALE": "Masculin",
       "FEMALE": "Féminin"
     },
+    "birth_date_below_minimum": "Vous devez avoir au moins {} ans pour utiliser un compte.",
+    "guardian_consent": "J'ai l'autorisation de ma mère, de mon père ou de mon représentant légal.",
+    "guardian_consent_hint": "Votre représentant doit aussi signer le formulaire d'autorisation et le remettre à l'organisateur.",
+    "guardian_consent_form": "Voir le formulaire d'autorisation",
+    "guardian_consent_missing": "Il vous faut l'autorisation de votre représentant pour continuer.",
     "errors": {
       "INVALID_GENDER": "Choisissez l'un des genres proposés.",
-      "INVALID_BIRTH_DATE": "La date de naissance n'est pas valide."
+      "INVALID_BIRTH_DATE": "La date de naissance n'est pas valide.",
+      "BELOW_MINIMUM_AGE": "Vous n'avez pas l'âge minimum pour utiliser un compte.",
+      "GUARDIAN_CONSENT_REQUIRED": "Il manque l'autorisation de votre mère, de votre père ou de votre représentant légal."
     }
   },
   "settings": {
@@ -2481,7 +2488,10 @@
         "free": "Gratuit",
         "pro": "Pro",
         "basic": "Basique",
-        "league": "Ligue"
+        "league": "Premium",
+        "national": "Max",
+        "national_plus": "Ultra",
+        "custom": "Sur mesure"
       },
       "state": {
         "trial": "Essai gratuit",
@@ -2506,10 +2516,12 @@
         "feature_duplicated": "Une limite est en double.",
         "invalid_payment_method": "Ce mode de paiement n'est pas valide.",
         "amount_out_of_range": "Saisissez un montant supérieur à 0.",
-        "until_out_of_range": "Choisissez un jour valide : pour un renouvellement, postérieur à celui déjà couvert (pour un changement de forfait, il peut être le même) et pas plus de deux ans à partir d'aujourd'hui.",
+        "until_out_of_range": "Choisissez un jour valide : pour un renouvellement, postérieur à celui déjà couvert (pour un changement de forfait ou du nombre d'équipes, il peut être le même) et pas plus de deux ans à partir d'aujourd'hui.",
         "unknown_capability": "Cet élément du forfait n'existe pas.",
         "unknown_term": "Cette période n'existe pas.",
-        "term_duplicated": "Une période est répétée."
+        "term_duplicated": "Une période est répétée.",
+        "discount_out_of_range": "Saisissez un pourcentage entier de 1 à 90, ou laissez le champ vide.",
+        "team_limit_out_of_range": "Saisissez un nombre d'équipes entre 1 et 100000."
       },
       "payments": {
         "organization": "Organisation",
@@ -2555,6 +2567,7 @@
         "shortcuts_label": "Ajouter à la date :",
         "shortcut": "+{period}",
         "shortcut_with_price": "{label} · {price}",
+        "shortcut_with_saving": "{label} · {price} · {percent} % de moins",
         "courtesy_hint": "Sans paiement : pas de montant.",
         "courtesy_note": "Motif du geste commercial (obligatoire)",
         "courtesy_note_placeholder": "Pourquoi le forfait est offert…",
@@ -2566,13 +2579,15 @@
         "history_all": "Tout voir",
         "history_empty": "Aucun paiement pour l'instant.",
         "plan_hint": "Choisissez le dernier jour du forfait {plan}. Le lendemain, elle repasse à Gratuit toute seule, sans rien supprimer. C'est enregistré dans l'historique des paiements, y compris pour un geste commercial.",
-        "apply_plan": "Activer {plan}"
+        "apply_plan": "Activer {plan}",
+        "team_limit": "Nombre d'équipes incluses"
       },
       "confirm": {
         "activate": {
           "message": "Activer le forfait {plan} pour {organization} jusqu'au {date} ?",
           "detail": "Un paiement de {amount} ({method}) sera enregistré dans l'historique. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
           "detail_courtesy": "Il sera enregistré comme un geste commercial, sans paiement. Le {date} est son dernier jour : le lendemain, il revient seul à Gratuit.",
+          "team_limit": "Équipes incluses : {count}.",
           "confirm": "Oui, activer le forfait"
         },
         "free": {
@@ -2596,20 +2611,20 @@
         "title": "Mon forfait",
         "subtitle": "Votre forfait, le temps restant et vos paiements",
         "current_plan": "Forfait actuel",
-        "grace_notice": "Votre forfait a expiré. Vous le gardez jusqu'au {date} ; payez pour ne pas repasser à Gratuit.",
+        "grace_notice": "Votre forfait a expiré. Vous le gardez jusqu'au {date} ; renouvelez-le sur le panneau web pour ne pas repasser à Gratuit.",
         "covered_until": "Couvert jusqu'au",
         "days_left": "Jours restants",
         "unlimited": "Illimité",
-        "renewal_hint": "Si vous payez avant l'expiration, les jours s'ajoutent à ceux qu'il vous reste.",
-        "forced_hint": "Votre forfait a été défini par l'administrateur de la plateforme : rien à payer.",
+        "renewal_hint": "Si vous renouvelez avant l'expiration, les jours s'ajoutent à ceux qu'il vous reste.",
+        "forced_hint": "Votre forfait a été défini par l'administrateur de la plateforme.",
         "payments_title": "Mes paiements",
         "payments_empty": "Vous n'avez pas encore de paiement.",
         "errors": {
           "load": "Votre forfait n'a pas pu être lu."
         },
-        "trial_notice": "Vous êtes en essai gratuit : tout est inclus jusqu'au {date}. Ensuite, vous passez au forfait Gratuit, sauf si vous payez un forfait.",
-        "how_to_pay_title": "Comment changer de forfait ou renouveler",
-        "how_to_pay": "Le paiement se fait directement auprès de l'administrateur de la plateforme, par virement ou en espèces ; le prix de chaque forfait est ci-dessous. Dès qu'il le reçoit, il active votre forfait et vous voyez vos jours ici."
+        "trial_notice": "Vous êtes en essai gratuit : tout est inclus jusqu'au {date}. Ensuite, vous passez au forfait Gratuit, sauf si vous changez de forfait sur le panneau web.",
+        "change_plan_title": "Comment changer de forfait ou renouveler",
+        "change_plan": "Pour changer de forfait ou le renouveler, connectez-vous au panneau web De Rebote."
       },
       "overview": {
         "title": "Paiements et forfaits",
@@ -2638,6 +2653,8 @@
       "plans": {
         "title": "Ce que comprend chaque forfait",
         "free_price": "Gratuit",
+        "price_on_request": "Sur devis",
+        "agreed_limit": "À convenir",
         "per_period": "pour {period}",
         "current": "Votre forfait",
         "unlimited": "Illimité",
@@ -2646,8 +2663,8 @@
         "edit": "Modifier le forfait",
         "included": "Inclus",
         "not_included": "Non inclus",
-        "term_line": "{term} ({duration}) : {price}",
-        "term_line_saving": "{term} ({duration}) : {price} · économisez {percent} %",
+        "term_name": "{term} ({duration})",
+        "term_saving": "{percent} % de moins",
         "section_terms": "Prix par durée",
         "section_limits": "Limites",
         "section_includes": "Inclut"
@@ -2658,8 +2675,18 @@
         "annual": "Annuel",
         "duration": "{months} mois"
       },
+      "plan_description": {
+        "free": "Pour découvrir la plateforme avec une petite compétition.",
+        "basic": "Pour organiser de petits tournois.",
+        "pro": "Pour qui organise plusieurs tournois à la fois.",
+        "league": "Pour les ligues avec beaucoup d'équipes et de sites.",
+        "national": "Pour les organisations qui gèrent de nombreux tournois à la fois.",
+        "national_plus": "Pour les plus grandes organisations.",
+        "custom": "Un forfait sur devis selon la taille de votre organisation."
+      },
       "plan_features": {
         "max_active_events": "Événements actifs",
+        "max_teams": "Équipes au total",
         "max_teams_per_event": "Équipes par événement",
         "max_sport_complexes": "Complexes sportifs",
         "max_administrators": "Administrateurs"
@@ -2674,11 +2701,10 @@
         "price": "Prix par paiement",
         "currency": "Devise (3 lettres)",
         "period_days": "Jours couverts par un paiement",
-        "terms_title": "Prix par période",
-        "terms_hint": "Proposez un prix spécial à qui paie plusieurs mois d'un coup. Si vous laissez une période vide, il n'y a pas d'offre : elle coûte le prix habituel multiplié par ses mois.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Équivaut à {monthly} par mois",
-        "term_equivalent_saving": "Équivaut à {monthly} par mois · économisez {percent} %",
+        "terms_title": "Remise par période",
+        "terms_hint": "Saisissez le pourcentage de remise sur le prix mensuel : le prix est calculé automatiquement et se termine par ,99. Un champ vide prend la valeur par défaut : trimestriel {quarterly} %, semestriel {semiannual} % et annuel {annual} %.",
+        "term_discount": "{term} ({duration}) : % de remise",
+        "term_equivalent": "Prix : {price} · {percent} % de moins",
         "limits_title": "Limites",
         "limits_hint": "Cochez les limites de ce forfait et saisissez leur valeur. Une limite non cochée est illimitée.",
         "save": "Enregistrer le forfait",
@@ -2687,7 +2713,8 @@
         },
         "capabilities_title": "Ce qui est inclus",
         "capabilities_hint": "Cochez ce que ce forfait inclut. Ce qui reste décoché ne sera pas disponible pour les organisations qui l'ont.",
-        "limit_value": "Valeur"
+        "limit_value": "Valeur",
+        "quoted_hint": "Ce forfait n'a pas de prix catalogue : il est établi sur devis pour chaque organisation, et ses équipes sont saisies à l'activation."
       },
       "payment_method": {
         "manual_transfer": "Virement",
@@ -2736,7 +2763,8 @@
         "complexes": "Votre forfait a atteint son maximum de complexes sportifs. Passez à un forfait supérieur pour en créer d'autres.",
         "administrators": "Votre forfait a atteint son maximum d'administrateurs. Si vous venez de créer le compte, il a été enregistré sans le rôle d'administrateur. Passez à un forfait supérieur pour en ajouter.",
         "format": "Ce format d'événement n'est pas inclus dans votre forfait. Passez à un forfait supérieur pour l'utiliser.",
-        "export": "Votre forfait n'inclut pas l'exportation des rapports (PDF et Excel). Passez à un forfait supérieur."
+        "export": "Votre forfait n'inclut pas l'exportation des rapports (PDF et Excel). Passez à un forfait supérieur.",
+        "total_teams": "Votre forfait a atteint son maximum d'équipes au total. Passez à un forfait supérieur pour avoir plus d'équipes actives."
       },
       "plan_lock": {
         "badge": "Hors de votre forfait",
@@ -2752,7 +2780,8 @@
           "badge_hint": "Votre forfait actuel couvre moins de complexes sportifs. Ce complexe ne peut pas être modifié tant que vous n'avez pas réactivé votre forfait."
         },
         "teams": {
-          "badge_hint": "Votre forfait actuel couvre moins d'équipes par événement. Le calendrier ne pourra pas être généré tant que cette équipe reste inscrite."
+          "badge_hint": "Votre forfait actuel ne couvre pas cette équipe (limite par événement ou totale). Le calendrier ne pourra pas être généré tant qu’elle reste inscrite.",
+          "team_badge_hint": "Votre forfait couvre moins d’équipes au total. Celle-ci ne peut pas être inscrite à des événements tant que le forfait ne la couvre pas."
         },
         "notice": {
           "action": "Voir mon forfait",
@@ -2766,13 +2795,13 @@
           },
           "grace": {
             "title": "Votre forfait a expiré.",
-            "text": "Vous le conservez jusqu'au {date}. Payez avant pour ne pas revenir au forfait Gratuit et ne pas perdre l'accès à ce que vous avez déjà."
+            "text": "Vous le conservez jusqu'au {date}. Renouvelez-le avant sur le panneau web pour ne pas revenir au forfait Gratuit et ne pas perdre l'accès à ce que vous avez déjà."
           }
         },
         "errors": {
           "admin_locked": "Votre compte est en lecture seule car le forfait de votre organisation couvre moins d'administrateurs. Réactivez le forfait ou supprimez les administrateurs en trop.",
           "item_locked": "Ceci est bloqué car votre forfait actuel ne le couvre plus. Réactivez votre forfait pour le gérer ; en attendant, vous pouvez seulement le supprimer.",
-          "teams_over_limit": "Cet événement a plus d'équipes que ce que couvre votre forfait. Retirez les équipes en trop (les dernières inscrites) ou passez à un forfait supérieur."
+          "teams_over_limit": "Cet événement contient des équipes non couvertes par votre forfait (limite par événement ou totale). Retirez-les ou passez à un forfait supérieur."
         }
       }
     }
@@ -2781,5 +2810,77 @@
     "title": "Événement indisponible",
     "badge": "Indisponible",
     "EVENT_UNAVAILABLE": "Vous ne pouvez pas accéder à cet événement pour le moment car l’organisation qui en est propriétaire rencontre un problème. Réessayez plus tard."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "link": "politique de confidentialité",
+    "updated": "Dernière mise à jour : {date}",
+    "back": "Retour",
+    "register_notice": "En vous inscrivant, vous acceptez notre",
+    "use_notice": "En utilisant l'application, vous acceptez notre",
+    "sections": {
+      "acceptance": {
+        "title": "Acceptation",
+        "body": "Cette politique explique comment {owner} (« De Rebote », « nous ») traite vos données et les conditions d'utilisation de l'application et du site web.\nEn vous inscrivant, en vous connectant ou en utilisant De Rebote de quelque manière que ce soit, même sans compte, vous acceptez cette politique et autorisez le traitement de vos données comme décrit ici. Sinon, n'utilisez pas le service."
+      },
+      "data": {
+        "title": "Données traitées",
+        "body": "• Compte : prénoms, noms, e-mail, mot de passe chiffré, genre et date de naissance.\n• Mineurs de moins de 15 ans : la date à laquelle ils ont déclaré avoir l'autorisation de leur représentant.\n• Profil de joueur : téléphone et photo, si vous les fournissez.\n• Activité sportive : équipes, catégories, matchs, présence, buts, cartons, fautes, statistiques et réclamations.\n• Organisateurs : données de l'organisation, emplacement des terrains, forfaits souscrits et journal des modifications.\n• Données techniques : adresse IP, date d'accès et journaux du serveur.\nL'appareil photo ou la galerie ne servent que lorsque vous choisissez une photo. L'application mobile n'accède pas à votre position. Votre session et vos préférences sont enregistrées sur votre appareil."
+      },
+      "usage": {
+        "title": "Finalités",
+        "body": "Créer et protéger votre compte, organiser des championnats, afficher résultats et statistiques, vérifier l'éligibilité à une catégorie, envoyer les e-mails du service, prévenir les abus, améliorer la plateforme, respecter la loi et défendre nos droits.\nNous ne vendons pas vos données et n'affichons pas de publicité de tiers."
+      },
+      "sharing": {
+        "title": "Destinataires",
+        "body": "• Les organisateurs, responsables et membres de votre équipe peuvent voir votre nom, votre photo, vos coordonnées et votre activité sportive.\n• Dans les événements publics, les autres utilisateurs peuvent voir votre nom et vos statistiques.\n• Les prestataires du service : hébergement (Railway et Cloudflare), e-mail et cartes (OpenStreetMap, qui reçoit votre adresse IP).\n• Les autorités, lorsque la loi ou une ordonnance l'exige.\n• Quiconque acquiert ou poursuit le projet, avec les mêmes protections.\nCes prestataires peuvent être hors de l'Équateur. En utilisant le service, vous autorisez ce transfert."
+      },
+      "deletion": {
+        "title": "Conservation et suppression du compte",
+        "body": "Nous conservons vos données tant que votre compte existe ou que les finalités de cette politique l'exigent.\nPour le supprimer : dans l’application, Profil → Supprimer le compte, ou sur le web avec le lien ci-dessous. Si vous êtes administrateur, écrivez-nous à {email} depuis l’e-mail de votre compte.\nÀ la suppression, nous effaçons nom, e-mail, mot de passe, téléphone et photo et vous retirons de vos équipes. Nous pouvons conserver l'historique sportif sans votre nom, des données qui ne vous identifient plus (comme le genre ou la date de naissance), les journaux d'audit et de paiement, des sauvegardes pendant une durée limitée et ce que la loi impose."
+      },
+      "rights": {
+        "title": "Vos droits",
+        "body": "Vous pouvez demander l'accès, la rectification, la mise à jour, la suppression, l'opposition, la suspension et la portabilité de vos données en écrivant à {email}. Nous pouvons vous demander de prouver votre identité. Nous répondons dans les délais légaux.\nVous pouvez aussi saisir l'autorité de protection des données de votre pays."
+      },
+      "security": {
+        "title": "Sécurité",
+        "body": "Nous appliquons des mesures raisonnables, comme des connexions chiffrées et des mots de passe protégés. Aucun système n'est totalement sûr et nous ne garantissons pas l'absence d'accès non autorisé.\nVous êtes responsable de votre mot de passe, de vos appareils et de tout ce qui est fait depuis votre compte."
+      },
+      "minors": {
+        "title": "Mineurs",
+        "body": "De Rebote s'adresse aux personnes de 13 ans ou plus. Les enfants de moins de 13 ans ne peuvent ni avoir de compte ni utiliser l'application.\nLes personnes de 13 ou 14 ans ont besoin de l'autorisation de leur mère, de leur père ou de leur représentant légal : elles la déclarent à l'inscription et le représentant signe le formulaire d'autorisation.\nDes mineurs peuvent participer aux championnats. Avant de les inscrire, l'organisateur doit détenir le formulaire d'autorisation signé par leur représentant ; il est seul responsable de le demander, de le conserver et de le présenter sur demande.\nQuiconque inscrit ou invite un mineur déclare disposer de cette autorisation et en assume la responsabilité."
+      },
+      "conduct": {
+        "title": "Utilisation autorisée",
+        "body": "Il est interdit d'usurper une identité, de publier des contenus faux, offensants ou illégaux, d'utiliser les données d'autrui à d'autres fins, d'attaquer ou copier la plateforme ou de nuire à des tiers.\nVous êtes seul responsable de ce que vous publiez et de votre usage du service. Nous pouvons retirer des contenus et suspendre ou supprimer des comptes, sans préavis, en cas de manquement ou de risque."
+      },
+      "organizers": {
+        "title": "Responsabilité des organisateurs",
+        "body": "Chaque organisateur est responsable de ses championnats : règles, inscriptions, résultats, sanctions, frais, prix, installations et sécurité des participants.\nIl est aussi responsable des données d'autrui qu'il saisit ou consulte et de leur autorisation. De Rebote fournit seulement l'outil et n'organise ni ne supervise les événements."
+      },
+      "liability": {
+        "title": "Limitation de responsabilité",
+        "body": "Le service est fourni « en l'état » et « selon disponibilité », sans garantie de continuité, d'exactitude ou d'absence d'erreurs.\nDans toute la mesure permise par la loi, {owner} n'est pas responsable :\n• des blessures, accidents, bagarres, vols ou dommages lors des matchs, événements ou dans les installations ;\n• du mauvais usage du service ou des actes des utilisateurs, organisateurs ou tiers ;\n• des informations, résultats ou classements erronés, ni des litiges ou accords entre utilisateurs ;\n• des paiements, frais ou prix entre organisateurs et participants ;\n• des interruptions, pertes de données, défaillances de prestataires ou accès non autorisés ;\n• des dommages indirects, manque à gagner ou pertes d'opportunité.\nSi une responsabilité subsistait, elle est limitée à ce que vous nous avez payé au cours des 3 mois précédents, ou à zéro si vous n'avez rien payé. Sauf disposition légale contraire, les forfaits payés ne sont pas remboursables."
+      },
+      "indemnity": {
+        "title": "Indemnisation",
+        "body": "Vous acceptez de défendre et garantir {owner} contre les réclamations, amendes, dommages et frais découlant de votre usage du service, des données ou contenus saisis, des événements que vous organisez ou de votre manquement à cette politique ou à la loi."
+      },
+      "service": {
+        "title": "Modification et suspension du service",
+        "body": "Nous pouvons modifier, suspendre ou arrêter le service, ses fonctions ou ses forfaits à tout moment. Conservez votre propre copie des informations importantes."
+      },
+      "law": {
+        "title": "Droit applicable",
+        "body": "Cette politique est régie par le droit de la République de l'Équateur, dont la loi organique sur la protection des données personnelles. Tout litige relève des tribunaux de Quito, après une tentative d'accord direct.\nRien ici ne limite les droits que la loi déclare inaliénables. Si une partie est invalide, le reste demeure applicable."
+      },
+      "changes": {
+        "title": "Modifications de la politique",
+        "body": "Nous pouvons mettre à jour cette politique. La version en vigueur est celle publiée ici et continuer à utiliser le service vaut acceptation."
+      }
+    },
+    "consent_form_link": "Voir le formulaire d'autorisation pour les mineurs",
+    "delete_account_link": "Supprimer mon compte"
   }
 }

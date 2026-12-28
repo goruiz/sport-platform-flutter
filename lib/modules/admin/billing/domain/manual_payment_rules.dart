@@ -25,12 +25,14 @@ class PaymentSuggestion {
 /// El día desde el que cuenta un período nuevo: el último día ya cubierto si aún no llegó (pagar antes no pierde nada) o hoy.
 String getPeriodBaseDay(OrganizationSubscriptionModel subscription, String today) => getCoveredLastDay(subscription, today) ?? today;
 
-/// El primer día que se puede elegir como último del plan. Renovar el plan que ya tiene debe sumar días a lo cubierto; pasar a
-/// otro plan puede conservar el mismo último día (una mejora o una rebaja por el mismo período).
-String getEarliestUntilDay(OrganizationSubscriptionModel subscription, String today, PlanTier plan) {
+/// El primer día que se puede elegir como último del plan. Renovar lo que ya tiene debe sumar días a lo cubierto; pasar a
+/// otro plan, o acordar otro número de equipos ([teamLimit]), puede conservar el mismo último día.
+String getEarliestUntilDay(OrganizationSubscriptionModel subscription, String today, PlanTier plan, {int? teamLimit}) {
   final coveredLastDay = getCoveredLastDay(subscription, today);
   if (coveredLastDay == null) return today;
-  return subscription.plan == plan ? addDaysToLocalDate(coveredLastDay, 1) : coveredLastDay;
+  final changesTeamLimit = plan.needsTeamLimit && teamLimit != null && teamLimit != subscription.customTeamLimit;
+  final isRenewal = subscription.plan == plan && !changesTeamLimit;
+  return isRenewal ? addDaysToLocalDate(coveredLastDay, 1) : coveredLastDay;
 }
 
 /// El último día que se puede elegir: dos años desde hoy.
@@ -61,13 +63,18 @@ bool isPaymentAmountValid(double? amount) => amount != null && amount >= minPlan
 bool isUntilDayValid(String until, {required String earliest, required String latest}) =>
     until.compareTo(earliest) >= 0 && until.compareTo(latest) <= 0;
 
-/// Una cortesía no mueve dinero, así que siempre va con monto 0 sea lo que sea que el campo tuviera.
+/// Los equipos acordados tienen los mismos topes que cualquier límite de un plan.
+bool isTeamLimitValid(int? teamLimit) => isPlanLimitValid(teamLimit);
+
+/// Una cortesía no mueve dinero, así que siempre va con monto 0 sea lo que sea que el campo tuviera. Los equipos acordados se
+/// descartan en un plan que fija los suyos.
 ManualPaymentRequest buildManualPaymentRequest({
   required PlanTier plan,
   required ManualPaymentMethod method,
   required double? amount,
   required String until,
   required String note,
+  int? teamLimit,
 }) {
   final trimmedNote = note.trim();
   return ManualPaymentRequest(
@@ -76,5 +83,6 @@ ManualPaymentRequest buildManualPaymentRequest({
     amountCents: method.movesMoney ? toCents(amount ?? 0) : 0,
     until: until,
     note: trimmedNote.isEmpty ? null : trimmedNote,
+    teamLimit: plan.needsTeamLimit ? teamLimit : null,
   );
 }

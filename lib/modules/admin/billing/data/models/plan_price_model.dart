@@ -1,25 +1,32 @@
 import 'package:de_rebote/core/network/json_reader.dart';
 import 'package:de_rebote/modules/admin/billing/domain/billing_term.dart';
 
-/// Lo que cuesta un plazo largo entero de un plan de pago (en centavos) y cuántos meses cubre.
+/// Lo que cuesta un plazo largo entero de un plan de pago (en centavos), cuántos meses cubre y el descuento con que se calculó.
 class TermPriceModel {
   final BillingTerm term;
   final int months;
   final int amountCents;
 
-  const TermPriceModel({required this.term, required this.months, required this.amountCents});
+  /// Porcentaje de descuento sobre el precio mensual que escribió el propietario; el backend calcula [amountCents] con él.
+  final int discountPercent;
+
+  const TermPriceModel({required this.term, required this.months, required this.amountCents, required this.discountPercent});
 
   /// Null si el plazo es uno que esta versión no conoce.
   static TermPriceModel? tryParse(Map<String, dynamic> json) {
     final reader = JsonReader(json, resource: 'precio de un plazo');
     final term = BillingTerm.fromApi(reader.optionalString('term'));
     if (term == null) return null;
-    return TermPriceModel(term: term, months: reader.requiredInt('months'), amountCents: reader.requiredInt('amountCents'));
+    return TermPriceModel(
+      term: term,
+      months: reader.requiredInt('months'),
+      amountCents: reader.requiredInt('amountCents'),
+      discountPercent: reader.requiredInt('discountPercent'),
+    );
   }
 }
 
-/// Lo que cuesta un período de un plan de pago (en centavos) y cuántos días cubre, más el precio de cada plazo largo que el
-/// propietario fijó. Un plazo que no está en la lista no tiene oferta: cuesta el precio habitual por sus meses.
+/// Lo que cuesta un período de un plan de pago (en centavos) y cuántos días cubre, más el precio de cada plazo largo.
 class PlanPriceModel {
   final int amountCents;
   final String currency;

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:de_rebote/core/routes/app_pages.dart';
 import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/modules/menu_item_model.dart';
 import 'package:de_rebote/core/modules/module_urls.dart';
@@ -61,6 +62,7 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
         onOpenScreen: _openScreen,
         onChangeLanguage: () => _closeMenuThen(() => showLanguageSheet(context)),
         onChangePassword: () => _closeMenuThen(_openChangePassword),
+        onOpenPrivacy: () => _closeMenuThen(_openPrivacy),
         onLogOut: () => _closeMenuThen(() => confirmAndLogOut(context)),
       ),
       body: Column(
@@ -76,6 +78,8 @@ class _AdminHomeTabState extends State<AdminHomeTab> {
   }
 
   void _openMenu() => _scaffoldKey.currentState?.openDrawer();
+
+  void _openPrivacy() => Navigator.of(context).push(MaterialPageRoute(builder: (_) => AppPages.privacyPolicy()));
 
   /// Inicio (donde ya se está), las pantallas de acceso rápido que el rol tiene y, al final, el botón que abre el menú
   /// lateral. Las del medio abren su pantalla encima del dashboard, así que el botón de volver siempre regresa a él.

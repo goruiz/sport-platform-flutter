@@ -19,7 +19,7 @@ const double minPlanPriceAmount = 0.01;
 final RegExp _currencyCode = RegExp(r'^[A-Za-z]{3}$');
 
 /// Lo que el formulario de un plan tiene escrito. Solo trae lo que está activado: un límite que no está en [limits] es
-/// ilimitado, un plazo que no está en [termPrices] no tiene oferta y una capacidad que no está en [capabilities] no se incluye.
+/// ilimitado, un plazo que no está en [termDiscounts] no tiene oferta y una capacidad que no está en [capabilities] no se incluye.
 class PlanEditDraft {
   final String name;
   final String description;
@@ -28,7 +28,9 @@ class PlanEditDraft {
   final double? price;
   final String currency;
   final int? periodDays;
-  final Map<BillingTerm, double> termPrices;
+
+  /// El porcentaje de descuento sobre el precio mensual de cada plazo con oferta.
+  final Map<BillingTerm, int> termDiscounts;
   final Map<PlanFeature, int> limits;
   final Set<PlanCapability> capabilities;
 
@@ -38,7 +40,7 @@ class PlanEditDraft {
     required this.price,
     required this.currency,
     required this.periodDays,
-    required this.termPrices,
+    required this.termDiscounts,
     required this.limits,
     required this.capabilities,
   });
@@ -53,28 +55,28 @@ PlanEditDraft buildPlanEditDraft(PlanOfferModel offer) {
     price: price == null ? null : fromCents(price.amountCents),
     currency: price?.currency ?? defaultPlanCurrency,
     periodDays: price?.periodDays ?? defaultPlanPeriodDays,
-    termPrices: {for (final termPrice in price?.termPrices ?? const []) termPrice.term: fromCents(termPrice.amountCents)},
+    termDiscounts: {for (final termPrice in price?.termPrices ?? const []) termPrice.term: termPrice.discountPercent},
     limits: {for (final limit in offer.limits) limit.feature: limit.value},
     capabilities: offer.capabilities.toSet(),
   );
 }
 
 /// Solo viaja lo activado (el backend lee un límite que falta como ilimitado y una capacidad que falta como no incluida), y el
-/// precio, la moneda, el período y los plazos solo en un plan de pago. Los textos vacíos se envían como null: así se muestra
+/// precio, la moneda, el período y los plazos solo en un plan con precio de lista. Los textos vacíos se envían como null: así se muestra
 /// el texto por defecto.
 PlanUpdateRequest buildPlanUpdateRequest(PlanEditDraft draft, PlanTier plan) {
-  final isPaid = plan.isPaid;
+  final hasPrice = plan.hasListPrice;
   final price = draft.price;
   return PlanUpdateRequest(
     name: _blankToNull(draft.name),
     description: _blankToNull(draft.description),
-    priceCents: isPaid && price != null ? toCents(price) : null,
-    currency: isPaid ? draft.currency.trim().toUpperCase() : null,
-    periodDays: isPaid ? draft.periodDays : null,
-    termPriceCents: isPaid
+    priceCents: hasPrice && price != null ? toCents(price) : null,
+    currency: hasPrice ? draft.currency.trim().toUpperCase() : null,
+    periodDays: hasPrice ? draft.periodDays : null,
+    termDiscountPercents: hasPrice
         ? {
             for (final term in BillingTerm.values)
-              if (draft.termPrices[term] != null) term: toCents(draft.termPrices[term]!),
+              if (draft.termDiscounts[term] != null) term: draft.termDiscounts[term]!,
           }
         : null,
     limits: {
@@ -90,6 +92,8 @@ String? _blankToNull(String text) => text.trim().isEmpty ? null : text.trim();
 bool isPlanCurrencyValid(String currency) => _currencyCode.hasMatch(currency.trim());
 
 bool isPlanPriceValid(double? price) => price != null && price >= minPlanPriceAmount && price <= fromCents(maxTermPriceCents);
+
+bool isTermDiscountValid(int? percent) => percent != null && percent >= minTermDiscountPercent && percent <= maxTermDiscountPercent;
 
 bool isPlanPeriodValid(int? days) => days != null && days >= 1 && days <= maxPlanPeriodDays;
 

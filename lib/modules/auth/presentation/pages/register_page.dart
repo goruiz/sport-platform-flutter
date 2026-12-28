@@ -12,6 +12,8 @@ import 'package:de_rebote/modules/auth/presentation/widgets/register_body.dart';
 import 'package:de_rebote/core/routes/app_pages.dart';
 import 'package:de_rebote/shared/widgets/app_snackbar.dart';
 import 'package:de_rebote/shared/widgets/auth_panel_layout.dart';
+import 'package:de_rebote/core/utils/birth_date_rules.dart';
+import 'package:de_rebote/core/utils/account_age_rules.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -26,6 +28,8 @@ class _RegisterPageState extends State<RegisterPage> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  DateTime? _birthDate;
+  bool _hasGuardianConsent = false;
   bool _showPassword = true;
   bool _showConfirmPassword = true;
   bool _isLoading = false;
@@ -51,12 +55,16 @@ class _RegisterPageState extends State<RegisterPage> {
           'email': _emailController.text,
           'password': _passwordController.text,
           'confirm_password': _confirmPasswordController.text,
+          // El formulario ya exige la fecha; el backend rechaza la cuenta sin ella.
+          'birthDate': formatBirthDateForApi(_birthDate!),
+          if (needsGuardianConsent(_birthDate!, today: DateTime.now())) 'guardianConsent': _hasGuardianConsent,
         },
       );
       final token = response.data['data']?['token'] as String?;
       if (token != null) {
         await AuthStorage.saveToken(token);
         await UserSession.loadFromToken(token);
+        await _rememberBirthDate();
       }
       if (!mounted) return;
       AppSnackbar.success(context, LocaleKeys.register_success.tr());
@@ -79,6 +87,12 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
+  /// El token no trae la fecha de nacimiento: se guarda en la sesión para que el perfil no la vuelva a pedir.
+  Future<void> _rememberBirthDate() async {
+    final user = UserSession.current;
+    if (user != null) await UserSession.update(user.withPersonalData(birthDate: _birthDate));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -89,6 +103,10 @@ class _RegisterPageState extends State<RegisterPage> {
           emailController: _emailController,
           passwordController: _passwordController,
           confirmPasswordController: _confirmPasswordController,
+          birthDate: _birthDate,
+          onBirthDateChanged: (date) => setState(() => _birthDate = date),
+          hasGuardianConsent: _hasGuardianConsent,
+          onGuardianConsentChanged: (checked) => setState(() => _hasGuardianConsent = checked),
           showPassword: _showPassword,
           showConfirmPassword: _showConfirmPassword,
           isLoading: _isLoading,

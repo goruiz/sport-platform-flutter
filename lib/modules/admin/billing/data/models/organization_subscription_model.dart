@@ -19,6 +19,9 @@ class OrganizationSubscriptionModel {
   final String? overrideNote;
   final DateTime? lastPaidAt;
 
+  /// Los equipos acordados en el plan «A medida»; null en cualquier otro.
+  final int? customTeamLimit;
+
   const OrganizationSubscriptionModel({
     required this.organizationId,
     required this.organizationName,
@@ -30,6 +33,7 @@ class OrganizationSubscriptionModel {
     required this.graceEndsAt,
     this.overrideNote,
     this.lastPaidAt,
+    this.customTeamLimit,
   });
 
   factory OrganizationSubscriptionModel.fromJson(Map<String, dynamic> json) {
@@ -45,6 +49,7 @@ class OrganizationSubscriptionModel {
       graceEndsAt: reader.requiredString('graceEndsAt'),
       overrideNote: reader.optionalString('overrideNote'),
       lastPaidAt: reader.optionalDateTime('lastPaidAt'),
+      customTeamLimit: reader.optionalInt('customTeamLimit'),
     );
   }
 }

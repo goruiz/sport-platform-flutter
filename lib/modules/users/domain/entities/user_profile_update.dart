@@ -13,6 +13,9 @@ class UserProfileUpdate {
   final Gender? gender;
   final DateTime? birthDate;
 
+  /// La persona declara tener la autorización de su representante; solo se envía cuando la edad la exige.
+  final bool guardianConsent;
+
   const UserProfileUpdate({
     required this.firstName,
     this.middleName,
@@ -21,5 +24,6 @@ class UserProfileUpdate {
     required this.username,
     this.gender,
     this.birthDate,
+    this.guardianConsent = false,
   });
 }

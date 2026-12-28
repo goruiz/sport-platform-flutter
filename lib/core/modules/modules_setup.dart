@@ -1,3 +1,4 @@
+import 'package:de_rebote/modules/legal/presentation/pages/privacy_policy_page.dart';
 import 'package:de_rebote/core/modules/module_registry.dart';
 import 'package:de_rebote/core/modules/module_urls.dart';
 import 'package:de_rebote/core/routes/app_pages.dart';
@@ -43,6 +44,7 @@ void registerModules() {
     home: () => const HomePage(),
     completeProfile: ({required editing}) =>
         CompleteProfilePage(editing: editing),
+    privacyPolicy: () => const PrivacyPolicyPage(),
   );
 
   ModuleRegistry.register(ModuleUrls.teams, (item) => TeamsPage(item: item));
