@@ -2520,6 +2520,7 @@
         "unknown_capability": "That plan item does not exist.",
         "unknown_term": "That period does not exist.",
         "term_duplicated": "A period is listed twice.",
+        "discount_out_of_range": "Type a whole percent from 1 to 90, or leave the field empty.",
         "team_limit_out_of_range": "Enter a number of teams between 1 and 100000."
       },
       "payments": {
@@ -2662,7 +2663,7 @@
         "included": "Included",
         "not_included": "Not included",
         "term_line": "{term} ({duration}): {price}",
-        "term_line_saving": "{term} ({duration}): {price} · save {percent}%",
+        "term_line_discount": "{term} ({duration}): {price} · {percent}% off",
         "section_terms": "Prices by term",
         "section_limits": "Limits",
         "section_includes": "Includes"
@@ -2699,11 +2700,10 @@
         "price": "Price per payment",
         "currency": "Currency (3 letters)",
         "period_days": "Days one payment covers",
-        "terms_title": "Price by period",
-        "terms_hint": "Offer a special price to whoever pays several months at once. If you leave a period empty there is no offer: it costs the usual price times its months.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Works out to {monthly} a month",
-        "term_equivalent_saving": "Works out to {monthly} a month · save {percent}%",
+        "terms_title": "Discount by term",
+        "terms_hint": "Type the percent off the monthly price: the price is calculated for you and ends in .99. An empty one uses the default: quarterly {quarterly}%, semiannual {semiannual}% and annual {annual}%.",
+        "term_discount": "{term} ({duration}): % off",
+        "term_equivalent": "Price: {price} · works out to {monthly} a month · {percent}% off",
         "limits_title": "Limits",
         "limits_hint": "Tick the limits this plan has and enter their value. A limit left unticked is unlimited.",
         "save": "Save plan",

@@ -81,7 +81,7 @@ void main() {
       expect(json['priceCents'], isNull);
       expect(json['currency'], isNull);
       expect(json['periodDays'], isNull);
-      expect(json['termPrices'], isNull);
+      expect(json['termDiscounts'], isNull);
     });
   });
 

@@ -2520,6 +2520,7 @@
         "unknown_capability": "Dieser Tarifbestandteil existiert nicht.",
         "unknown_term": "Dieser Zeitraum existiert nicht.",
         "term_duplicated": "Ein Zeitraum ist doppelt aufgeführt.",
+        "discount_out_of_range": "Geben Sie eine ganze Prozentzahl von 1 bis 90 ein oder lassen Sie das Feld leer.",
         "team_limit_out_of_range": "Gib eine Anzahl von Teams zwischen 1 und 100000 ein."
       },
       "payments": {
@@ -2662,7 +2663,7 @@
         "included": "Enthalten",
         "not_included": "Nicht enthalten",
         "term_line": "{term} ({duration}): {price}",
-        "term_line_saving": "{term} ({duration}): {price} · {percent} % sparen",
+        "term_line_discount": "{term} ({duration}): {price} · {percent} % Rabatt",
         "section_terms": "Preise nach Laufzeit",
         "section_limits": "Limits",
         "section_includes": "Enthält"
@@ -2699,11 +2700,10 @@
         "price": "Preis pro Zahlung",
         "currency": "Währung (3 Buchstaben)",
         "period_days": "Tage, die eine Zahlung abdeckt",
-        "terms_title": "Preis nach Zeitraum",
-        "terms_hint": "Biete einen Sonderpreis für alle, die mehrere Monate auf einmal zahlen. Lässt du einen Zeitraum leer, gibt es kein Angebot: Er kostet den üblichen Preis mal seine Monate.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Entspricht {monthly} pro Monat",
-        "term_equivalent_saving": "Entspricht {monthly} pro Monat · {percent} % sparen",
+        "terms_title": "Rabatt je Zeitraum",
+        "terms_hint": "Geben Sie den Rabatt auf den Monatspreis in Prozent ein: Der Preis wird berechnet und endet auf ,99. Ein leeres Feld nutzt den Standard: vierteljährlich {quarterly} %, halbjährlich {semiannual} % und jährlich {annual} %.",
+        "term_discount": "{term} ({duration}): Rabatt in %",
+        "term_equivalent": "Preis: {price} · entspricht {monthly} im Monat · {percent} % Rabatt",
         "limits_title": "Limits",
         "limits_hint": "Hake die Limits dieses Tarifs an und gib ihren Wert ein. Ein Limit ohne Haken ist unbegrenzt.",
         "save": "Tarif speichern",

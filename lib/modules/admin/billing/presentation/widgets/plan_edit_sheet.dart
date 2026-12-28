@@ -48,8 +48,8 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
   late final _price = TextEditingController(text: _initial.price?.toStringAsFixed(2) ?? '');
   late final _currency = TextEditingController(text: _initial.currency);
   late final _period = TextEditingController(text: '${_initial.periodDays ?? defaultPlanPeriodDays}');
-  late final Map<BillingTerm, TextEditingController> _termPrices = {
-    for (final term in BillingTerm.values) term: TextEditingController(text: _initial.termPrices[term]?.toStringAsFixed(2) ?? ''),
+  late final Map<BillingTerm, TextEditingController> _termDiscounts = {
+    for (final term in BillingTerm.values) term: TextEditingController(text: _initial.termDiscounts[term]?.toString() ?? ''),
   };
   late final Map<PlanFeature, TextEditingController> _limitValues = {
     for (final feature in PlanFeature.values) feature: TextEditingController(text: '${_initial.limits[feature] ?? defaultPlanLimitValue}'),
@@ -72,7 +72,7 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
 
   @override
   void dispose() {
-    for (final controller in [_name, _description, _price, _currency, _period, ..._termPrices.values, ..._limitValues.values]) {
+    for (final controller in [_name, _description, _price, _currency, _period, ..._termDiscounts.values, ..._limitValues.values]) {
       controller.dispose();
     }
     super.dispose();
@@ -85,9 +85,9 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
     price: parseAmount(_price.text),
     currency: _currency.text,
     periodDays: int.tryParse(_period.text.trim()),
-    termPrices: {
-      for (final entry in _termPrices.entries)
-        if (parseAmount(entry.value.text) != null) entry.key: parseAmount(entry.value.text)!,
+    termDiscounts: {
+      for (final entry in _termDiscounts.entries)
+        if (_readPercent(entry.value) != null) entry.key: _readPercent(entry.value)!,
     },
     limits: {
       for (final feature in _enabledLimits)
@@ -102,13 +102,12 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
 
   String? get _periodError => !_hasPrice || isPlanPeriodValid(int.tryParse(_period.text.trim())) ? null : BillingErrorCode.periodOutOfRange.translationKey.tr();
 
+  int? _readPercent(TextEditingController controller) => int.tryParse(controller.text.trim());
+
   String? _termError(BillingTerm term) {
-    final text = _termPrices[term]!.text.trim();
-    if (text.isEmpty) return null;
-    final amount = parseAmount(text);
-    return amount != null && amount >= minPlanPriceAmount && amount <= fromCents(maxTermPriceCents)
-        ? null
-        : BillingErrorCode.priceOutOfRange.translationKey.tr();
+    final controller = _termDiscounts[term]!;
+    if (controller.text.trim().isEmpty) return null;
+    return isTermDiscountValid(_readPercent(controller)) ? null : BillingErrorCode.discountOutOfRange.translationKey.tr();
   }
 
   String? _limitError(PlanFeature feature) =>
@@ -175,7 +174,7 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
           if (_hasPrice) ...[
             _section(LocaleKeys.admin_billing_plan_edit_price_title.tr(), palette),
             _priceFields(),
-            _section(LocaleKeys.admin_billing_plan_edit_terms_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_terms_hint.tr()),
+            _section(LocaleKeys.admin_billing_plan_edit_terms_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_terms_hint.tr(namedArgs: {for (final term in BillingTerm.values) term.name: '${term.defaultDiscountPercent}'})),
             for (final term in BillingTerm.values) _termField(term, palette),
           ],
           _section(LocaleKeys.admin_billing_plan_edit_limits_title.tr(), palette, hint: LocaleKeys.admin_billing_plan_edit_limits_hint.tr()),
@@ -266,30 +265,32 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
     ],
   );
 
-  /// Lo que equivale al mes un plazo con el precio escrito y, si sale más barato que pagar mes a mes, cuánto se ahorra.
+  /// El precio que da el descuento escrito sobre el precio mensual, lo que equivale al mes y el propio descuento.
   String? _termEquivalent(BillingTerm term) {
-    final amount = parseAmount(_termPrices[term]!.text);
-    if (amount == null || amount <= 0) return null;
-    final termCents = toCents(amount);
-    final currency = _currency.text.trim().toUpperCase();
-    final monthly = formatMoney(getTermMonthlyEquivalentCents(termCents, term.months), currency.isEmpty ? defaultPlanCurrency : currency, widget.locale);
+    final controller = _termDiscounts[term]!;
+    final percent = controller.text.trim().isEmpty ? term.defaultDiscountPercent : _readPercent(controller);
     final monthlyPrice = parseAmount(_price.text);
-    final percent = monthlyPrice == null
-        ? null
-        : getTermSavingPercent(termAmountCents: termCents, monthlyAmountCents: toCents(monthlyPrice), months: term.months);
-    return percent == null
-        ? LocaleKeys.admin_billing_plan_edit_term_equivalent.tr(namedArgs: {'monthly': monthly})
-        : LocaleKeys.admin_billing_plan_edit_term_equivalent_saving.tr(namedArgs: {'monthly': monthly, 'percent': '$percent'});
+    if (!isTermDiscountValid(percent) || monthlyPrice == null || monthlyPrice <= 0) return null;
+    final monthlyCents = toCents(monthlyPrice);
+    final termCents = getDiscountedTermCents(monthlyAmountCents: monthlyCents, months: term.months, discountPercent: percent!);
+    final typed = _currency.text.trim().toUpperCase();
+    final currency = typed.isEmpty ? defaultPlanCurrency : typed;
+    final values = {
+      'price': formatMoney(termCents, currency, widget.locale),
+      'monthly': formatMoney(getTermMonthlyEquivalentCents(termCents, term.months), currency, widget.locale),
+    };
+    return LocaleKeys.admin_billing_plan_edit_term_equivalent.tr(namedArgs: {...values, 'percent': '$percent'});
   }
 
   Widget _termField(BillingTerm term, AppPalette palette) => Padding(
     padding: const EdgeInsets.only(bottom: AppSpacing.md),
     child: TextField(
-      controller: _termPrices[term],
-      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      controller: _termDiscounts[term],
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       decoration: AppInputDecoration.standard(
-        LocaleKeys.admin_billing_plan_edit_term_price.tr(namedArgs: {'term': term.translationKey.tr(), 'duration': describeDuration(term.months, DurationUnit.month)}),
-      ).copyWith(helperText: _termEquivalent(term), errorText: _showErrors ? _termError(term) : null),
+        LocaleKeys.admin_billing_plan_edit_term_discount.tr(namedArgs: {'term': term.translationKey.tr(), 'duration': describeDuration(term.months, DurationUnit.month)}),
+      ).copyWith(hintText: '${term.defaultDiscountPercent}', helperText: _termEquivalent(term), helperMaxLines: 2, errorText: _showErrors ? _termError(term) : null),
       onChanged: (_) => setState(() {}),
     ),
   );

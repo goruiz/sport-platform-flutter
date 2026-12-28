@@ -2520,6 +2520,7 @@
         "unknown_capability": "Ese elemento del plan no existe.",
         "unknown_term": "Ese período no existe.",
         "term_duplicated": "Un período está repetido.",
+        "discount_out_of_range": "Escribe un porcentaje entero entre 1 y 90, o deja el campo vacío.",
         "team_limit_out_of_range": "Escribe un número de equipos entre 1 y 100000."
       },
       "payments": {
@@ -2662,7 +2663,7 @@
         "included": "Incluido",
         "not_included": "No incluido",
         "term_line": "{term} ({duration}): {price}",
-        "term_line_saving": "{term} ({duration}): {price} · ahorras {percent} %",
+        "term_line_discount": "{term} ({duration}): {price} · {percent} % de descuento",
         "section_terms": "Precios por período",
         "section_limits": "Límites",
         "section_includes": "Incluye"
@@ -2699,11 +2700,10 @@
         "price": "Precio por pago",
         "currency": "Moneda (3 letras)",
         "period_days": "Días que cubre un pago",
-        "terms_title": "Precio por período",
-        "terms_hint": "Ofrece un precio especial a quien paga varios meses de una vez. Si dejas un período vacío, no hay oferta: costará el precio habitual por sus meses.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Equivale a {monthly} al mes",
-        "term_equivalent_saving": "Equivale a {monthly} al mes · ahorras {percent} %",
+        "terms_title": "Descuento por período",
+        "terms_hint": "Escribe el porcentaje de descuento sobre el precio mensual: el precio se calcula solo y termina en .99. Si dejas uno vacío se usa el de siempre: trimestral {quarterly} %, semestral {semiannual} % y anual {annual} %.",
+        "term_discount": "{term} ({duration}): % de descuento",
+        "term_equivalent": "Precio: {price} · equivale a {monthly} al mes · {percent} % de descuento",
         "limits_title": "Límites",
         "limits_hint": "Marca los límites que tiene este plan y escribe su valor. Un límite sin marcar es ilimitado.",
         "save": "Guardar plan",

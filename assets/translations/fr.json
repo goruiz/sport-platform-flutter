@@ -2520,6 +2520,7 @@
         "unknown_capability": "Cet élément du forfait n'existe pas.",
         "unknown_term": "Cette période n'existe pas.",
         "term_duplicated": "Une période est répétée.",
+        "discount_out_of_range": "Saisissez un pourcentage entier de 1 à 90, ou laissez le champ vide.",
         "team_limit_out_of_range": "Saisissez un nombre d'équipes entre 1 et 100000."
       },
       "payments": {
@@ -2662,7 +2663,7 @@
         "included": "Inclus",
         "not_included": "Non inclus",
         "term_line": "{term} ({duration}) : {price}",
-        "term_line_saving": "{term} ({duration}) : {price} · économisez {percent} %",
+        "term_line_discount": "{term} ({duration}) : {price} · {percent} % de remise",
         "section_terms": "Prix par durée",
         "section_limits": "Limites",
         "section_includes": "Inclut"
@@ -2699,11 +2700,10 @@
         "price": "Prix par paiement",
         "currency": "Devise (3 lettres)",
         "period_days": "Jours couverts par un paiement",
-        "terms_title": "Prix par période",
-        "terms_hint": "Proposez un prix spécial à qui paie plusieurs mois d'un coup. Si vous laissez une période vide, il n'y a pas d'offre : elle coûte le prix habituel multiplié par ses mois.",
-        "term_price": "{term} ({duration})",
-        "term_equivalent": "Équivaut à {monthly} par mois",
-        "term_equivalent_saving": "Équivaut à {monthly} par mois · économisez {percent} %",
+        "terms_title": "Remise par période",
+        "terms_hint": "Saisissez le pourcentage de remise sur le prix mensuel : le prix est calculé automatiquement et se termine par ,99. Un champ vide prend la valeur par défaut : trimestriel {quarterly} %, semestriel {semiannual} % et annuel {annual} %.",
+        "term_discount": "{term} ({duration}) : % de remise",
+        "term_equivalent": "Prix : {price} · soit {monthly} par mois · {percent} % de remise",
         "limits_title": "Limites",
         "limits_hint": "Cochez les limites de ce forfait et saisissez leur valeur. Une limite non cochée est illimitée.",
         "save": "Enregistrer le forfait",

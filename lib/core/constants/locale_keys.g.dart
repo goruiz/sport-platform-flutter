@@ -2266,6 +2266,7 @@ abstract class  LocaleKeys {
   static const admin_billing_errors_unknown_capability = 'admin.billing.errors.unknown_capability';
   static const admin_billing_errors_unknown_term = 'admin.billing.errors.unknown_term';
   static const admin_billing_errors_term_duplicated = 'admin.billing.errors.term_duplicated';
+  static const admin_billing_errors_discount_out_of_range = 'admin.billing.errors.discount_out_of_range';
   static const admin_billing_errors_team_limit_out_of_range = 'admin.billing.errors.team_limit_out_of_range';
   static const admin_billing_errors = 'admin.billing.errors';
   static const admin_billing_payments_organization = 'admin.billing.payments.organization';
@@ -2394,7 +2395,7 @@ abstract class  LocaleKeys {
   static const admin_billing_plans_included = 'admin.billing.plans.included';
   static const admin_billing_plans_not_included = 'admin.billing.plans.not_included';
   static const admin_billing_plans_term_line = 'admin.billing.plans.term_line';
-  static const admin_billing_plans_term_line_saving = 'admin.billing.plans.term_line_saving';
+  static const admin_billing_plans_term_line_discount = 'admin.billing.plans.term_line_discount';
   static const admin_billing_plans_section_terms = 'admin.billing.plans.section_terms';
   static const admin_billing_plans_section_limits = 'admin.billing.plans.section_limits';
   static const admin_billing_plans_section_includes = 'admin.billing.plans.section_includes';
@@ -2429,9 +2430,8 @@ abstract class  LocaleKeys {
   static const admin_billing_plan_edit_period_days = 'admin.billing.plan_edit.period_days';
   static const admin_billing_plan_edit_terms_title = 'admin.billing.plan_edit.terms_title';
   static const admin_billing_plan_edit_terms_hint = 'admin.billing.plan_edit.terms_hint';
-  static const admin_billing_plan_edit_term_price = 'admin.billing.plan_edit.term_price';
+  static const admin_billing_plan_edit_term_discount = 'admin.billing.plan_edit.term_discount';
   static const admin_billing_plan_edit_term_equivalent = 'admin.billing.plan_edit.term_equivalent';
-  static const admin_billing_plan_edit_term_equivalent_saving = 'admin.billing.plan_edit.term_equivalent_saving';
   static const admin_billing_plan_edit_limits_title = 'admin.billing.plan_edit.limits_title';
   static const admin_billing_plan_edit_limits_hint = 'admin.billing.plan_edit.limits_hint';
   static const admin_billing_plan_edit_save = 'admin.billing.plan_edit.save';

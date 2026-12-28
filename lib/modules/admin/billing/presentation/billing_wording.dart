@@ -76,7 +76,7 @@ String describeOfferLimit(PlanOfferModel offer, PlanFeature feature) {
   return describeLimit(limit);
 }
 
-/// Cada plazo largo de un plan con su precio y, si sale más barato que pagar mes a mes, lo que ahorra.
+/// Cada plazo largo de un plan con su precio y el descuento que le dio el propietario.
 List<String> describeTerms(PlanPriceModel price, String locale) {
   return [
     for (final term in BillingTerm.values) _describeTerm(price, term, locale),
@@ -85,14 +85,14 @@ List<String> describeTerms(PlanPriceModel price, String locale) {
 
 String _describeTerm(PlanPriceModel price, BillingTerm term, String locale) {
   final amountCents = getTermAmountCents(price, term);
-  final percent = getTermSavingPercent(termAmountCents: amountCents, monthlyAmountCents: price.amountCents, months: term.months);
+  final percent = getTermDiscountPercent(price, term);
   final namedArgs = {
     'term': term.translationKey.tr(),
     'duration': describeDuration(term.months, DurationUnit.month),
     'price': formatMoney(amountCents, price.currency, locale),
     'percent': '${percent ?? 0}',
   };
-  final key = percent == null ? LocaleKeys.admin_billing_plans_term_line : LocaleKeys.admin_billing_plans_term_line_saving;
+  final key = percent == null ? LocaleKeys.admin_billing_plans_term_line : LocaleKeys.admin_billing_plans_term_line_discount;
   return key.tr(namedArgs: namedArgs);
 }
 

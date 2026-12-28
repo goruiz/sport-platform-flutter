@@ -53,8 +53,8 @@ class PlanUpdateRequest {
   final String? currency;
   final int? periodDays;
 
-  /// Cada plazo con precio especial; uno que no está no tiene oferta. Null en un plan sin precio de lista.
-  final Map<BillingTerm, int>? termPriceCents;
+  /// El descuento de cada plazo con oferta; uno que no está no tiene. Null en un plan sin precio de lista.
+  final Map<BillingTerm, int>? termDiscountPercents;
 
   /// Todos los límites del plan; uno que falta es ilimitado.
   final Map<PlanFeature, int> limits;
@@ -68,7 +68,7 @@ class PlanUpdateRequest {
     this.priceCents,
     this.currency,
     this.periodDays,
-    this.termPriceCents,
+    this.termDiscountPercents,
     required this.limits,
     required this.capabilities,
   });
@@ -79,7 +79,7 @@ class PlanUpdateRequest {
     'priceCents': priceCents,
     'currency': currency,
     'periodDays': periodDays,
-    'termPrices': termPriceCents?.entries.map((entry) => {'term': entry.key.apiCode, 'priceCents': entry.value}).toList(),
+    'termDiscounts': termDiscountPercents?.entries.map((entry) => {'term': entry.key.apiCode, 'discountPercent': entry.value}).toList(),
     'limits': limits.entries.map((entry) => {'feature': entry.key.apiCode, 'value': entry.value}).toList(),
     'capabilities': capabilities.map((capability) => capability.apiCode).toList(),
   };
