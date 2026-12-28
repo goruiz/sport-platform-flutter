@@ -265,7 +265,7 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
     ],
   );
 
-  /// El precio que da el descuento escrito sobre el precio mensual, lo que equivale al mes y el propio descuento.
+  /// El precio que da el descuento escrito sobre el precio mensual, con el propio descuento.
   String? _termEquivalent(BillingTerm term) {
     final controller = _termDiscounts[term]!;
     final percent = controller.text.trim().isEmpty ? term.defaultDiscountPercent : _readPercent(controller);
@@ -275,11 +275,9 @@ class _PlanEditSheetState extends State<PlanEditSheet> {
     final termCents = getDiscountedTermCents(monthlyAmountCents: monthlyCents, months: term.months, discountPercent: percent!);
     final typed = _currency.text.trim().toUpperCase();
     final currency = typed.isEmpty ? defaultPlanCurrency : typed;
-    final values = {
-      'price': formatMoney(termCents, currency, widget.locale),
-      'monthly': formatMoney(getTermMonthlyEquivalentCents(termCents, term.months), currency, widget.locale),
-    };
-    return LocaleKeys.admin_billing_plan_edit_term_equivalent.tr(namedArgs: {...values, 'percent': '$percent'});
+    return LocaleKeys.admin_billing_plan_edit_term_equivalent.tr(
+      namedArgs: {'price': formatMoney(termCents, currency, widget.locale), 'percent': '$percent'},
+    );
   }
 
   Widget _termField(BillingTerm term, AppPalette palette) => Padding(

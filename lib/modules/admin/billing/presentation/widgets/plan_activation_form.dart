@@ -147,7 +147,10 @@ class _PlanActivationFormState extends State<PlanActivationForm> {
         : term.translationKey.tr();
     if (price == null) return label;
     final cents = term == null ? price.amountCents : getTermAmountCents(price, term);
-    return LocaleKeys.admin_billing_manage_shortcut_with_price.tr(namedArgs: {'label': label, 'price': formatMoney(cents, price.currency, widget.locale)});
+    final namedArgs = {'label': label, 'price': formatMoney(cents, price.currency, widget.locale)};
+    final percent = term == null ? null : getTermDiscountPercent(price, term);
+    if (percent == null) return LocaleKeys.admin_billing_manage_shortcut_with_price.tr(namedArgs: namedArgs);
+    return LocaleKeys.admin_billing_manage_shortcut_with_saving.tr(namedArgs: {...namedArgs, 'percent': '$percent'});
   }
 
   @override

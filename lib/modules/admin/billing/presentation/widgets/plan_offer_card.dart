@@ -4,6 +4,7 @@ import 'package:de_rebote/core/constants/locale_keys.g.dart';
 import 'package:de_rebote/core/theme/app_dimensions.dart';
 import 'package:de_rebote/core/theme/app_palette.dart';
 import 'package:de_rebote/core/theme/app_text_styles.dart';
+import 'package:de_rebote/core/theme/status_tone.dart';
 import 'package:de_rebote/modules/admin/billing/data/models/plan_offer_model.dart';
 import 'package:de_rebote/modules/admin/billing/domain/plan_capability.dart';
 import 'package:de_rebote/modules/admin/billing/domain/plan_feature.dart';
@@ -54,8 +55,18 @@ class PlanOfferCard extends StatelessWidget {
 
   List<Widget> _terms(AppPalette palette) => [
     _sectionTitle(LocaleKeys.admin_billing_plans_section_terms.tr(), palette),
-    for (final line in describeTerms(offer.price!, locale)) Text(line, style: AppTextStyles.secondary.copyWith(color: palette.ink2)),
+    for (final term in describeTerms(offer.price!, locale)) _term(term, palette),
   ];
+
+  Widget _term(PlanTermText term, AppPalette palette) => Padding(
+    padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+    child: Column(
+      children: [
+        _line(label: term.name, value: term.price, palette: palette),
+        if (term.saving != null) Align(alignment: Alignment.centerLeft, child: StatusPill(label: term.saving!, tone: StatusTone.ok)),
+      ],
+    ),
+  );
 
   List<Widget> _limits(AppPalette palette) => [
     _sectionTitle(LocaleKeys.admin_billing_plans_section_limits.tr(), palette),

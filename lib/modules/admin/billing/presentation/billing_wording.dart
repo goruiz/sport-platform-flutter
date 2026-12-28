@@ -76,24 +76,31 @@ String describeOfferLimit(PlanOfferModel offer, PlanFeature feature) {
   return describeLimit(limit);
 }
 
-/// Cada plazo largo de un plan con su precio y el descuento que le dio el propietario.
-List<String> describeTerms(PlanPriceModel price, String locale) {
+/// Un plazo largo de un plan, ya redactado: su nombre, su precio y cuánto menos cuesta.
+class PlanTermText {
+  final String name;
+  final String price;
+  final String? saving;
+
+  const PlanTermText({required this.name, required this.price, this.saving});
+}
+
+List<PlanTermText> describeTerms(PlanPriceModel price, String locale) {
   return [
     for (final term in BillingTerm.values) _describeTerm(price, term, locale),
   ];
 }
 
-String _describeTerm(PlanPriceModel price, BillingTerm term, String locale) {
+PlanTermText _describeTerm(PlanPriceModel price, BillingTerm term, String locale) {
   final amountCents = getTermAmountCents(price, term);
   final percent = getTermDiscountPercent(price, term);
-  final namedArgs = {
-    'term': term.translationKey.tr(),
-    'duration': describeDuration(term.months, DurationUnit.month),
-    'price': formatMoney(amountCents, price.currency, locale),
-    'percent': '${percent ?? 0}',
-  };
-  final key = percent == null ? LocaleKeys.admin_billing_plans_term_line : LocaleKeys.admin_billing_plans_term_line_discount;
-  return key.tr(namedArgs: namedArgs);
+  return PlanTermText(
+    name: LocaleKeys.admin_billing_plans_term_name.tr(
+      namedArgs: {'term': term.translationKey.tr(), 'duration': describeDuration(term.months, DurationUnit.month)},
+    ),
+    price: formatMoney(amountCents, price.currency, locale),
+    saving: percent == null ? null : LocaleKeys.admin_billing_plans_term_saving.tr(namedArgs: {'percent': '$percent'}),
+  );
 }
 
 /// Cómo se pagó un pago: el medio conocido, o tal como lo mandó el backend si esta versión no lo conoce.

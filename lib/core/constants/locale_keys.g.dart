@@ -2309,6 +2309,7 @@ abstract class  LocaleKeys {
   static const admin_billing_manage_shortcuts_label = 'admin.billing.manage.shortcuts_label';
   static const admin_billing_manage_shortcut = 'admin.billing.manage.shortcut';
   static const admin_billing_manage_shortcut_with_price = 'admin.billing.manage.shortcut_with_price';
+  static const admin_billing_manage_shortcut_with_saving = 'admin.billing.manage.shortcut_with_saving';
   static const admin_billing_manage_courtesy_hint = 'admin.billing.manage.courtesy_hint';
   static const admin_billing_manage_courtesy_note = 'admin.billing.manage.courtesy_note';
   static const admin_billing_manage_courtesy_note_placeholder = 'admin.billing.manage.courtesy_note_placeholder';
@@ -2394,8 +2395,8 @@ abstract class  LocaleKeys {
   static const admin_billing_plans_edit = 'admin.billing.plans.edit';
   static const admin_billing_plans_included = 'admin.billing.plans.included';
   static const admin_billing_plans_not_included = 'admin.billing.plans.not_included';
-  static const admin_billing_plans_term_line = 'admin.billing.plans.term_line';
-  static const admin_billing_plans_term_line_discount = 'admin.billing.plans.term_line_discount';
+  static const admin_billing_plans_term_name = 'admin.billing.plans.term_name';
+  static const admin_billing_plans_term_saving = 'admin.billing.plans.term_saving';
   static const admin_billing_plans_section_terms = 'admin.billing.plans.section_terms';
   static const admin_billing_plans_section_limits = 'admin.billing.plans.section_limits';
   static const admin_billing_plans_section_includes = 'admin.billing.plans.section_includes';

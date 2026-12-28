@@ -30,6 +30,3 @@ int? getTermDiscountPercent(PlanPriceModel price, BillingTerm term) {
   }
   return null;
 }
-
-/// Lo que cuesta un mes de un plazo, en centavos (redondeado).
-int getTermMonthlyEquivalentCents(int termAmountCents, int months) => (termAmountCents / months).round();
